@@ -137,7 +137,8 @@ describe('Lorcana', () => {
       'data-quantity',
       (v) => v === '4'
     )
-    await addFromSearch('Rapunzel Ethereal Protector', id('Rapunzel - Ethereal Protector'))
+    // 2 cartes Steel : l'encre Steel passe devant une encre à 1 carte
+    await addFromSearch('Rapunzel Ethereal Protector', id('Rapunzel - Ethereal Protector'), 2)
     await browser.waitUntil(async () => (await issueCodes()).includes('main'), {
       timeout: 8000,
       timeoutMsg: 'règle « main » (60 cartes) attendue',

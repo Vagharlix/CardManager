@@ -66,7 +66,7 @@ afterEach(async () => {
 
 describe('registre', () => {
   it('le faux jeu est un jeu comme un autre', () => {
-    expect(allGames().map((g) => g.id)).toEqual(['ygo', 'mtg', 'riftbound', 'lorcana', FAKE])
+    expect(allGames().map((g) => g.id)).toEqual(['ygo', 'mtg', 'riftbound', 'lorcana', 'pokemon', FAKE])
     expect(canScan(FAKE)).toBe(false)
     expect(canScan('ygo')).toBe(true)
   })
@@ -345,6 +345,21 @@ const LORCANA_FILES = new Set([
   'plugins/test-reset.client.ts', // helpers E2E (import d'un échantillon)
 ])
 
+const POKEMON_FILES = new Set([
+  'services/game/pokemon.ts',
+  'services/game/index.ts',
+  'services/game/modules/pokemon.ts',
+  'services/deck/pokemon.ts',
+  'services/search/pokemon.ts',
+  'services/card/pokemon.ts',
+  'services/scan/pokemon.ts',
+  'services/pokemonData/import.ts',
+  'services/pokemonData/sync.ts',
+  'components/PokemonSearchFilters.vue',
+  'utils/gameUi.ts',
+  'plugins/test-reset.client.ts', // helpers E2E (import d'un échantillon)
+])
+
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
@@ -353,7 +368,7 @@ function sourceFiles(dir: string): string[] {
   })
 }
 
-describe('garde anti « ygo » / « mtg » / « riftbound » / « lorcana » en dur', () => {
+describe('garde : aucun jeu nommé en dur hors de ses fichiers', () => {
   it('aucune couche générique ne nomme un jeu ni ses tables', () => {
     const offenders: string[] = []
     for (const file of sourceFiles(APP)) {
@@ -370,6 +385,8 @@ describe('garde anti « ygo » / « mtg » / « riftbound » / « lorcana » en 
       if (!RIFTBOUND_FILES.has(rel) && /['"`]riftbound['"`]|rb_(cards|prints|legality)|rifthunt/i.test(code))
         offenders.push(rel)
       if (!LORCANA_FILES.has(rel) && /['"`]lorcana['"`]|lor_(cards|prints|legality)|lorcast/i.test(code))
+        offenders.push(rel)
+      if (!POKEMON_FILES.has(rel) && /['"`]pokemon['"`]|pk_(cards|prints|legality|sets)|tcgdex/i.test(code))
         offenders.push(rel)
     }
     expect(offenders).toEqual([])

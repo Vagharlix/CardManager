@@ -209,7 +209,7 @@
                 label="1st edition"
                 size="sm"
               />
-              <UCheckbox v-model="form.foil" label="Foil" size="sm" />
+              <UCheckbox v-model="form.foil" :label="foilLabel" size="sm" />
               <UCheckbox v-model="form.altered" label="Altered" size="sm" />
               <UCheckbox v-model="form.signed" label="Signed" size="sm" />
             </div>
@@ -295,7 +295,9 @@
                   size="xs"
                   >1st ed.</UBadge
                 >
-                <UBadge v-if="entry.foil" color="warning" variant="soft" size="xs">Foil</UBadge>
+                <UBadge v-if="entry.foil" color="warning" variant="soft" size="xs">{{
+                  foilLabel
+                }}</UBadge>
                 <UBadge
                   v-if="entry.tradeQty"
                   :data-entry-trade-qty="entry.tradeQty"
@@ -392,7 +394,7 @@
                     label="1st edition"
                     size="sm"
                   />
-                  <UCheckbox v-model="editForm.foil" label="Foil" size="sm" />
+                  <UCheckbox v-model="editForm.foil" :label="foilLabel" size="sm" />
                   <UCheckbox v-model="editForm.altered" label="Altered" size="sm" />
                   <UCheckbox v-model="editForm.signed" label="Signed" size="sm" />
                 </div>
@@ -733,6 +735,8 @@ const editForm = reactive({
 // l'impression change la carte affichée, ajoutée et comptée
 const printingIsCard = computed(() => !!detail.value?.printings.some((p) => p.cardId))
 const firstEditionOn = computed(() => !!gameDef(props.game).firstEdition)
+// case « foil » : libellé du jeu (Pokémon : « Reverse holo »)
+const foilLabel = computed(() => gameDef(props.game).foilLabel ?? 'Foil')
 
 function pickPrinting(id: string) {
   const p = detail.value?.printings.find((x) => x.id === id)

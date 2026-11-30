@@ -9,6 +9,7 @@ import { ygoModule } from './ygo'
 import { mtgModule } from './mtg'
 import { riftboundModule } from './riftbound'
 import { lorcanaModule } from './lorcana'
+import { pokemonModule } from './pokemon'
 
 // ============================================================
 // MODULES DE JEU — point d'entrée unique de chaque jeu.
@@ -127,3 +128,4 @@ registerGameModule(ygoModule)
 registerGameModule(mtgModule)
 registerGameModule(riftboundModule)
 registerGameModule(lorcanaModule)
+registerGameModule(pokemonModule)

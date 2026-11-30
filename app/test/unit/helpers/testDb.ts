@@ -74,6 +74,7 @@ export interface TestDatabases {
   mtg: TestDatabase
   riftbound: TestDatabase
   lorcana: TestDatabase
+  pokemon: TestDatabase
   // bases de cartes par jeu, comme useDatabase().cards(game)
   games: Map<string, TestDatabase>
   cards(game: string): TestDatabase
@@ -87,17 +88,20 @@ export function createTestDatabases(
     mtg?: TestDatabase
     riftbound?: TestDatabase
     lorcana?: TestDatabase
+    pokemon?: TestDatabase
   } = {}
 ): TestDatabases {
   const ygo = opts.ygo ?? new TestDatabase('ygo')
   const mtg = opts.mtg ?? new TestDatabase('mtg')
   const riftbound = opts.riftbound ?? new TestDatabase('riftbound')
   const lorcana = opts.lorcana ?? new TestDatabase('lorcana')
+  const pokemon = opts.pokemon ?? new TestDatabase('pokemon')
   const games = new Map<string, TestDatabase>([
     ['ygo', ygo],
     ['mtg', mtg],
     ['riftbound', riftbound],
     ['lorcana', lorcana],
+    ['pokemon', pokemon],
   ])
   return {
     user: opts.user ?? new TestDatabase('user'),
@@ -105,6 +109,7 @@ export function createTestDatabases(
     mtg,
     riftbound,
     lorcana,
+    pokemon,
     games,
     cards(game: string) {
       const db = games.get(game)

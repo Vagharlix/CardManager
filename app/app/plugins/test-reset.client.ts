@@ -120,6 +120,13 @@ export default defineNuxtPlugin(() => {
     return seedLorcana(sample.sets as never, sample.cards as never)
   }
 
+  // base Pokémon : écrit un échantillon TCGdex (extensions + cartes) avec le
+  // vrai importeur, sans réseau
+  ;(window as any).__seedPokemon = async (sample: { sets: unknown[]; cards: unknown[] }) => {
+    const { seedPokemon } = await import('~/services/pokemonData/sync')
+    return seedPokemon(sample.sets as never, sample.cards as never)
+  }
+
   // transaction après des requêtes simultanées (comme au démarrage de l'appli) :
   // export puis réimport d'une sauvegarde = même écriture que la synchro
   ;(window as any).__txProbe = async () => {

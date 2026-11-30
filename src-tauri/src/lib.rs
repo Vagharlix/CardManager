@@ -191,6 +191,13 @@ pub fn run() {
         kind: MigrationKind::Up,
     }];
 
+    let pokemon_migrations = vec![Migration {
+        version: 1,
+        description: "initial pokemon schema",
+        sql: include_str!("../migrations/pokemon/001_initial.sql"),
+        kind: MigrationKind::Up,
+    }];
+
     let builder = tauri::Builder::default();
 
     // scan de QR codes (partage de collection) : caméra, mobile uniquement
@@ -216,6 +223,7 @@ pub fn run() {
                 .add_migrations(&db_name("cards-mtg"), mtg_migrations)
                 .add_migrations(&db_name("cards-riftbound"), riftbound_migrations)
                 .add_migrations(&db_name("cards-lorcana"), lorcana_migrations)
+                .add_migrations(&db_name("cards-pokemon"), pokemon_migrations)
                 .build(),
         )
         // images de cartes : <img src="cardimg://…"> servies par Rust (cache disque)

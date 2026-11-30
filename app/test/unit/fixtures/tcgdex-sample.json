@@ -1,0 +1,3941 @@
+{
+ "sets": [
+  {
+   "id": "miscp",
+   "name": "Miscellaneous Promos",
+   "releaseDate": "1996-01-01",
+   "serie": {
+    "id": "misc"
+   },
+   "cardCount": {
+    "official": 1,
+    "total": 1
+   }
+  },
+  {
+   "id": "base1",
+   "name": "Base Set",
+   "releaseDate": "1999-01-09",
+   "serie": {
+    "id": "base"
+   },
+   "cardCount": {
+    "official": 102,
+    "total": 102
+   }
+  },
+  {
+   "id": "base2",
+   "name": "Jungle",
+   "releaseDate": "1999-06-16",
+   "serie": {
+    "id": "base"
+   },
+   "cardCount": {
+    "official": 64,
+    "total": 64
+   }
+  },
+  {
+   "id": "basep",
+   "name": "Wizards Black Star Promos",
+   "releaseDate": "1999-07-01",
+   "serie": {
+    "id": "base"
+   },
+   "cardCount": {
+    "official": 53,
+    "total": 53
+   }
+  },
+  {
+   "id": "wp",
+   "name": "W Promotional",
+   "releaseDate": "1999-09-01",
+   "serie": {
+    "id": "base"
+   },
+   "cardCount": {
+    "official": 7,
+    "total": 7
+   }
+  },
+  {
+   "id": "base3",
+   "name": "Fossil",
+   "releaseDate": "1999-10-10",
+   "serie": {
+    "id": "base"
+   },
+   "cardCount": {
+    "official": 62,
+    "total": 62
+   }
+  },
+  {
+   "id": "jumbo",
+   "name": "Jumbo cards",
+   "releaseDate": "2000-02-01",
+   "serie": {
+    "id": "misc"
+   },
+   "cardCount": {
+    "official": 160,
+    "total": 160
+   }
+  },
+  {
+   "id": "base4",
+   "name": "Base Set 2",
+   "releaseDate": "2000-02-24",
+   "serie": {
+    "id": "base"
+   },
+   "cardCount": {
+    "official": 130,
+    "total": 130
+   }
+  },
+  {
+   "id": "base5",
+   "name": "Team Rocket",
+   "releaseDate": "2000-04-24",
+   "serie": {
+    "id": "base"
+   },
+   "cardCount": {
+    "official": 82,
+    "total": 83
+   }
+  },
+  {
+   "id": "gym1",
+   "name": "Gym Heroes",
+   "releaseDate": "2000-08-14",
+   "serie": {
+    "id": "gym"
+   },
+   "cardCount": {
+    "official": 132,
+    "total": 132
+   }
+  },
+  {
+   "id": "gym2",
+   "name": "Gym Challenge",
+   "releaseDate": "2000-10-16",
+   "serie": {
+    "id": "gym"
+   },
+   "cardCount": {
+    "official": 132,
+    "total": 132
+   }
+  },
+  {
+   "id": "neo1",
+   "name": "Neo Genesis",
+   "releaseDate": "2000-12-16",
+   "serie": {
+    "id": "neo"
+   },
+   "cardCount": {
+    "official": 111,
+    "total": 111
+   }
+  },
+  {
+   "id": "neo2",
+   "name": "Neo Discovery",
+   "releaseDate": "2001-06-01",
+   "serie": {
+    "id": "neo"
+   },
+   "cardCount": {
+    "official": 75,
+    "total": 75
+   }
+  },
+  {
+   "id": "si1",
+   "name": "Southern Islands",
+   "releaseDate": "2001-07-31",
+   "serie": {
+    "id": "neo"
+   },
+   "cardCount": {
+    "official": 18,
+    "total": 18
+   }
+  },
+  {
+   "id": "neo3",
+   "name": "Neo Revelation",
+   "releaseDate": "2001-09-21",
+   "serie": {
+    "id": "neo"
+   },
+   "cardCount": {
+    "official": 64,
+    "total": 66
+   }
+  },
+  {
+   "id": "neo4",
+   "name": "Neo Destiny",
+   "releaseDate": "2002-02-28",
+   "serie": {
+    "id": "neo"
+   },
+   "cardCount": {
+    "official": 105,
+    "total": 113
+   }
+  },
+  {
+   "id": "lc",
+   "name": "Legendary Collection",
+   "releaseDate": "2002-05-24",
+   "serie": {
+    "id": "lc"
+   },
+   "cardCount": {
+    "official": 110,
+    "total": 110
+   }
+  },
+  {
+   "id": "sp",
+   "name": "Sample",
+   "releaseDate": "2002-08-01",
+   "serie": {
+    "id": "ecard"
+   },
+   "cardCount": {
+    "official": 10,
+    "total": 10
+   }
+  },
+  {
+   "id": "ecard1",
+   "name": "Expedition Base Set",
+   "releaseDate": "2002-09-15",
+   "serie": {
+    "id": "ecard"
+   },
+   "cardCount": {
+    "official": 165,
+    "total": 165
+   }
+  },
+  {
+   "id": "bog",
+   "name": "Best of game",
+   "releaseDate": "2002-12-01",
+   "serie": {
+    "id": "ecard"
+   },
+   "cardCount": {
+    "official": 9,
+    "total": 9
+   }
+  },
+  {
+   "id": "ecard2",
+   "name": "Aquapolis",
+   "releaseDate": "2003-01-15",
+   "serie": {
+    "id": "ecard"
+   },
+   "cardCount": {
+    "official": 147,
+    "total": 186
+   }
+  },
+  {
+   "id": "ecard3",
+   "name": "Skyridge",
+   "releaseDate": "2003-05-12",
+   "serie": {
+    "id": "ecard"
+   },
+   "cardCount": {
+    "official": 144,
+    "total": 182
+   }
+  },
+  {
+   "id": "ex1",
+   "name": "Ruby & Sapphire",
+   "releaseDate": "2003-07-01",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 109,
+    "total": 109
+   }
+  },
+  {
+   "id": "ex2",
+   "name": "Sandstorm",
+   "releaseDate": "2003-09-18",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 100,
+    "total": 100
+   }
+  },
+  {
+   "id": "np",
+   "name": "Nintendo Black Star Promos",
+   "releaseDate": "2003-10-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 40,
+    "total": 40
+   }
+  },
+  {
+   "id": "ex3",
+   "name": "Dragon",
+   "releaseDate": "2003-11-24",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 97,
+    "total": 100
+   }
+  },
+  {
+   "id": "ex4",
+   "name": "Team Magma vs Team Aqua",
+   "releaseDate": "2004-03-01",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 95,
+    "total": 97
+   }
+  },
+  {
+   "id": "ex5",
+   "name": "Hidden Legends",
+   "releaseDate": "2004-06-01",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 101,
+    "total": 102
+   }
+  },
+  {
+   "id": "ex5.5",
+   "name": "Poké Card Creator Pack",
+   "releaseDate": "2004-07-01",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 5,
+    "total": 5
+   }
+  },
+  {
+   "id": "tk-ex-latio",
+   "name": "EX trainer Kit (Latios)",
+   "releaseDate": "2004-07-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 10,
+    "total": 10
+   }
+  },
+  {
+   "id": "tk-ex-latia",
+   "name": "EX trainer Kit (Latias)",
+   "releaseDate": "2004-07-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 10,
+    "total": 10
+   }
+  },
+  {
+   "id": "ex6",
+   "name": "FireRed & LeafGreen",
+   "releaseDate": "2004-09-01",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 112,
+    "total": 116
+   }
+  },
+  {
+   "id": "pop1",
+   "name": "POP Series 1",
+   "releaseDate": "2004-09-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 17,
+    "total": 17
+   }
+  },
+  {
+   "id": "ex7",
+   "name": "Team Rocket Returns",
+   "releaseDate": "2004-11-01",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 109,
+    "total": 111
+   }
+  },
+  {
+   "id": "ex8",
+   "name": "Deoxys",
+   "releaseDate": "2005-02-01",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 107,
+    "total": 108
+   }
+  },
+  {
+   "id": "ex9",
+   "name": "Emerald",
+   "releaseDate": "2005-05-09",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 106,
+    "total": 107
+   }
+  },
+  {
+   "id": "pop2",
+   "name": "POP Series 2",
+   "releaseDate": "2005-08-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 17,
+    "total": 17
+   }
+  },
+  {
+   "id": "exu",
+   "name": "Unseen Forces Unown Collection",
+   "releaseDate": "2005-08-22",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 28,
+    "total": 28
+   }
+  },
+  {
+   "id": "ex10",
+   "name": "Unseen Forces",
+   "releaseDate": "2005-08-22",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 115,
+    "total": 117
+   }
+  },
+  {
+   "id": "ex11",
+   "name": "Delta Species",
+   "releaseDate": "2005-10-31",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 113,
+    "total": 114
+   }
+  },
+  {
+   "id": "ex12",
+   "name": "Legend Maker",
+   "releaseDate": "2006-02-13",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 92,
+    "total": 93
+   }
+  },
+  {
+   "id": "tk-ex-p",
+   "name": "EX trainer Kit 2 (Plusle)",
+   "releaseDate": "2006-03-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "tk-ex-m",
+   "name": "EX trainer Kit 2 (Minun)",
+   "releaseDate": "2006-03-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "pop3",
+   "name": "POP Series 3",
+   "releaseDate": "2006-04-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 17,
+    "total": 17
+   }
+  },
+  {
+   "id": "ex13",
+   "name": "Holon Phantoms",
+   "releaseDate": "2006-05-03",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 110,
+    "total": 111
+   }
+  },
+  {
+   "id": "pop4",
+   "name": "POP Series 4",
+   "releaseDate": "2006-08-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 17,
+    "total": 17
+   }
+  },
+  {
+   "id": "ex14",
+   "name": "Crystal Guardians",
+   "releaseDate": "2006-08-30",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 100,
+    "total": 100
+   }
+  },
+  {
+   "id": "ex15",
+   "name": "Dragon Frontiers",
+   "releaseDate": "2006-11-08",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 101,
+    "total": 101
+   }
+  },
+  {
+   "id": "ex16",
+   "name": "Power Keepers",
+   "releaseDate": "2007-02-17",
+   "serie": {
+    "id": "ex"
+   },
+   "cardCount": {
+    "official": 108,
+    "total": 108
+   }
+  },
+  {
+   "id": "pop5",
+   "name": "POP Series 5",
+   "releaseDate": "2007-03-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 17,
+    "total": 17
+   }
+  },
+  {
+   "id": "dp1",
+   "name": "Diamond & Pearl",
+   "releaseDate": "2007-05-01",
+   "serie": {
+    "id": "dp"
+   },
+   "cardCount": {
+    "official": 130,
+    "total": 130
+   }
+  },
+  {
+   "id": "dpp",
+   "name": "DP Black Star Promos",
+   "releaseDate": "2007-05-01",
+   "serie": {
+    "id": "dp"
+   },
+   "cardCount": {
+    "official": 56,
+    "total": 56
+   }
+  },
+  {
+   "id": "dp2",
+   "name": "Mysterious Treasures",
+   "releaseDate": "2007-08-01",
+   "serie": {
+    "id": "dp"
+   },
+   "cardCount": {
+    "official": 123,
+    "total": 124
+   }
+  },
+  {
+   "id": "pop6",
+   "name": "POP Series 6",
+   "releaseDate": "2007-09-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 17,
+    "total": 17
+   }
+  },
+  {
+   "id": "tk-dp-l",
+   "name": "DP trainer Kit (Lucario)",
+   "releaseDate": "2007-09-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 11,
+    "total": 11
+   }
+  },
+  {
+   "id": "tk-dp-m",
+   "name": "DP trainer Kit (Manaphy)",
+   "releaseDate": "2007-09-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "dp3",
+   "name": "Secret Wonders",
+   "releaseDate": "2007-11-01",
+   "serie": {
+    "id": "dp"
+   },
+   "cardCount": {
+    "official": 132,
+    "total": 132
+   }
+  },
+  {
+   "id": "dp4",
+   "name": "Great Encounters",
+   "releaseDate": "2008-02-01",
+   "serie": {
+    "id": "dp"
+   },
+   "cardCount": {
+    "official": 106,
+    "total": 106
+   }
+  },
+  {
+   "id": "pop7",
+   "name": "POP Series 7",
+   "releaseDate": "2008-03-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 17,
+    "total": 17
+   }
+  },
+  {
+   "id": "dp5",
+   "name": "Majestic Dawn",
+   "releaseDate": "2008-05-01",
+   "serie": {
+    "id": "dp"
+   },
+   "cardCount": {
+    "official": 100,
+    "total": 100
+   }
+  },
+  {
+   "id": "dp6",
+   "name": "Legends Awakened",
+   "releaseDate": "2008-08-01",
+   "serie": {
+    "id": "dp"
+   },
+   "cardCount": {
+    "official": 146,
+    "total": 146
+   }
+  },
+  {
+   "id": "pop8",
+   "name": "POP Series 8",
+   "releaseDate": "2008-09-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 17,
+    "total": 17
+   }
+  },
+  {
+   "id": "dp7",
+   "name": "Stormfront",
+   "releaseDate": "2008-11-01",
+   "serie": {
+    "id": "dp"
+   },
+   "cardCount": {
+    "official": 100,
+    "total": 106
+   }
+  },
+  {
+   "id": "pl1",
+   "name": "Platinum",
+   "releaseDate": "2009-02-11",
+   "serie": {
+    "id": "pl"
+   },
+   "cardCount": {
+    "official": 127,
+    "total": 133
+   }
+  },
+  {
+   "id": "pop9",
+   "name": "POP Series 9",
+   "releaseDate": "2009-03-01",
+   "serie": {
+    "id": "pop"
+   },
+   "cardCount": {
+    "official": 17,
+    "total": 17
+   }
+  },
+  {
+   "id": "pl2",
+   "name": "Rising Rivals",
+   "releaseDate": "2009-05-16",
+   "serie": {
+    "id": "pl"
+   },
+   "cardCount": {
+    "official": 111,
+    "total": 120
+   }
+  },
+  {
+   "id": "pl3",
+   "name": "Supreme Victors",
+   "releaseDate": "2009-08-19",
+   "serie": {
+    "id": "pl"
+   },
+   "cardCount": {
+    "official": 147,
+    "total": 153
+   }
+  },
+  {
+   "id": "pl4",
+   "name": "Arceus",
+   "releaseDate": "2009-11-04",
+   "serie": {
+    "id": "pl"
+   },
+   "cardCount": {
+    "official": 99,
+    "total": 111
+   }
+  },
+  {
+   "id": "ru1",
+   "name": "Pokémon Rumble",
+   "releaseDate": "2009-12-02",
+   "serie": {
+    "id": "pl"
+   },
+   "cardCount": {
+    "official": 16,
+    "total": 16
+   }
+  },
+  {
+   "id": "hgss1",
+   "name": "HeartGold SoulSilver",
+   "releaseDate": "2010-02-10",
+   "serie": {
+    "id": "hgss"
+   },
+   "cardCount": {
+    "official": 123,
+    "total": 124
+   }
+  },
+  {
+   "id": "hgssp",
+   "name": "HGSS Black Star Promos",
+   "releaseDate": "2010-02-11",
+   "serie": {
+    "id": "hgss"
+   },
+   "cardCount": {
+    "official": 25,
+    "total": 25
+   }
+  },
+  {
+   "id": "tk-hs-r",
+   "name": "HS trainer Kit (Raichu)",
+   "releaseDate": "2010-05-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "tk-hs-g",
+   "name": "HS trainer Kit (Gyarados)",
+   "releaseDate": "2010-05-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "hgss2",
+   "name": "Unleashed",
+   "releaseDate": "2010-05-12",
+   "serie": {
+    "id": "hgss"
+   },
+   "cardCount": {
+    "official": 95,
+    "total": 96
+   }
+  },
+  {
+   "id": "hgss3",
+   "name": "Undaunted",
+   "releaseDate": "2010-08-18",
+   "serie": {
+    "id": "hgss"
+   },
+   "cardCount": {
+    "official": 90,
+    "total": 91
+   }
+  },
+  {
+   "id": "hgss4",
+   "name": "Triumphant",
+   "releaseDate": "2010-11-03",
+   "serie": {
+    "id": "hgss"
+   },
+   "cardCount": {
+    "official": 102,
+    "total": 103
+   }
+  },
+  {
+   "id": "col1",
+   "name": "Call of Legends",
+   "releaseDate": "2011-02-09",
+   "serie": {
+    "id": "col"
+   },
+   "cardCount": {
+    "official": 95,
+    "total": 106
+   }
+  },
+  {
+   "id": "bw1",
+   "name": "Black & White",
+   "releaseDate": "2011-04-25",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 114,
+    "total": 115
+   }
+  },
+  {
+   "id": "bwp",
+   "name": "BW Black Star Promos",
+   "releaseDate": "2011-04-26",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 101,
+    "total": 101
+   }
+  },
+  {
+   "id": "2011bw",
+   "name": "McDonald's Collection 2011",
+   "releaseDate": "2011-06-17",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "bw2",
+   "name": "Emerging Powers",
+   "releaseDate": "2011-08-31",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 98,
+    "total": 98
+   }
+  },
+  {
+   "id": "tk-bw-z",
+   "name": "BW trainer Kit (Zoroark)",
+   "releaseDate": "2011-09-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "tk-bw-e",
+   "name": "BW trainer Kit (Excadrill)",
+   "releaseDate": "2011-09-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "bw3",
+   "name": "Noble Victories",
+   "releaseDate": "2011-11-16",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 101,
+    "total": 102
+   }
+  },
+  {
+   "id": "bw4",
+   "name": "Next Destinies",
+   "releaseDate": "2012-02-08",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 99,
+    "total": 103
+   }
+  },
+  {
+   "id": "bw5",
+   "name": "Dark Explorers",
+   "releaseDate": "2012-05-09",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 108,
+    "total": 111
+   }
+  },
+  {
+   "id": "2012bw",
+   "name": "McDonald's Collection 2012",
+   "releaseDate": "2012-06-15",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "bw6",
+   "name": "Dragons Exalted",
+   "releaseDate": "2012-08-15",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 124,
+    "total": 128
+   }
+  },
+  {
+   "id": "dv1",
+   "name": "Dragon Vault",
+   "releaseDate": "2012-10-05",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 20,
+    "total": 21
+   }
+  },
+  {
+   "id": "bw7",
+   "name": "Boundaries Crossed",
+   "releaseDate": "2012-11-07",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 149,
+    "total": 153
+   }
+  },
+  {
+   "id": "bw8",
+   "name": "Plasma Storm",
+   "releaseDate": "2013-02-06",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 135,
+    "total": 138
+   }
+  },
+  {
+   "id": "bw9",
+   "name": "Plasma Freeze",
+   "releaseDate": "2013-05-08",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 116,
+    "total": 122
+   }
+  },
+  {
+   "id": "bw10",
+   "name": "Plasma Blast",
+   "releaseDate": "2013-08-14",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 101,
+    "total": 105
+   }
+  },
+  {
+   "id": "xyp",
+   "name": "XY Black Star Promos",
+   "releaseDate": "2013-10-12",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 211,
+    "total": 216
+   }
+  },
+  {
+   "id": "rc",
+   "name": "Radiant Collection",
+   "releaseDate": "2013-11-06",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 25,
+    "total": 25
+   }
+  },
+  {
+   "id": "bw11",
+   "name": "Legendary Treasures",
+   "releaseDate": "2013-11-06",
+   "serie": {
+    "id": "bw"
+   },
+   "cardCount": {
+    "official": 113,
+    "total": 140
+   }
+  },
+  {
+   "id": "xy0",
+   "name": "Kalos Starter Set",
+   "releaseDate": "2013-11-08",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 39,
+    "total": 39
+   }
+  },
+  {
+   "id": "xy1",
+   "name": "XY",
+   "releaseDate": "2014-02-05",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 146,
+    "total": 146
+   }
+  },
+  {
+   "id": "xya",
+   "name": "Yellow A Alternate",
+   "releaseDate": "2014-02-05",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 6,
+    "total": 6
+   }
+  },
+  {
+   "id": "tk-xy-sy",
+   "name": "XY trainer Kit (Sylveon)",
+   "releaseDate": "2014-03-12",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "tk-xy-n",
+   "name": "XY trainer Kit (Noivern)",
+   "releaseDate": "2014-03-12",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "xy2",
+   "name": "Flashfire",
+   "releaseDate": "2014-05-07",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 106,
+    "total": 110
+   }
+  },
+  {
+   "id": "2014xy",
+   "name": "McDonald's Collection 2014",
+   "releaseDate": "2014-05-23",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "xy3",
+   "name": "Furious Fists",
+   "releaseDate": "2014-08-13",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 111,
+    "total": 114
+   }
+  },
+  {
+   "id": "tk-xy-b",
+   "name": "XY trainer Kit (Bisharp)",
+   "releaseDate": "2014-11-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "tk-xy-w",
+   "name": "XY trainer Kit (Wigglytuff)",
+   "releaseDate": "2014-11-01",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "xy4",
+   "name": "Phantom Forces",
+   "releaseDate": "2014-11-05",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 119,
+    "total": 124
+   }
+  },
+  {
+   "id": "xy5",
+   "name": "Primal Clash",
+   "releaseDate": "2015-02-04",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 160,
+    "total": 164
+   }
+  },
+  {
+   "id": "dc1",
+   "name": "Double Crisis",
+   "releaseDate": "2015-03-25",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 34,
+    "total": 34
+   }
+  },
+  {
+   "id": "tk-xy-latio",
+   "name": "XY trainer Kit (Latios)",
+   "releaseDate": "2015-04-29",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "tk-xy-latia",
+   "name": "XY trainer Kit (Latias)",
+   "releaseDate": "2015-04-29",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "xy6",
+   "name": "Roaring Skies",
+   "releaseDate": "2015-05-06",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 108,
+    "total": 112
+   }
+  },
+  {
+   "id": "xy7",
+   "name": "Ancient Origins",
+   "releaseDate": "2015-08-12",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 98,
+    "total": 101
+   }
+  },
+  {
+   "id": "xy8",
+   "name": "BREAKthrough",
+   "releaseDate": "2015-11-04",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 162,
+    "total": 165
+   }
+  },
+  {
+   "id": "2015xy",
+   "name": "McDonald's Collection 2015",
+   "releaseDate": "2015-11-27",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "xy9",
+   "name": "BREAKpoint",
+   "releaseDate": "2016-02-03",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 122,
+    "total": 126
+   }
+  },
+  {
+   "id": "g1",
+   "name": "Generations",
+   "releaseDate": "2016-02-22",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 83,
+    "total": 117
+   }
+  },
+  {
+   "id": "tk-xy-su",
+   "name": "XY trainer Kit (Suicune)",
+   "releaseDate": "2016-04-27",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "tk-xy-p",
+   "name": "XY trainer Kit (Pikachu Libre)",
+   "releaseDate": "2016-04-27",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "xy10",
+   "name": "Fates Collide",
+   "releaseDate": "2016-05-02",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 124,
+    "total": 129
+   }
+  },
+  {
+   "id": "xy11",
+   "name": "Steam Siege",
+   "releaseDate": "2016-08-03",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 114,
+    "total": 116
+   }
+  },
+  {
+   "id": "2016xy",
+   "name": "McDonald's Collection 2016",
+   "releaseDate": "2016-08-20",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "xy12",
+   "name": "Evolutions",
+   "releaseDate": "2016-11-02",
+   "serie": {
+    "id": "xy"
+   },
+   "cardCount": {
+    "official": 108,
+    "total": 113
+   }
+  },
+  {
+   "id": "sm1",
+   "name": "Sun & Moon",
+   "releaseDate": "2017-02-03",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 149,
+    "total": 172
+   }
+  },
+  {
+   "id": "smp",
+   "name": "SM Black Star Promos",
+   "releaseDate": "2017-02-03",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 248,
+    "total": 248
+   }
+  },
+  {
+   "id": "tk-sm-l",
+   "name": "SM trainer Kit (Lycanroc)",
+   "releaseDate": "2017-04-21",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "tk-sm-r",
+   "name": "SM trainer Kit (Alolan Raichu)",
+   "releaseDate": "2017-04-21",
+   "serie": {
+    "id": "tk"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "sm2",
+   "name": "Guardians Rising",
+   "releaseDate": "2017-05-05",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 145,
+    "total": 169
+   }
+  },
+  {
+   "id": "2017sm",
+   "name": "McDonald's Collection 2017",
+   "releaseDate": "2017-08-03",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "sm3",
+   "name": "Burning Shadows",
+   "releaseDate": "2017-08-04",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 147,
+    "total": 169
+   }
+  },
+  {
+   "id": "sm3.5",
+   "name": "Shining Legends",
+   "releaseDate": "2017-10-06",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 73,
+    "total": 78
+   }
+  },
+  {
+   "id": "sm4",
+   "name": "Crimson Invasion",
+   "releaseDate": "2017-11-03",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 111,
+    "total": 125
+   }
+  },
+  {
+   "id": "sm5",
+   "name": "Ultra Prism",
+   "releaseDate": "2018-02-02",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 156,
+    "total": 173
+   }
+  },
+  {
+   "id": "sm6",
+   "name": "Forbidden Light",
+   "releaseDate": "2018-05-04",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 131,
+    "total": 146
+   }
+  },
+  {
+   "id": "sm7",
+   "name": "Celestial Storm",
+   "releaseDate": "2018-08-03",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 168,
+    "total": 183
+   }
+  },
+  {
+   "id": "sm7.5",
+   "name": "Dragon Majesty",
+   "releaseDate": "2018-09-07",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 70,
+    "total": 78
+   }
+  },
+  {
+   "id": "2018sm",
+   "name": "McDonald's Collection 2018",
+   "releaseDate": "2018-10-19",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "sm8",
+   "name": "Lost Thunder",
+   "releaseDate": "2018-11-02",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 214,
+    "total": 236
+   }
+  },
+  {
+   "id": "sm9",
+   "name": "Team Up",
+   "releaseDate": "2019-01-31",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 181,
+    "total": 196
+   }
+  },
+  {
+   "id": "det1",
+   "name": "Detective Pikachu",
+   "releaseDate": "2019-03-29",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 18,
+    "total": 19
+   }
+  },
+  {
+   "id": "sm10",
+   "name": "Unbroken Bonds",
+   "releaseDate": "2019-05-03",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 214,
+    "total": 234
+   }
+  },
+  {
+   "id": "sm11",
+   "name": "Unified Minds",
+   "releaseDate": "2019-08-02",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 236,
+    "total": 258
+   }
+  },
+  {
+   "id": "sm115",
+   "name": "Hidden Fates",
+   "releaseDate": "2019-08-23",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 68,
+    "total": 69
+   }
+  },
+  {
+   "id": "sma",
+   "name": "Hidden Fates Shiny Vault",
+   "releaseDate": "2019-08-23",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 94,
+    "total": 94
+   }
+  },
+  {
+   "id": "2019sm",
+   "name": "McDonald's Collection 2019",
+   "releaseDate": "2019-10-15",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 12,
+    "total": 12
+   }
+  },
+  {
+   "id": "sm12",
+   "name": "Cosmic Eclipse",
+   "releaseDate": "2019-11-01",
+   "serie": {
+    "id": "sm"
+   },
+   "cardCount": {
+    "official": 236,
+    "total": 271
+   }
+  },
+  {
+   "id": "swshp",
+   "name": "SWSH Black Star Promos",
+   "releaseDate": "2019-11-15",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 307,
+    "total": 307
+   }
+  },
+  {
+   "id": "swsh1",
+   "name": "Sword & Shield",
+   "releaseDate": "2020-02-07",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 202,
+    "total": 216
+   }
+  },
+  {
+   "id": "swsh2",
+   "name": "Rebel Clash",
+   "releaseDate": "2020-05-01",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 192,
+    "total": 209
+   }
+  },
+  {
+   "id": "swsh3",
+   "name": "Darkness Ablaze",
+   "releaseDate": "2020-08-14",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 189,
+    "total": 201
+   }
+  },
+  {
+   "id": "fut2020",
+   "name": "Pokémon Futsal 2020",
+   "releaseDate": "2020-09-11",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 5,
+    "total": 5
+   }
+  },
+  {
+   "id": "swsh3.5",
+   "name": "Champion's Path",
+   "releaseDate": "2020-09-25",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 73,
+    "total": 80
+   }
+  },
+  {
+   "id": "swsh4",
+   "name": "Vivid Voltage",
+   "releaseDate": "2020-11-13",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 185,
+    "total": 203
+   }
+  },
+  {
+   "id": "2021swsh",
+   "name": "McDonald's Collection 2021",
+   "releaseDate": "2021-02-09",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 25,
+    "total": 25
+   }
+  },
+  {
+   "id": "swsh4.5sv",
+   "name": "Shining Fates Shiny Vault",
+   "releaseDate": "2021-02-19",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 122,
+    "total": 122
+   }
+  },
+  {
+   "id": "swsh4.5",
+   "name": "Shining Fates",
+   "releaseDate": "2021-02-19",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 72,
+    "total": 73
+   }
+  },
+  {
+   "id": "swsh5",
+   "name": "Battle Styles",
+   "releaseDate": "2021-03-19",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 163,
+    "total": 183
+   }
+  },
+  {
+   "id": "swsh6",
+   "name": "Chilling Reign",
+   "releaseDate": "2021-06-18",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 198,
+    "total": 233
+   }
+  },
+  {
+   "id": "swsh7",
+   "name": "Evolving Skies",
+   "releaseDate": "2021-08-27",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 203,
+    "total": 237
+   }
+  },
+  {
+   "id": "cel25cc",
+   "name": "Celebrations Classic Collection",
+   "releaseDate": "2021-10-08",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 25,
+    "total": 25
+   }
+  },
+  {
+   "id": "cel25",
+   "name": "Celebrations",
+   "releaseDate": "2021-10-08",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 25,
+    "total": 25
+   }
+  },
+  {
+   "id": "swsh8",
+   "name": "Fusion Strike",
+   "releaseDate": "2021-11-12",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 264,
+    "total": 284
+   }
+  },
+  {
+   "id": "swsh9",
+   "name": "Brilliant Stars",
+   "releaseDate": "2022-02-25",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 172,
+    "total": 186
+   }
+  },
+  {
+   "id": "swsh9tg",
+   "name": "Brilliant Stars Trainer Gallery",
+   "releaseDate": "2022-02-25",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "swsh10",
+   "name": "Astral Radiance",
+   "releaseDate": "2022-05-27",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 189,
+    "total": 216
+   }
+  },
+  {
+   "id": "swsh10tg",
+   "name": "Astral Radiance Trainer Gallery",
+   "releaseDate": "2022-05-27",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "swsh10.5",
+   "name": "Pokémon GO",
+   "releaseDate": "2022-07-01",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 78,
+    "total": 88
+   }
+  },
+  {
+   "id": "2022swsh",
+   "name": "McDonald's Collection 2022",
+   "releaseDate": "2022-08-03",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 15,
+    "total": 15
+   }
+  },
+  {
+   "id": "swsh11",
+   "name": "Lost Origin",
+   "releaseDate": "2022-09-09",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 196,
+    "total": 217
+   }
+  },
+  {
+   "id": "swsh11tg",
+   "name": "Lost Origin Trainer Gallery",
+   "releaseDate": "2022-09-09",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "swsh12",
+   "name": "Silver Tempest",
+   "releaseDate": "2022-11-11",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 195,
+    "total": 215
+   }
+  },
+  {
+   "id": "swsh12tg",
+   "name": "Silver Tempest Trainer Gallery",
+   "releaseDate": "2022-11-11",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "swsh12.5gg",
+   "name": "Crown Zenith Galarian Gallery",
+   "releaseDate": "2023-01-20",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 70,
+    "total": 70
+   }
+  },
+  {
+   "id": "swsh12.5",
+   "name": "Crown Zenith",
+   "releaseDate": "2023-01-20",
+   "serie": {
+    "id": "swsh"
+   },
+   "cardCount": {
+    "official": 159,
+    "total": 160
+   }
+  },
+  {
+   "id": "sve",
+   "name": "Scarlet & Violet Energy",
+   "releaseDate": "2023-03-31",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 24,
+    "total": 24
+   }
+  },
+  {
+   "id": "sv01",
+   "name": "Scarlet & Violet",
+   "releaseDate": "2023-03-31",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 198,
+    "total": 258
+   }
+  },
+  {
+   "id": "svp",
+   "name": "SVP Black Star Promos",
+   "releaseDate": "2023-03-31",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 225,
+    "total": 226
+   }
+  },
+  {
+   "id": "sv02",
+   "name": "Paldea Evolved",
+   "releaseDate": "2023-06-09",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 193,
+    "total": 279
+   }
+  },
+  {
+   "id": "2023sv",
+   "name": "McDonald's Collection 2023",
+   "releaseDate": "2023-08-01",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 15,
+    "total": 15
+   }
+  },
+  {
+   "id": "sv03",
+   "name": "Obsidian Flames",
+   "releaseDate": "2023-08-11",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 197,
+    "total": 230
+   }
+  },
+  {
+   "id": "sv03.5",
+   "name": "151",
+   "releaseDate": "2023-09-22",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 165,
+    "total": 207
+   }
+  },
+  {
+   "id": "mfb",
+   "name": "My First Battle",
+   "releaseDate": "2023-09-29",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 48,
+    "total": 48
+   }
+  },
+  {
+   "id": "sv04",
+   "name": "Paradox Rift",
+   "releaseDate": "2023-11-03",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 182,
+    "total": 266
+   }
+  },
+  {
+   "id": "sv04.5",
+   "name": "Paldean Fates",
+   "releaseDate": "2024-01-26",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 91,
+    "total": 245
+   }
+  },
+  {
+   "id": "sv05",
+   "name": "Temporal Forces",
+   "releaseDate": "2024-03-22",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 162,
+    "total": 218
+   }
+  },
+  {
+   "id": "sv06",
+   "name": "Twilight Masquerade",
+   "releaseDate": "2024-05-24",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 167,
+    "total": 226
+   }
+  },
+  {
+   "id": "sv06.5",
+   "name": "Shrouded Fable",
+   "releaseDate": "2024-08-02",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 64,
+    "total": 99
+   }
+  },
+  {
+   "id": "sv07",
+   "name": "Stellar Crown",
+   "releaseDate": "2024-09-13",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 142,
+    "total": 175
+   }
+  },
+  {
+   "id": "A1",
+   "name": "Genetic Apex",
+   "releaseDate": "2024-10-30",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 226,
+    "total": 286
+   }
+  },
+  {
+   "id": "P-A",
+   "name": "Promos-A",
+   "releaseDate": "2024-10-30",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 0,
+    "total": 100
+   }
+  },
+  {
+   "id": "sv08",
+   "name": "Surging Sparks",
+   "releaseDate": "2024-11-08",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 191,
+    "total": 252
+   }
+  },
+  {
+   "id": "2024sv",
+   "name": "McDonald's Collection 2024",
+   "releaseDate": "2024-12-04",
+   "serie": {
+    "id": "mc"
+   },
+   "cardCount": {
+    "official": 15,
+    "total": 15
+   }
+  },
+  {
+   "id": "A1a",
+   "name": "Mythical Island",
+   "releaseDate": "2024-12-17",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 68,
+    "total": 86
+   }
+  },
+  {
+   "id": "sv08.5",
+   "name": "Prismatic Evolutions",
+   "releaseDate": "2025-01-17",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 131,
+    "total": 180
+   }
+  },
+  {
+   "id": "A2",
+   "name": "Space-Time Smackdown",
+   "releaseDate": "2025-01-30",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 140,
+    "total": 207
+   }
+  },
+  {
+   "id": "A2a",
+   "name": "Triumphant Light",
+   "releaseDate": "2025-02-28",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 75,
+    "total": 96
+   }
+  },
+  {
+   "id": "A2b",
+   "name": "Shining Revelry",
+   "releaseDate": "2025-03-27",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 72,
+    "total": 111
+   }
+  },
+  {
+   "id": "sv09",
+   "name": "Journey Together",
+   "releaseDate": "2025-03-28",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 159,
+    "total": 190
+   }
+  },
+  {
+   "id": "A3",
+   "name": "Celestial Guardians",
+   "releaseDate": "2025-04-30",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 155,
+    "total": 239
+   }
+  },
+  {
+   "id": "A3a",
+   "name": "Extradimensional Crisis",
+   "releaseDate": "2025-05-29",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 69,
+    "total": 103
+   }
+  },
+  {
+   "id": "sv10",
+   "name": "Destined Rivals",
+   "releaseDate": "2025-05-30",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 182,
+    "total": 244
+   }
+  },
+  {
+   "id": "A3b",
+   "name": "Eevee Grove",
+   "releaseDate": "2025-06-26",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 69,
+    "total": 107
+   }
+  },
+  {
+   "id": "sv10.5w",
+   "name": "White Flare",
+   "releaseDate": "2025-07-17",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 86,
+    "total": 173
+   }
+  },
+  {
+   "id": "sv10.5b",
+   "name": "Black Bolt",
+   "releaseDate": "2025-07-17",
+   "serie": {
+    "id": "sv"
+   },
+   "cardCount": {
+    "official": 86,
+    "total": 172
+   }
+  },
+  {
+   "id": "A4",
+   "name": "Wisdom of Sea and Sky",
+   "releaseDate": "2025-07-30",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 161,
+    "total": 241
+   }
+  },
+  {
+   "id": "A4a",
+   "name": "Secluded Springs",
+   "releaseDate": "2025-08-28",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 71,
+    "total": 105
+   }
+  },
+  {
+   "id": "mee",
+   "name": "Mega Evolution Energy",
+   "releaseDate": "2025-09-25",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 16,
+    "total": 16
+   }
+  },
+  {
+   "id": "mep",
+   "name": "MEP Black Star Promos",
+   "releaseDate": "2025-09-26",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 0,
+    "total": 112
+   }
+  },
+  {
+   "id": "me01",
+   "name": "Mega Evolution",
+   "releaseDate": "2025-09-26",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 132,
+    "total": 188
+   }
+  },
+  {
+   "id": "B1",
+   "name": "Mega Rising",
+   "releaseDate": "2025-10-30",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 226,
+    "total": 331
+   }
+  },
+  {
+   "id": "me02",
+   "name": "Phantasmal Flames",
+   "releaseDate": "2025-11-14",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 94,
+    "total": 130
+   }
+  },
+  {
+   "id": "B1a",
+   "name": "Crimson Blaze",
+   "releaseDate": "2025-12-17",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 69,
+    "total": 103
+   }
+  },
+  {
+   "id": "B2",
+   "name": "Fantastical Parade",
+   "releaseDate": "2026-01-29",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 155,
+    "total": 234
+   }
+  },
+  {
+   "id": "me02.5",
+   "name": "Ascended Heroes",
+   "releaseDate": "2026-01-30",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 217,
+    "total": 295
+   }
+  },
+  {
+   "id": "B2a",
+   "name": "Paldean Wonders",
+   "releaseDate": "2026-02-26",
+   "serie": {
+    "id": "tcgp"
+   },
+   "cardCount": {
+    "official": 93,
+    "total": 131
+   }
+  },
+  {
+   "id": "me03",
+   "name": "Perfect Order",
+   "releaseDate": "2026-03-27",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 88,
+    "total": 124
+   }
+  },
+  {
+   "id": "me04",
+   "name": "Chaos Rising",
+   "releaseDate": "2026-05-22",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 86,
+    "total": 122
+   }
+  },
+  {
+   "id": "me05",
+   "name": "Pitch Black",
+   "releaseDate": "2026-07-17",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 84,
+    "total": 120
+   }
+  },
+  {
+   "id": "30th",
+   "name": "30th Celebration",
+   "releaseDate": "2026-09-16",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 128,
+    "total": 161
+   }
+  },
+  {
+   "id": "30th-c",
+   "name": "30th Classic Collection",
+   "releaseDate": "2026-09-16",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 30,
+    "total": 30
+   }
+  },
+  {
+   "id": "me06",
+   "name": "Delta Reign",
+   "releaseDate": "2026-11-06",
+   "serie": {
+    "id": "me"
+   },
+   "cardCount": {
+    "official": 103,
+    "total": 141
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "sv03.5-025",
+   "localId": "025",
+   "name": "Pikachu",
+   "category": "Pokemon",
+   "hp": 60,
+   "types": [
+    "Lightning"
+   ],
+   "stage": "Basic",
+   "rarity": "Common",
+   "regulationMark": "G",
+   "illustrator": "Naoyo Kimura",
+   "image": "https://assets.tcgdex.net/en/sv/sv03.5/025",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": "When it is angered, it immediately discharges the energy stored in the pouches in its cheeks.",
+   "set": {
+    "id": "sv03.5",
+    "name": "151",
+    "cardCount": {
+     "official": 165,
+     "total": 207
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": true
+   },
+   "variants": {
+    "normal": true,
+    "reverse": true,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Charge",
+     "cost": [
+      "Lightning"
+     ],
+     "damage": null,
+     "effect": "Search your deck for a Basic {L} Energy card and attach it to this Pokémon. Then, shuffle your deck."
+    },
+    {
+     "name": "Pika Punch",
+     "cost": [
+      "Lightning",
+      "Lightning",
+      "Colorless"
+     ],
+     "damage": "50",
+     "effect": null
+    }
+   ],
+   "abilities": null,
+   "weaknesses": [
+    {
+     "type": "Fighting",
+     "value": "×2"
+    }
+   ],
+   "resistances": null,
+   "retreat": 1
+  },
+  {
+   "id": "base1-58",
+   "localId": "58",
+   "name": "Pikachu",
+   "category": "Pokemon",
+   "hp": 40,
+   "types": [
+    "Lightning"
+   ],
+   "stage": "Basic",
+   "rarity": "Common",
+   "regulationMark": null,
+   "illustrator": "Mitsuhiro Arita",
+   "image": "https://assets.tcgdex.net/en/base/base1/58",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": "When several of these Pokémon gather, their electricity can cause lightning storms.",
+   "set": {
+    "id": "base1",
+    "name": "Base Set",
+    "cardCount": {
+     "official": 102,
+     "total": 102
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": false
+   },
+   "variants": {
+    "normal": true,
+    "reverse": false,
+    "holo": false,
+    "firstEdition": true
+   },
+   "attacks": [
+    {
+     "name": "Gnaw",
+     "cost": [
+      "Colorless"
+     ],
+     "damage": "10",
+     "effect": null
+    },
+    {
+     "name": "Thunder Jolt",
+     "cost": [
+      "Lightning",
+      "Colorless"
+     ],
+     "damage": "30",
+     "effect": "Flip a coin. If tails, Pikachu does 10 damage to itself."
+    }
+   ],
+   "abilities": null,
+   "weaknesses": [
+    {
+     "type": "Fighting",
+     "value": "×2"
+    }
+   ],
+   "resistances": null,
+   "retreat": 1
+  },
+  {
+   "id": "A2b-022",
+   "localId": "022",
+   "name": "Pikachu ex",
+   "category": "Pokemon",
+   "hp": 120,
+   "types": [
+    "Lightning"
+   ],
+   "stage": "Basic",
+   "rarity": "Four Diamond",
+   "regulationMark": null,
+   "illustrator": "PLANETA Igarashi",
+   "image": "https://assets.tcgdex.net/en/tcgp/A2b/022",
+   "suffix": "EX",
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": null,
+   "set": {
+    "id": "A2b",
+    "name": "Shining Revelry",
+    "cardCount": {
+     "official": 72,
+     "total": 111
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": false
+   },
+   "variants": {
+    "normal": true,
+    "reverse": false,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Thunderbolt",
+     "cost": [
+      "Lightning",
+      "Lightning",
+      "Lightning"
+     ],
+     "damage": "150",
+     "effect": "Discard all Energy from this Pokémon."
+    }
+   ],
+   "abilities": null,
+   "weaknesses": [
+    {
+     "type": "Fighting",
+     "value": "+20"
+    }
+   ],
+   "resistances": null,
+   "retreat": 1
+  },
+  {
+   "id": "sv08.5-028",
+   "localId": "028",
+   "name": "Pikachu ex",
+   "category": "Pokemon",
+   "hp": 190,
+   "types": [
+    "Lightning"
+   ],
+   "stage": "Basic",
+   "rarity": "Double rare",
+   "regulationMark": "H",
+   "illustrator": "N-DESIGN Inc.",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/028",
+   "suffix": "ex",
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": null,
+   "set": {
+    "id": "sv08.5",
+    "name": "Prismatic Evolutions",
+    "cardCount": {
+     "official": 131,
+     "total": 180
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Tail Whap",
+     "cost": [
+      "Colorless"
+     ],
+     "damage": "30",
+     "effect": null
+    },
+    {
+     "name": "Thunder",
+     "cost": [
+      "Lightning",
+      "Lightning",
+      "Colorless"
+     ],
+     "damage": "220",
+     "effect": "This Pokémon also does 30 damage to itself."
+    }
+   ],
+   "abilities": null,
+   "weaknesses": [
+    {
+     "type": "Fighting",
+     "value": "×2"
+    }
+   ],
+   "resistances": null,
+   "retreat": 1
+  },
+  {
+   "id": "swsh10.5-011",
+   "localId": "011",
+   "name": "Radiant Charizard",
+   "category": "Pokemon",
+   "hp": 160,
+   "types": [
+    "Fire"
+   ],
+   "stage": "Basic",
+   "rarity": "Radiant Rare",
+   "regulationMark": "F",
+   "illustrator": "Shigenori Negishi",
+   "image": "https://assets.tcgdex.net/en/swsh/swsh10.5/011",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": "It spits fire that is hot enough to melt boulders. It may cause forest fires by blowing flames.",
+   "set": {
+    "id": "swsh10.5",
+    "name": "Pokémon GO",
+    "cardCount": {
+     "official": 78,
+     "total": 88
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Combustion Blast",
+     "cost": [
+      "Fire",
+      "Colorless",
+      "Colorless",
+      "Colorless",
+      "Colorless"
+     ],
+     "damage": "250",
+     "effect": "During your next turn, this Pokémon can't use Combustion Blast."
+    }
+   ],
+   "abilities": [
+    {
+     "type": "Ability",
+     "name": "Excited Heart",
+     "effect": "This Pokémon's attacks cost Colorless less for each Prize card your opponent has taken."
+    }
+   ],
+   "weaknesses": [
+    {
+     "type": "Water",
+     "value": "×2"
+    }
+   ],
+   "resistances": null,
+   "retreat": 3
+  },
+  {
+   "id": "swsh12.5-020",
+   "localId": "020",
+   "name": "Radiant Charizard",
+   "category": "Pokemon",
+   "hp": 160,
+   "types": [
+    "Fire"
+   ],
+   "stage": "Basic",
+   "rarity": "Radiant Rare",
+   "regulationMark": "F",
+   "illustrator": "Kouki Saitou",
+   "image": "https://assets.tcgdex.net/en/swsh/swsh12.5/020",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": "It spits fire that is hot enough to melt boulders. It may cause forest fires by blowing flames.",
+   "set": {
+    "id": "swsh12.5",
+    "name": "Crown Zenith",
+    "cardCount": {
+     "official": 159,
+     "total": 160
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Combustion Blast",
+     "cost": [
+      "Fire",
+      "Colorless",
+      "Colorless",
+      "Colorless",
+      "Colorless"
+     ],
+     "damage": "250",
+     "effect": "During your next turn, this Pokémon can't use Combustion Blast."
+    }
+   ],
+   "abilities": [
+    {
+     "type": "Ability",
+     "name": "Excited Heart",
+     "effect": "This Pokémon's attacks cost Colorless less for each Prize card your opponent has taken."
+    }
+   ],
+   "weaknesses": [
+    {
+     "type": "Water",
+     "value": "×2"
+    }
+   ],
+   "resistances": null,
+   "retreat": 3
+  },
+  {
+   "id": "swsh10-046",
+   "localId": "046",
+   "name": "Radiant Greninja",
+   "category": "Pokemon",
+   "hp": 130,
+   "types": [
+    "Water"
+   ],
+   "stage": "Basic",
+   "rarity": "Radiant Rare",
+   "regulationMark": "F",
+   "illustrator": "Souichirou Gunjima",
+   "image": "https://assets.tcgdex.net/en/swsh/swsh10/046",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": "It appears and vanishes with a ninja's grace. It toys with its enemies using swift movements, while slicing them with throwing stars of sharpest water.",
+   "set": {
+    "id": "swsh10",
+    "name": "Astral Radiance",
+    "cardCount": {
+     "official": 189,
+     "total": 216
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Moonlight Shuriken",
+     "cost": [
+      "Water",
+      "Water",
+      "Colorless"
+     ],
+     "damage": null,
+     "effect": "Discard 2 Energy from this Pokémon. This attack does 90 damage to 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+    }
+   ],
+   "abilities": [
+    {
+     "type": "Ability",
+     "name": "Concealed Cards",
+     "effect": "You must discard an Energy card from your hand in order to use this Ability. Once during your turn, you may draw 2 cards."
+    }
+   ],
+   "weaknesses": [
+    {
+     "type": "Lightning",
+     "value": "×2"
+    }
+   ],
+   "resistances": null,
+   "retreat": 1
+  },
+  {
+   "id": "sv06.5-058",
+   "localId": "058",
+   "name": "Dangerous Laser",
+   "category": "Trainer",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "ACE SPEC Rare",
+   "regulationMark": "H",
+   "illustrator": "inose yukie",
+   "image": "https://assets.tcgdex.net/en/sv/sv06.5/058",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": "Item",
+   "energyType": null,
+   "effect": "Your opponent's Active Pokémon is now Burned and Confused.",
+   "description": null,
+   "set": {
+    "id": "sv06.5",
+    "name": "Shrouded Fable",
+    "cardCount": {
+     "official": 64,
+     "total": 99
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "sv06.5-060",
+   "localId": "060",
+   "name": "Neutralization Zone",
+   "category": "Trainer",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "ACE SPEC Rare",
+   "regulationMark": "H",
+   "illustrator": "imoniii",
+   "image": "https://assets.tcgdex.net/en/sv/sv06.5/060",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": "Stadium",
+   "energyType": null,
+   "effect": "Prevent all damage done to Pokémon that don't have a Rule Box (both yours and your opponent's) by attacks from the opponent's Pokémon ex and Pokémon V. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)\n\nThis card can't be put into your hand or deck from the discard pile.",
+   "description": null,
+   "set": {
+    "id": "sv06.5",
+    "name": "Shrouded Fable",
+    "cardCount": {
+     "official": 64,
+     "total": 99
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "sv06.5-062",
+   "localId": "062",
+   "name": "Poké Vital A",
+   "category": "Trainer",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "ACE SPEC Rare",
+   "regulationMark": "H",
+   "illustrator": "Toyste Beach",
+   "image": "https://assets.tcgdex.net/en/sv/sv06.5/062",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": "Item",
+   "energyType": null,
+   "effect": "Heal 150 damage from 1 of your Pokémon.\n\nThis card can't be put into your hand or deck from the discard pile.",
+   "description": null,
+   "set": {
+    "id": "sv06.5",
+    "name": "Shrouded Fable",
+    "cardCount": {
+     "official": 64,
+     "total": 99
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "P-A-007",
+   "localId": "007",
+   "name": "Professor's Research",
+   "category": "Trainer",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "None",
+   "regulationMark": null,
+   "illustrator": "Naoki Saito",
+   "image": "https://assets.tcgdex.net/en/tcgp/P-A/007",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": "Supporter",
+   "energyType": null,
+   "effect": "Draw 2 cards.",
+   "description": null,
+   "set": {
+    "id": "P-A",
+    "name": "Promos-A",
+    "cardCount": {
+     "official": 0,
+     "total": 100
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": false
+   },
+   "variants": {
+    "normal": true,
+    "reverse": false,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "swsh10.5-078",
+   "localId": "078",
+   "name": "Professor's Research",
+   "category": "Trainer",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "Ultra Rare",
+   "regulationMark": "D",
+   "illustrator": "Yusuke Kozaki",
+   "image": "https://assets.tcgdex.net/en/swsh/swsh10.5/078",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": "Supporter",
+   "energyType": null,
+   "effect": "Discard your hand and draw 7 cards.",
+   "description": null,
+   "set": {
+    "id": "swsh10.5",
+    "name": "Pokémon GO",
+    "cardCount": {
+     "official": 78,
+     "total": 88
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "swsh10.5-084",
+   "localId": "084",
+   "name": "Professor's Research",
+   "category": "Trainer",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "Secret Rare",
+   "regulationMark": "D",
+   "illustrator": "Yusuke Kozaki",
+   "image": "https://assets.tcgdex.net/en/swsh/swsh10.5/084",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": "Supporter",
+   "energyType": null,
+   "effect": "Discard your hand and draw 7 cards.",
+   "description": null,
+   "set": {
+    "id": "swsh10.5",
+    "name": "Pokémon GO",
+    "cardCount": {
+     "official": 78,
+     "total": 88
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "sv04.5-091",
+   "localId": "091",
+   "name": "Ultra Ball",
+   "category": "Trainer",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "Uncommon",
+   "regulationMark": "G",
+   "illustrator": "Ayaka Yoshida",
+   "image": "https://assets.tcgdex.net/en/sv/sv04.5/091",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": "Item",
+   "energyType": null,
+   "effect": "You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+   "description": null,
+   "set": {
+    "id": "sv04.5",
+    "name": "Paldean Fates",
+    "cardCount": {
+     "official": 91,
+     "total": 245
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": true
+   },
+   "variants": {
+    "normal": true,
+    "reverse": true,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "mep-028",
+   "localId": "028",
+   "name": "Celebratory Fanfare",
+   "category": "Trainer",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "Promo",
+   "regulationMark": "I",
+   "illustrator": "Yuu Nishida",
+   "image": null,
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": "Stadium",
+   "energyType": null,
+   "effect": "Once during each player's turn, that player may heal 10 damage from each of their Pokémon. If a player healed any damage in this way, their turn ends.",
+   "description": null,
+   "set": {
+    "id": "mep",
+    "name": "MEP Black Star Promos",
+    "cardCount": {
+     "official": 0,
+     "total": 112
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "sv06.5-055",
+   "localId": "055",
+   "name": "Binding Mochi",
+   "category": "Trainer",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "Uncommon",
+   "regulationMark": "H",
+   "illustrator": "5ban Graphics",
+   "image": "https://assets.tcgdex.net/en/sv/sv06.5/055",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": "Tool",
+   "energyType": null,
+   "effect": "Attacks used by the Poisoned Pokémon this card is attached to do 40 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+   "description": null,
+   "set": {
+    "id": "sv06.5",
+    "name": "Shrouded Fable",
+    "cardCount": {
+     "official": 64,
+     "total": 99
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": true,
+    "reverse": true,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "sve-002",
+   "localId": "002",
+   "name": "Fire Energy",
+   "category": "Energy",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "Common",
+   "regulationMark": null,
+   "illustrator": null,
+   "image": null,
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": "Normal",
+   "effect": null,
+   "description": null,
+   "set": {
+    "id": "sve",
+    "name": "Scarlet & Violet Energy",
+    "cardCount": {
+     "official": 24,
+     "total": 24
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": true,
+    "reverse": true,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "mee-002",
+   "localId": "002",
+   "name": "Fire Energy",
+   "category": "Energy",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "Common",
+   "regulationMark": null,
+   "illustrator": null,
+   "image": null,
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": "Normal",
+   "effect": null,
+   "description": null,
+   "set": {
+    "id": "mee",
+    "name": "Mega Evolution Energy",
+    "cardCount": {
+     "official": 16,
+     "total": 16
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": true,
+    "reverse": true,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "sv09-159",
+   "localId": "159",
+   "name": "Spiky Energy",
+   "category": "Energy",
+   "hp": null,
+   "types": null,
+   "stage": null,
+   "rarity": "Uncommon",
+   "regulationMark": "I",
+   "illustrator": null,
+   "image": "https://assets.tcgdex.net/en/sv/sv09/159",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": "Special",
+   "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 2 damage counters on the Attacking Pokémon.",
+   "description": null,
+   "set": {
+    "id": "sv09",
+    "name": "Journey Together",
+    "cardCount": {
+     "official": 159,
+     "total": 190
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": true,
+    "reverse": true,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": null,
+   "abilities": null,
+   "weaknesses": null,
+   "resistances": null,
+   "retreat": null
+  },
+  {
+   "id": "A1-001",
+   "localId": "001",
+   "name": "Bulbasaur",
+   "category": "Pokemon",
+   "hp": 70,
+   "types": [
+    "Grass"
+   ],
+   "stage": "Basic",
+   "rarity": "One Diamond",
+   "regulationMark": null,
+   "illustrator": "Narumi Sato",
+   "image": "https://assets.tcgdex.net/en/tcgp/A1/001",
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": "There is a plant seed on its back right from the day this Pokémon is born. The seed slowly grows larger.",
+   "set": {
+    "id": "A1",
+    "name": "Genetic Apex",
+    "cardCount": {
+     "official": 226,
+     "total": 286
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": false
+   },
+   "variants": {
+    "normal": true,
+    "reverse": false,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Vine Whip",
+     "cost": [
+      "Grass",
+      "Colorless"
+     ],
+     "damage": "40",
+     "effect": null
+    }
+   ],
+   "abilities": null,
+   "weaknesses": [
+    {
+     "type": "Fire",
+     "value": "+20"
+    }
+   ],
+   "resistances": null,
+   "retreat": 1
+  },
+  {
+   "id": "A1-002",
+   "localId": "002",
+   "name": "Ivysaur",
+   "category": "Pokemon",
+   "hp": 90,
+   "types": [
+    "Grass"
+   ],
+   "stage": "Stage1",
+   "rarity": "Two Diamond",
+   "regulationMark": null,
+   "illustrator": "Kurata So",
+   "image": "https://assets.tcgdex.net/en/tcgp/A1/002",
+   "suffix": null,
+   "evolveFrom": "Bulbasaur",
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": "When the bulb on its back grows large, it appears to lose the ability to stand on its hind legs.",
+   "set": {
+    "id": "A1",
+    "name": "Genetic Apex",
+    "cardCount": {
+     "official": 226,
+     "total": 286
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": false
+   },
+   "variants": {
+    "normal": true,
+    "reverse": false,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Razor Leaf",
+     "cost": [
+      "Grass",
+      "Colorless",
+      "Colorless"
+     ],
+     "damage": "60",
+     "effect": null
+    }
+   ],
+   "abilities": null,
+   "weaknesses": [
+    {
+     "type": "Fire",
+     "value": "+20"
+    }
+   ],
+   "resistances": null,
+   "retreat": 2
+  },
+  {
+   "id": "exu-!",
+   "localId": "!",
+   "name": "Unown",
+   "category": "Pokemon",
+   "hp": 60,
+   "types": [
+    "Psychic"
+   ],
+   "stage": "Basic",
+   "rarity": "Rare",
+   "regulationMark": null,
+   "illustrator": "Kyoko Koizumi",
+   "image": null,
+   "suffix": null,
+   "evolveFrom": null,
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": null,
+   "set": {
+    "id": "exu",
+    "name": "Unseen Forces Unown Collection",
+    "cardCount": {
+     "official": 28,
+     "total": 28
+    }
+   },
+   "legal": {
+    "standard": false,
+    "expanded": false
+   },
+   "variants": {
+    "normal": false,
+    "reverse": false,
+    "holo": true,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Hidden Power",
+     "cost": [
+      "Colorless"
+     ],
+     "damage": null,
+     "effect": "Flip a coin. If heads, put 2 damage counters on 1 of your opponent's Pokémon. If tails, put 2 damage counters on 1 of your Pokémon."
+    }
+   ],
+   "abilities": [
+    {
+     "type": "Poke-POWER",
+     "name": "Shuffle",
+     "effect": "Once during your turn (before your attack), you may search your deck for another Unown and switch it with Unown. (Any cards attached to Unown, damage counters, Special Conditions, and effects on it are now on the new Pokémon.) If you do, put Unown on top of your deck. Shuffle your deck afterward. You can't use more than 1 Shuffle Poké-Power each turn."
+    }
+   ],
+   "weaknesses": [
+    {
+     "type": "Psychic",
+     "value": "×2"
+    }
+   ],
+   "resistances": null,
+   "retreat": 1
+  },
+  {
+   "id": "sv06.5-002",
+   "localId": "002",
+   "name": "Galvantula",
+   "category": "Pokemon",
+   "hp": 100,
+   "types": [
+    "Grass"
+   ],
+   "stage": "Stage1",
+   "rarity": "Uncommon",
+   "regulationMark": "H",
+   "illustrator": "mashu",
+   "image": "https://assets.tcgdex.net/en/sv/sv06.5/002",
+   "suffix": null,
+   "evolveFrom": "Joltik",
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": null,
+   "set": {
+    "id": "sv06.5",
+    "name": "Shrouded Fable",
+    "cardCount": {
+     "official": 64,
+     "total": 99
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": true,
+    "reverse": true,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Shocking Web",
+     "cost": [
+      "Grass",
+      "Colorless"
+     ],
+     "damage": "50+",
+     "effect": "If this Pokémon has any {L} Energy attached, this attack does 80 more damage."
+    }
+   ],
+   "abilities": [
+    {
+     "type": "Ability",
+     "name": "Compound Eyes",
+     "effect": "Attacks used by this Pokémon do 50 more damage to your opponent's Active Pokémon that has an Ability (before applying Weakness and Resistance)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "type": "Fire",
+     "value": "×2"
+    }
+   ],
+   "resistances": null,
+   "retreat": 1
+  },
+  {
+   "id": "sv06-002",
+   "localId": "002",
+   "name": "Tangrowth",
+   "category": "Pokemon",
+   "hp": 150,
+   "types": [
+    "Grass"
+   ],
+   "stage": "Stage1",
+   "rarity": "Common",
+   "regulationMark": "H",
+   "illustrator": "LINNE",
+   "image": "https://assets.tcgdex.net/en/sv/sv06/002",
+   "suffix": null,
+   "evolveFrom": "Tangela",
+   "trainerType": null,
+   "energyType": null,
+   "effect": null,
+   "description": "Tangrowth has two arms that it can extend as it pleases. Recent research has shown that these arms are, in fact, bundles of vines.",
+   "set": {
+    "id": "sv06",
+    "name": "Twilight Masquerade",
+    "cardCount": {
+     "official": 167,
+     "total": 226
+    }
+   },
+   "legal": {
+    "standard": true,
+    "expanded": true
+   },
+   "variants": {
+    "normal": true,
+    "reverse": true,
+    "holo": false,
+    "firstEdition": false
+   },
+   "attacks": [
+    {
+     "name": "Loom Over",
+     "cost": [
+      "Grass",
+      "Colorless",
+      "Colorless"
+     ],
+     "damage": "150-",
+     "effect": "This attack does 10 less damage for each damage counter on this Pokémon."
+    }
+   ],
+   "abilities": [
+    {
+     "type": "Ability",
+     "name": "Thicket Body",
+     "effect": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+    }
+   ],
+   "weaknesses": [
+    {
+     "type": "Fire",
+     "value": "×2"
+    }
+   ],
+   "resistances": null,
+   "retreat": 4
+  }
+ ]
+}
