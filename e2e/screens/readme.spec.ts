@@ -20,7 +20,7 @@ import { browser } from '@wdio/globals'
 // CAPTURES DU README (docs/assets) : un outil, pas un test (hors de la suite).
 //   python3 ../scripts/readme-prices.py /tmp/prices.json
 //   cd e2e && GDK_SCALE=2 README_PRICES=/tmp/prices.json SCREENS_DIR=/tmp/readme \
-//     xvfb-run -a -s "-screen 0 3000x2200x24" npx wdio run ./wdio.conf.ts --spec ./screens/readme.spec.ts
+//     xvfb-run -a -s "-screen 0 3000x2600x24" npx wdio run ./wdio.conf.ts --spec ./screens/readme.spec.ts
 // Vraies cartes : la fixture YGO et les échantillons des autres jeux
 // (app/test/unit/fixtures), sans les cartes sans image. README_PRICES : vrais
 // prix du jour (YGOPRODeck, Scryfall). Thème sombre, appli en anglais.
@@ -53,15 +53,16 @@ const YGO: [string, number][] = [
 ]
 // classeur : 9 cartes de la page 1, dans l'ordre des cases
 const BINDER = ['89631139', '46986414', '74677422', '38033121', '33396948', '70781052', '76812113', '24094653', '55144522']
-// deck : nom → copies
+// deck de 40 cartes : nom → copies ; Pot of Greed, interdite en TCG, est
+// ajoutée en Casual puis signalée au retour en TCG
 const DECK: [string, number][] = [
-  ['Dark Magician', 3], ['Dark Magician Girl', 2], ['Kuriboh', 2], ['Time Wizard', 1],
-  ['Celtic Guardian', 2], ['Summoned Skull', 1], ['Dark Hole', 1], ['Raigeki', 1],
-  ['Mystical Space Typhoon', 2], ['Swords of Revealing Light', 1], ['Mirror Force', 2],
-  ['Trap Hole', 2], ['Pot of Greed', 1],
+  ['Dark Magician', 3], ['Dark Magician Girl', 3], ['Kuriboh', 3], ['Time Wizard', 3],
+  ['Celtic Guardian', 3], ['Summoned Skull', 3], ['Harpie Lady', 3], ['Dark Hole', 3],
+  ['Raigeki', 3], ['Mystical Space Typhoon', 3], ['Swords of Revealing Light', 3],
+  ['Mirror Force', 3], ['Trap Hole', 3], ['Pot of Greed', 1],
 ]
-// boîte de vrac : passcode → copies
-const BULK: [string, number][] = [['4031928', 1], ['24094653', 1], ['76812113', 2]]
+// boîte de vrac : passcode → copies (cartes hors du deck, copies non rangées)
+const BULK: [string, number][] = [['4031928', 1], ['24094653', 1], ['89631139', 2], ['74677422', 1]]
 
 const SCRYFALL = readFileSync(join(FIX, 'scryfall-sample.jsonl'), 'utf8')
   .split('\n')
@@ -196,7 +197,7 @@ describe('captures du README', () => {
     await size(DESKTOP)
   })
 
-  it('Yu-Gi-Oh! : classeur', async () => {
+  it('Yu-Gi-Oh! : rangements et classeur', async () => {
     for (const [id, qty] of YGO) await seed('__seedOwned', id, qty)
     await seed('__seedPrices', 'ygo', PRICES.ygo)
     await openCollection()
@@ -217,9 +218,6 @@ describe('captures du README', () => {
         timeoutMsg: `case ${i} non remplie`,
       })
     }
-    await size([1280, 1080])
-    await shot('binder')
-    await size(DESKTOP)
   })
 
   it('Yu-Gi-Oh! : deck rangé dans sa deck box', async () => {
@@ -231,6 +229,8 @@ describe('captures du README', () => {
     await click('#deck-create-confirm')
     await waitForPath((p) => /^\/decks\/.+/.test(p))
     await waitFor('#deck-search-input')
+    await openSelect('deck-format-select')
+    await clickSelectOption('casual')
     for (const [name, times] of DECK) {
       const ids = idsOf(name)
       await typeInto('#deck-search-input', name)
@@ -245,6 +245,9 @@ describe('captures du README', () => {
     }
     await typeInto('#deck-search-input', 'Magician')
     await browser.pause(900)
+    await openSelect('deck-format-select')
+    await clickSelectOption('tcg')
+    await waitFor('[data-banlist-alert]', { timeout: 8000 })
 
     // ranger le deck dans sa deck box (les copies possédées y vont)
     await click('#deck-range-btn')
@@ -277,12 +280,17 @@ describe('captures du README', () => {
       await click('#btn-range-card')
       await waitFor(`[data-picker-container-id="${bulkBox}"]`)
       await click(`[data-picker-container-id="${bulkBox}"]`)
-      if (qty > 1) await typeInto('#picker-qty-input', String(qty))
+      if (qty > 1 && (await countOf('#picker-qty-input'))) await typeInto('#picker-qty-input', String(qty))
       await click('#picker-confirm')
       await browser.pause(400)
     }
 
     await openCollection()
+    await size([1280, 1180])
+    await click('.container-item[data-container-name="Main binder"]')
+    await waitFor('.binder-slot[data-slot-filled="true"]')
+    await shot('binder')
+    await size(DESKTOP)
     await click('[data-container-id="__all__"]')
     await browser.pause(800)
     await shot('hero')

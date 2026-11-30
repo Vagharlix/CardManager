@@ -77,7 +77,7 @@ then copy the desktop files from `/tmp/icons` to `src-tauri/icons/`. The release
 ```bash
 python3 scripts/readme-prices.py /tmp/prices.json     # today's prices from YGOPRODeck and Scryfall
 cd e2e && GDK_SCALE=2 README_PRICES=/tmp/prices.json SCREENS_DIR=/tmp/readme \
-  xvfb-run -a -s "-screen 0 3000x2200x24" npx wdio run ./wdio.conf.ts --spec ./screens/readme.spec.ts
+  xvfb-run -a -s "-screen 0 3000x2600x24" npx wdio run ./wdio.conf.ts --spec ./screens/readme.spec.ts
 ```
 
 The images in `docs/assets/` are these screenshots, resized and saved as JPEG.
