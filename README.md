@@ -60,7 +60,7 @@ Card data is downloaded once from free public sources and kept up to date in the
 ### Every card in its place
 
 <p align="center">
-  <img src="docs/assets/binder.jpg" width="900" alt="A binder page with nine Yu-Gi-Oh! cards in its pockets, next to the list of binders and boxes">
+  <img src="docs/assets/binder.jpg" width="760" alt="A binder page with nine Yu-Gi-Oh! cards in its pockets, next to the list of binders and boxes">
 </p>
 
 Binders with real pages and pockets, deck boxes and bulk boxes. Every copy knows where it is, and the *Unsorted* view lists what is left to put away.
