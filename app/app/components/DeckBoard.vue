@@ -134,6 +134,7 @@
 
 <script setup lang="ts">
 import type { DeckCard } from '~/services/decks'
+import { UNBOUNDED } from '~/services/deck/types'
 
 const props = defineProps<{
   label: string
@@ -165,7 +166,7 @@ const { isMobile } = useResponsive()
 const count = computed(() => props.cards.reduce((s, c) => s + c.quantity, 0))
 
 // au-delà : pas de maximum affiché (« 39+ »)
-const UNBOUNDED = 999
+// UNBOUNDED : services/deck/types
 
 const countClass = computed(() => {
   const n = count.value

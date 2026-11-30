@@ -19,6 +19,9 @@ export type Board =
   | 'runes'
   | 'battlefields'
 
+// zone sans maximum (« 60+ ») : max >= UNBOUNDED
+export const UNBOUNDED = 999
+
 export interface BoardDef {
   id: Board
   label: string // « Main Deck »
@@ -68,6 +71,11 @@ export interface DeckEngine {
   // (Riftbound : identité de domaines, champion choisi, signatures, runes) ;
   // lues dans la base de cartes du jeu. Absent = aucune.
   deckIssues?(deck: DeckForIssues, format: string): Promise<DeckIssue[]>
+  // taille d'une zone dans un format (règle générique « au moins / au plus »,
+  // signalée pour tous les jeux) ; null = pas de règle générique (le moteur
+  // la vérifie lui-même, ex. Commander : 100 cartes en tout). Absent = min /
+  // max de la zone (rules.boards).
+  boardSize?(board: Board, format: string): { min: number; max: number } | null
 }
 
 // contenu d'un deck tel que le voit deckIssues (zones → cartes)

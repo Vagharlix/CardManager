@@ -1,6 +1,6 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { cardMetaOf, legalityOf, variantsOfRoots } from '~/services/card/meta'
-import type { DeckEngine, Board, DeckIssue } from './deck/types'
+import { UNBOUNDED, type DeckEngine, type Board, type DeckIssue } from './deck/types'
 import { gameModule } from '~/services/game/modules'
 
 // ============================================================
@@ -352,19 +352,52 @@ export async function getDeckState(
   }
 }
 
-// règles du deck entier ; une erreur du moteur n'empêche pas d'afficher le deck
+// règles du deck entier : celles du moteur du jeu, puis la taille de chaque
+// zone (commune à tous les jeux : « au moins 40 », « au plus 15 »), sauf
+// quand le moteur a déjà signalé cette zone ; une erreur du moteur
+// n'empêche pas d'afficher le deck
 async function deckIssues(
   engine: DeckEngine,
   contents: DeckContents,
   format: string
 ): Promise<DeckIssue[]> {
-  if (!engine.deckIssues) return []
-  try {
-    return await engine.deckIssues(contents, format)
-  } catch (e) {
-    console.error('deckIssues', e)
-    return []
+  let own: DeckIssue[] = []
+  if (engine.deckIssues) {
+    try {
+      own = await engine.deckIssues(contents, format)
+    } catch (e) {
+      console.error('deckIssues', e)
+    }
   }
+  return [...own, ...boardSizeIssues(engine, contents, format, new Set(own.map((i) => i.code)))]
+}
+
+// taille des zones (pure) : code = id de la zone
+export function boardSizeIssues(
+  engine: DeckEngine,
+  contents: DeckContents,
+  format: string,
+  skip: Set<string> = new Set()
+): DeckIssue[] {
+  const out: DeckIssue[] = []
+  for (const b of engine.rules.boards) {
+    if (skip.has(b.id)) continue
+    const size = engine.boardSize ? engine.boardSize(b.id, format) : { min: b.min, max: b.max }
+    if (!size) continue
+    const n = (contents[b.id] ?? []).reduce((sum, c) => sum + c.quantity, 0)
+    const cards = (k: number) => `${k} card${k === 1 ? '' : 's'}`
+    if (n < size.min)
+      out.push({
+        code: b.id,
+        message:
+          size.min === size.max
+            ? `${b.label}: ${cards(n)}, exactly ${size.min} needed`
+            : `${b.label}: ${cards(n)}, at least ${size.min} needed`,
+      })
+    else if (size.max < UNBOUNDED && n > size.max)
+      out.push({ code: b.id, message: `${b.label}: ${cards(n)}, ${size.max} at most` })
+  }
+  return out
 }
 
 export function byName(a: DeckCard, b: DeckCard): number {
