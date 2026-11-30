@@ -1,7 +1,10 @@
-# card-manager
+# Pomegranate
 
-Gestionnaire de collection de cartes TCG (Yu-Gi-Oh d'abord, multi-TCG par conception) :
-collection, conteneurs physiques (deckbox, classeur, bulk box), decks et banlist.
+Gestionnaire de collection de cartes TCG (Yu-Gi-Oh!, Magic: The Gathering, Riftbound,
+Disney Lorcana, Pokémon TCG) : collection, rangements physiques (deckbox, classeur,
+bulk box), decks et leurs règles, prix, scan des cartes, partage et synchro entre appareils.
+
+L'appli s'appelait card-manager jusqu'à la v1.0.0 : le dépôt garde ce nom.
 
 **Stack** : Tauri v2 (Rust) · Nuxt 4 en SPA · Nuxt UI v4 · Tailwind v4 · SQLite (`tauri-plugin-sql`).
 
@@ -15,10 +18,11 @@ cd .. && pnpm dev                               # app desktop (Nuxt + tauri dev)
 
 ## Tester sans environnement de dev
 
-Chaque push sur `dev` publie la pré-release **`dev-latest`** (onglet *Releases*) :
+Chaque version numérotée est publiée dans l'onglet *Releases*, avec ses notes et
+l'installation par système :
 
-- **PC Linux** : `card-manager-linux-x86_64.AppImage` → `chmod +x` puis lancer.
-- **Android** : `card-manager-android-arm64.apk` → ouvrir depuis le téléphone et installer.
+- **PC Linux** : `Pomegranate-vX.Y.Z-linux-x86_64` → `chmod +x` puis lancer (ou le `.deb`, le `.rpm`, l'`.AppImage`).
+- **Android** : `Pomegranate-vX.Y.Z-android-arm64.apk` → ouvrir depuis le téléphone et installer.
 
 La signature des APK utilise une clé stockée dans les secrets du dépôt (jamais dans git) :
 lancer `scripts/android-keystore.sh` une fois, puis créer les trois secrets qu'il affiche.

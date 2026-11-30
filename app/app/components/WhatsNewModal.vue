@@ -5,7 +5,7 @@
     :open="open"
     :title="updateUrl ? 'Update available' : `What's new in ${version}`"
     :description="
-      updateUrl ? `Version ${version} is available (you have ${current}).` : `Card Manager ${version}`
+      updateUrl ? `Version ${version} is available (you have ${current}).` : `Pomegranate ${version}`
     "
     :ui="{ content: 'sm:max-w-xl' }"
     @update:open="(v: boolean) => emit('update:open', v)"

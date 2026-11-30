@@ -7,12 +7,10 @@
 
 describe('App smoke test', () => {
   it('launches and shows the app shell', async () => {
-    // the header shows the app name "card-manager"
+    // the header shows the app icon and name (#app-brand; no UI text asserted)
     const header = await $('header')
     await header.waitForExist({ timeout: 30000 })
-
-    const text = await header.getText()
-    expect(text).toContain('card-manager')
+    expect(await $('header #app-brand').isExisting()).toBe(true)
   })
 
   it('shows the main navigation', async () => {

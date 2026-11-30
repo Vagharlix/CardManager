@@ -69,7 +69,7 @@ describe('journal des changements', () => {
   it('lecture : sections, puces sur plusieurs lignes, gras, code, liens, fin au « --- »', () => {
     const log = parseChangelog(
       [
-        '# Card Manager v9.9.9',
+        '# Pomegranate v9.9.9',
         'Short intro.',
         '',
         '### Added',

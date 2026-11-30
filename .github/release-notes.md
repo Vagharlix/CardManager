@@ -14,6 +14,7 @@
 
 ### Changed
 
+- The app is now called Pomegranate, with a new icon
 - Yu-Gi-Oh! search shows one result per card; alternate artworks are chosen in the card detail
 - Deck zone sizes are now checked for every game
 - The language of a scanned card is guessed from its text when no language code can be read

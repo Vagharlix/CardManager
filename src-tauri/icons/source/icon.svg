@@ -1,0 +1,11 @@
+<!-- Icône bureau (Linux, Windows, macOS) : tuile noire arrondie, grenade en aplats. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect x="72" y="72" width="880" height="880" rx="202" fill="#0d0e10"/>
+  <g transform="translate(512 512) scale(0.86) translate(-512 -512)">
+  <g transform="rotate(-8 512 560)">
+    <path fill="#6fbe7c" transform="translate(560 300) rotate(-38)" d="M0,0 C50,-64.8 144,-52.8 200,0 C144,52.8 50,64.8 0,0Z"/>
+    <path fill="#e04a3a" stroke="#e04a3a" stroke-width="26" stroke-linejoin="round" d="M452,352 L446,292 Q432,252 392,224 L472,250 L512,196 L552,250 L632,224 Q592,252 578,292 L572,352Z"/>
+    <ellipse fill="#e04a3a" cx="512" cy="596" rx="290" ry="272"/>
+  </g>
+  </g>
+</svg>
