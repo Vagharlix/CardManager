@@ -1,4 +1,6 @@
 import { gameModuleOrNull } from '~/services/game/modules'
+import { gameDefOrNull } from '~/services/game'
+import { guessLanguage } from './language'
 import type { OcrLine } from './text'
 import type { Identified, ScanZone } from './types'
 
@@ -36,7 +38,17 @@ export function withZoneLines(lines: OcrLine[], zoneLines: OcrLine[]): OcrLine[]
   return [...lines, ...zoneLines.map((l) => ({ ...l, y: bottom + 1 + (l.y ?? 0) }))]
 }
 
+export { guessLanguage } from './language'
+
+// identification par le moteur du jeu ; langue non lue sur la carte (pas de
+// code de langue imprimé, ou illisible) : devinée d'après le texte, parmi
+// les langues du jeu
 export async function identifyCard(game: string, lines: OcrLine[]): Promise<Identified | null> {
   const scan = gameModuleOrNull(game)?.scan
-  return scan ? scan(lines) : null
+  if (!scan) return null
+  const found = await scan(lines)
+  if (!found || found.language) return found
+  const languages = gameDefOrNull(game)?.languages.map((l) => l.id)
+  const text = lines.map((l) => l.text).join(' ')
+  return { ...found, language: guessLanguage(text, languages) }
 }
