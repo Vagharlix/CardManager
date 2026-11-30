@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { useDatabase } from '~/composables/useDatabase'
-import { gameModuleOrNull } from '~/services/game/modules'
+import { gameModuleOrNull, type PriceSource } from '~/services/game/modules'
 import { runCardDataTask } from '~/services/cardDataQueue'
 import { CURRENCIES, type Currency } from '~/utils/currency'
 
@@ -297,6 +297,10 @@ export async function refreshPrices(
 ): Promise<number | null> {
   const src = gameModuleOrNull(game)?.prices
   if (!src) return null
+  // carte par carte (Magic, Pokémon) : hors de la file — écritures courtes,
+  // sans transaction ; l'installation d'un autre jeu n'attend pas ces
+  // requêtes (une par carte possédée chez TCGdex)
+  if (src.perCard) return refreshOwnedPrices(game, src, opts)
   return runCardDataTask(async () => {
     const db = (await useDatabase()).cards(game)
     if (!opts.force) {
@@ -308,6 +312,42 @@ export async function refreshPrices(
     pricesVersion.value++
     return n
   })
+}
+
+// cartes possédées, les plus anciennement chiffrées d'abord (une source qui
+// plafonne le nombre de cartes par passage relit ainsi les plus vieilles ;
+// les suivantes au passage d'après)
+const ownedRunning = new Set<string>()
+async function refreshOwnedPrices(
+  game: string,
+  src: PriceSource,
+  opts: { force?: boolean }
+): Promise<number> {
+  if (ownedRunning.has(game)) return 0
+  if (!opts.force) {
+    const at = await pricesUpdatedAt(game)
+    if (at && Date.now() - Date.parse(at) < src.maxAgeDays * DAY_MS) return 0
+  }
+  ownedRunning.add(game)
+  try {
+    const owned = await ownedIds(game)
+    const known = await pricesOf(
+      game,
+      owned.map((cardId) => ({ cardId }))
+    )
+    const age = (id: string) =>
+      Math.max(0, ...(known.get(priceKey(id)) ?? []).map((r) => Date.parse(r.updatedAt) || 0))
+    const now = Date.now()
+    const todo = owned
+      .filter((id) => opts.force || now - age(id) > src.maxAgeDays * DAY_MS)
+      .sort((a, b) => age(a) - age(b))
+    const n = todo.length ? await src.refresh({ owned: todo }) : 0
+    await markPricesRefreshed((await useDatabase()).cards(game))
+    pricesVersion.value++
+    return n
+  } finally {
+    ownedRunning.delete(game)
+  }
 }
 
 // fiche ouverte : prix de ces cartes relus tout de suite s'ils manquent ou

@@ -25,6 +25,7 @@
         value-key="value"
         placeholder="Any set"
         :search-input="{ placeholder: 'Find a set…' }"
+        :virtualize="setItems.length > 60"
         size="sm"
         class="w-full"
         @update:model-value="(v: string | undefined) => patch({ set: v || undefined })"

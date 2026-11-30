@@ -341,6 +341,17 @@ describe('mise à jour des prix', () => {
     unregisterGameModule('noprice')
   })
 
+  it('cartes possédées : seulement celles dont le prix est trop vieux, les plus vieilles d’abord', async () => {
+    seed.owned(DM, 1, 'pricetest')
+    seed.owned(POT, 1, 'pricetest')
+    seed.owned(DM_ALT, 1, 'pricetest')
+    price(dbs.ygo, DM, 'eur', 1) // récent : pas relu
+    price(dbs.ygo, POT, 'eur', 1, null, '', '2024-01-01T00:00:00Z')
+    price(dbs.ygo, DM_ALT, 'eur', 1, null, '', '2025-01-01T00:00:00Z')
+    await prices.refreshPrices('pricetest')
+    expect(calls).toEqual([{ owned: [POT, DM_ALT] }])
+  })
+
   it('fiche ouverte : prix manquant ou trop vieux relu, une seule fois par carte', async () => {
     price(dbs.ygo, POT, 'eur', 1) // récent
     price(dbs.ygo, DM_ALT, 'eur', 1, null, '', '2020-01-01T00:00:00Z') // trop vieux
