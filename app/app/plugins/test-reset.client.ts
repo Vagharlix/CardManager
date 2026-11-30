@@ -113,6 +113,13 @@ export default defineNuxtPlugin(() => {
     return seedRiftbound(sample.bulk as never, sample.prints as never)
   }
 
+  // base Lorcana : écrit un échantillon Lorcast (extensions + cartes) avec le
+  // vrai importeur, sans réseau
+  ;(window as any).__seedLorcana = async (sample: { sets: unknown[]; cards: unknown[] }) => {
+    const { seedLorcana } = await import('~/services/lorcanaData/sync')
+    return seedLorcana(sample.sets as never, sample.cards as never)
+  }
+
   // transaction après des requêtes simultanées (comme au démarrage de l'appli) :
   // export puis réimport d'une sauvegarde = même écriture que la synchro
   ;(window as any).__txProbe = async () => {

@@ -8,6 +8,7 @@ import type { Currency } from '~/utils/currency'
 import { ygoModule } from './ygo'
 import { mtgModule } from './mtg'
 import { riftboundModule } from './riftbound'
+import { lorcanaModule } from './lorcana'
 
 // ============================================================
 // MODULES DE JEU — point d'entrée unique de chaque jeu.
@@ -19,7 +20,7 @@ import { riftboundModule } from './riftbound'
 // Ajouter un jeu :
 //   1. sa définition (services/game/<jeu>.ts : vocabulaire, base de cartes ;
 //      états = sous-ensemble de NM/LP/MP/HP/DMG, zones de deck parmi
-//      main/side/extra/commander/maybe/legend/champion/runes/battlefields,
+//      main/side/extra/commander/maybe/legend/champion/runes/battlefields…,
 //      cf. Board ; user.db accepte tout nom court depuis la migration 011)
 //   2. sa base de cartes : migrations src-tauri/migrations/<jeu>/ qui
 //      fournissent le contrat commun (cf. migrations/ygo/003), enregistrées
@@ -125,3 +126,4 @@ export function gameModuleOrNull(game: string): GameModule | null {
 registerGameModule(ygoModule)
 registerGameModule(mtgModule)
 registerGameModule(riftboundModule)
+registerGameModule(lorcanaModule)

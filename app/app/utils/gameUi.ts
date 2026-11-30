@@ -2,6 +2,7 @@ import type { Component } from 'vue'
 import SearchFilters from '~/components/searchFilters.vue'
 import MtgSearchFilters from '~/components/MtgSearchFilters.vue'
 import RiftboundSearchFilters from '~/components/RiftboundSearchFilters.vue'
+import LorcanaSearchFilters from '~/components/LorcanaSearchFilters.vue'
 
 // ============================================================
 // Morceaux d'interface propres à un jeu (le reste de l'interface est
@@ -14,6 +15,7 @@ const SEARCH_FILTERS: Record<string, Component> = {
   ygo: SearchFilters,
   mtg: MtgSearchFilters,
   riftbound: RiftboundSearchFilters,
+  lorcana: LorcanaSearchFilters,
 }
 
 export function searchFilterPanel(game: string): Component | null {

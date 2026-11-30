@@ -13,7 +13,7 @@ import { hashString } from '~/utils/hash'
 // Une carte = une impression ; carte logique = oracle_id.
 // ============================================================
 
-import { priceNumber, type PriceWrite } from '~/services/prices'
+import { priceNumber, type PriceWrite } from '~/services/priceRows'
 
 export interface RiftHuntSet {
   id: string // 'OGN'

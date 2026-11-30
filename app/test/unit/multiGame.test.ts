@@ -66,7 +66,7 @@ afterEach(async () => {
 
 describe('registre', () => {
   it('le faux jeu est un jeu comme un autre', () => {
-    expect(allGames().map((g) => g.id)).toEqual(['ygo', 'mtg', 'riftbound', FAKE])
+    expect(allGames().map((g) => g.id)).toEqual(['ygo', 'mtg', 'riftbound', 'lorcana', FAKE])
     expect(canScan(FAKE)).toBe(false)
     expect(canScan('ygo')).toBe(true)
   })
@@ -330,6 +330,21 @@ const RIFTBOUND_FILES = new Set([
   'plugins/test-reset.client.ts', // helpers E2E (import d'un échantillon)
 ])
 
+const LORCANA_FILES = new Set([
+  'services/game/lorcana.ts',
+  'services/game/index.ts',
+  'services/game/modules/lorcana.ts',
+  'services/deck/lorcana.ts',
+  'services/search/lorcana.ts',
+  'services/card/lorcana.ts',
+  'services/scan/lorcana.ts',
+  'services/lorcanaData/import.ts',
+  'services/lorcanaData/sync.ts',
+  'components/LorcanaSearchFilters.vue',
+  'utils/gameUi.ts',
+  'plugins/test-reset.client.ts', // helpers E2E (import d'un échantillon)
+])
+
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
@@ -338,7 +353,7 @@ function sourceFiles(dir: string): string[] {
   })
 }
 
-describe('garde anti « ygo » / « mtg » / « riftbound » en dur', () => {
+describe('garde anti « ygo » / « mtg » / « riftbound » / « lorcana » en dur', () => {
   it('aucune couche générique ne nomme un jeu ni ses tables', () => {
     const offenders: string[] = []
     for (const file of sourceFiles(APP)) {
@@ -353,6 +368,8 @@ describe('garde anti « ygo » / « mtg » / « riftbound » en dur', () => {
       if (!MTG_FILES.has(rel) && /['"`]mtg['"`]|mtg_(oracle|prints)|scryfall/i.test(code))
         offenders.push(rel)
       if (!RIFTBOUND_FILES.has(rel) && /['"`]riftbound['"`]|rb_(cards|prints|legality)|rifthunt/i.test(code))
+        offenders.push(rel)
+      if (!LORCANA_FILES.has(rel) && /['"`]lorcana['"`]|lor_(cards|prints|legality)|lorcast/i.test(code))
         offenders.push(rel)
     }
     expect(offenders).toEqual([])

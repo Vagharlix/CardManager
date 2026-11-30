@@ -1,4 +1,4 @@
-import { priceNumber, type PriceWrite } from '~/services/prices'
+import { priceNumber, type PriceWrite } from '~/services/priceRows'
 
 // ============================================================
 // IMPORT MAGIC — objets Scryfall (fichier « default_cards ») → lignes de

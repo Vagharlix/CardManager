@@ -228,23 +228,10 @@ export function priceAge(iso: string, now = Date.now()): string {
 
 // ── écriture (modules de jeu) ───────────────────────────────
 
-export interface PriceWrite {
-  cardId: string
-  printing?: string
-  currency: Currency
-  normal: number | null
-  foil: number | null
-  source: string
-}
+export { priceNumber, type PriceWrite } from './priceRows'
+import type { PriceWrite } from './priceRows'
 
 type CardDb = import('@tauri-apps/plugin-sql').default
-
-// nombre lu dans une source (« 0.25 », 0.25, null, « », 0 → null)
-export function priceNumber(v: unknown): number | null {
-  if (v === null || v === undefined || v === '') return null
-  const n = typeof v === 'number' ? v : Number(v)
-  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null
-}
 
 // écrit des prix (remplace ceux des mêmes clés) ; replaceAll : vide d'abord
 // la table (source qui fournit tout le catalogue d'un coup). Hors

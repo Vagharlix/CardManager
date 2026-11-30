@@ -1,6 +1,7 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { hashString } from '~/utils/hash'
-import { markPricesRefreshed, priceNumber, writePrices, type PriceWrite } from '~/services/prices'
+import { markPricesRefreshed, writePrices } from '~/services/prices'
+import { priceNumber, type PriceWrite } from '~/services/priceRows'
 type CardDb = import('@tauri-apps/plugin-sql').default
 import {
   syncProgress,
