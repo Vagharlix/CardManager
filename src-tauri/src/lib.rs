@@ -3,6 +3,7 @@ use tauri_plugin_sql::{Migration, MigrationKind};
 mod cache_store;
 mod card_data;
 mod card_sources;
+mod db_pool;
 mod google;
 mod http;
 mod image_cache;
@@ -245,7 +246,8 @@ pub fn run() {
             card_data::card_data_post,
             card_data::jsonl_open,
             card_data::jsonl_next,
-            card_data::jsonl_close
+            card_data::jsonl_close,
+            db_pool::db_single_connection
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

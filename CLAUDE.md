@@ -14,7 +14,7 @@
 - **README** : **en anglais**, « Pokemon » écrit sans accent (demande de Félix), même présentation que ceux de CardStudio et de Mango (demande de Félix, 30 nov. 2026) : logo centré, accroche, badges, liens, captures, « Install in 30 seconds », « Features », « First steps », FAQ en `<details>`, bug, « Built with AI » (**sans nom de modèle**), crédits, mention légale. Doc développeur : `docs/development.md` (anglais). Captures `docs/assets/*.jpg` : `e2e/screens/readme.spec.ts` (outil hors suite : vraie appli, vraies cartes de la fixture et des échantillons, thème sombre, `GDK_SCALE=2`) + `scripts/readme-prices.py` (vrais prix du jour, YGOPRODeck / Scryfall) ; commandes dans `docs/development.md`.
 - **Langue** : répondre à Félix **en français**. **L'interface de l'appli est en anglais** (décision du 9 nov. 2026) : tout nouveau texte visible (libellés, notifications, messages d'erreur montrés à l'utilisateur) s'écrit en anglais. Vocabulaire : rangement = *storage*, non rangées = *unsorted*, ranger = *store*, à l'échange = *for trade*, exemplaire = *copy*, classeur = *binder*, boîte = *bulk box*, 1re édition = *1st edition*. Les commentaires de code et la doc restent en français.
 - **OS dev** : CachyOS (Arch). Bases dans `~/.config/com.card-manager.app/`.
-- **CI** : GitHub Actions, `checks` (typecheck + Vitest + tests Rust std-only, ~1 min) et `e2e` (22 parcours WebdriverIO, ~10 min) sur push `dev` + PR ; `release` = **versions numérotées** (tag `vX.Y.Z`, Linux / Windows / macOS / Android), cf. §5 « Release ». Version actuelle : **1.0.0**.
+- **CI** : GitHub Actions, `checks` (typecheck + Vitest + tests Rust std-only, ~1 min) et `e2e` (23 parcours WebdriverIO, ~10 min) sur push `dev` + PR ; `release` = **versions numérotées** (tag `vX.Y.Z`, Linux / Windows / macOS / Android), cf. §5 « Release ». Version actuelle : **1.0.1**.
 
 ---
 
@@ -43,8 +43,9 @@ cd app && npx vitest
 rustc --edition 2021 --test src-tauri/src/cache_store.rs -o /tmp/cache_store_test && /tmp/cache_store_test  # + is_safe_name
 rustc --edition 2021 --test src-tauri/src/oauth_loopback.rs -o /tmp/oauth_test && /tmp/oauth_test
 rustc --edition 2021 --test src-tauri/src/card_sources.rs -o /tmp/card_sources_test && /tmp/card_sources_test
-# Tests Rust de la crate entière (lots du téléchargement Magic) : libs système nécessaires
+# Tests Rust de la crate entière (lots du téléchargement Magic, pool d'une connexion) : libs système nécessaires
 cd src-tauri && cargo test --lib card_data
+cd src-tauri && cargo test --lib db_pool
 # Import Magic sur le VRAI fichier Scryfall (~80 Mo, à télécharger d'abord, cf. §5 Magic)
 cd app && MTG_GZ=/chemin/default-cards.jsonl.gz npx vitest run test/unit/mtgFullImport.test.ts
 # Mise à jour Riftbound sur le VRAI catalogue RiftHunt (réseau, ~15 s)
@@ -87,6 +88,7 @@ card-manager/
 │   ├── src/card_sources.rs   # (std seul, testé) URL des images par jeu (indices : Riftbound, Lorcana, Pokémon) + URL autorisées (GET par préfixe, POST exactes)
 │   ├── src/card_data.rs      # téléchargement en flux des données en masse (Magic : JSONL gzip) : jsonl_open/next/close, card_data_get, card_data_post (prix Magic par lots, GraphQL TCGdex)
 │   ├── src/cache_store.rs    # logique disque du cache (std seul, testée par rustc --test)
+│   ├── src/db_pool.rs        # UNE connexion SQLite par base : remplace le pool du plugin sql après son load (commande db_single_connection, cf. §4)
 │   ├── plugins/card-scanner/ # plugin LOCAL Android : OCR ML Kit (commande `recognize`), Kotlin dans android/
 │   ├── plugins/safe-area/    # plugin LOCAL Android : marges système → variables CSS --safe-* (commande `insets`)
 │   ├── plugins/google-auth/  # plugin LOCAL Android : connexion Google native (Identity AuthorizationClient), commandes `authorize`, `clear_token`
@@ -225,6 +227,7 @@ Deux bases, nom suffixé selon le mode.
 **Choix du nom** (`app/app/utils/db-names.ts`, `dbName(base)`) : `.test.db` si `VITE_TEST_MODE==='true'`, `.dev.db` si `import.meta.env.DEV`, sinon `.db`. Exporte `DB_NAMES = {user, ygo}`.
 **Côté Rust** (`src-tauri/src/lib.rs`, `db_name()`) : `option_env!("VITE_TEST_MODE")==Some("true")` → `.test.db` ; `cfg!(debug_assertions)` → `.dev.db` ; sinon `.db`.
 **`useDatabase.ts`** : cache les connexions via une promesse partagée (une seule init concurrente) ; applique `PRAGMA foreign_keys = ON` par connexion (best-effort) ; `resetDatabaseInstance()` existe. **Requêtes sérialisées par base** (`serialized()`, une à la fois) : tauri-plugin-sql ouvre jusqu'à 10 connexions dès que des requêtes partent en même temps et les prête à tour de rôle (file FIFO de sqlx) → les commandes d'une transaction (`BEGIN`…`COMMIT` : synchro, sauvegarde, imports de cartes) tombaient sur des connexions différentes. Bug réel (nov. 2026) : synchro qui échouait sur le 2e appareil (celui qui intègre les données de l'autre). E2E `db-transaction` le reproduit.
+**Une seule connexion par base** (v1.0.1, `src-tauri/src/db_pool.rs`) : sérialiser ne suffisait pas. sqlx rend une connexion au pool dans une tâche lancée après la réponse (avec un « ping ») ; une requête arrivée avant trouve la file vide et le pool en ouvre une autre. Dès qu'il y en a deux, les requêtes alternent : le `BEGIN` d'un import sur l'une, la moitié des `INSERT` sur l'autre, hors transaction, qui bloquent sur le verrou d'écriture → « database is locked » (code 5) au bout de 5 s. Bug réel (v1.0.0) : installation de Lorcana / Pokémon sur téléphone à chaque fois ; sur PC seulement quand d'autres bases travaillent en même temps (sonde : 0 changement de connexion sur 3 000 requêtes au repos, ~1 sur 3 avec de l'activité sur trois autres bases). Remède : `useDatabase` appelle `db_single_connection` juste après chaque `Database.load` (migrations faites) → pool sqlx d'**une** connexion, mêmes options de connexion (foreign_keys, busy_timeout 5 s), **sans** `max_lifetime` ni `idle_timeout` (sqlx fermait sinon au bout de 30 min une connexion rendue au pool, même au milieu d'une transaction). Tests : E2E `db-connection` (`window.__dbConnectionProbe` : table TEMP = même connexion, transaction de 1 000 écritures sous charge), `cargo test --lib db_pool` (pool par défaut qui change de connexion, pool d'une connexion qui n'en change jamais).
 
 **Procédure de reset dev** (si checksum cassé) : fermer l'app → `rm user.dev.db*` (et/ou `cards-ygo.dev.db*`) → `pnpm dev` recrée à neuf → re-sync des cartes dans l'app si la base ygo a été supprimée → **régénérer la fixture** (`./e2e/fixtures/build-fixture.sh`).
 
@@ -249,6 +252,9 @@ Principe : tout ce qui n'est pas une règle propre à un jeu est **commun** (une
 - **« What's new » au 1er lancement d'une nouvelle version** (`WhatsNewOnUpdate.vue` dans `app.vue`, `shouldShowWhatsNew`) : version vue gardée dans le réglage `last_seen_version` (propre à l'appareil : ni synchronisé ni sauvegardé) ; pas à la 1re installation ; une installation sans version vue mais avec des données = mise à jour depuis une version d'avant cet écran → affichée ; attend la fermeture de « Which game? » ; jamais en E2E. Contenu = `.github/release-notes.md` embarqué à la construction (`?raw`), rendu par `ChangelogView` (`#whats-new`, `[data-changelog][data-changelog-version]`, `[data-changelog-section=added|changed|fixed]`, `[data-changelog-item]`), sans HTML brut ; liens http(s) ouverts dans le navigateur (`utils/external.ts`, plugin opener).
 - **Licences** : `node scripts/licenses.mjs` après l'ajout d'une dépendance (npm `dependencies` d'`app/package.json` + crates de `src-tauri/Cargo.toml`, hors plugins locaux) ; `about.test.ts` échoue si une dépendance manque.
 - **Imports circulaires** : `services/prices` → `game/modules` → modules → importeurs. Les importeurs purs importent `services/priceRows` (feuille), les réglages `utils/currency` (feuille) ; jamais d'utilisation **au chargement** d'une valeur importée d'un module du cycle (bug réel : `new Set(LOR_INKS)` vide au chargement, cf. §8).
+
+### v1.0.1 (30 nov. 2026) — « database is locked »
+- Sur téléphone, l'installation de Lorcana et de Pokémon s'arrêtait en chemin (« database is locked », « Retry » sans effet) : une 2e connexion SQLite ouverte par le pool du plugin sql pendant la transaction d'import. Correctif : une connexion par base (cf. §4, `db_pool.rs`). Vérifié sur PC avec les vrais catalogues pendant que d'autres bases travaillent : Lorcana 3 519 impressions (~22 s), Pokémon 21 432 (~61 s), sans erreur.
 
 ### Disney Lorcana (v1.0) — 4e jeu
 - **Données** : **Lorcast** (`api.lorcast.com/v0`, gratuit, sans clé, 50–100 ms entre requêtes) : `/sets` + `/sets/<code>/cards` (~30 requêtes, ~5 Mo). Vrai catalogue (nov. 2026) : 3 519 impressions, 2 741 cartes, ~7 s ; 2e passage : 0 écriture.
@@ -422,9 +428,10 @@ Principe : tout ce qui n'est pas une règle propre à un jeu est **commun** (une
   - `window.__seedRarities(setCode, raretés)` — remplit `printing_rarities` pour un code (la fixture n'en contient pas).
   - `window.__seedOwned(cardId, qty, game = 'ygo')` — INSERT direct d'une ligne `collection` pour un `card_id` exact ; lit `PRAGMA table_info(collection)` pour s'adapter aux colonnes (condition/language/printing_id/timestamps si présents ; NOT NULL sans défaut → valeur de secours).
   - `window.__seedPrices(game, lignes)` — écrit des prix (`writePrices`) comme une source, marque `prices_at` et incrémente `pricesVersion` (captures du README).
+  - `window.__dbConnectionProbe(n)` — sonde « une connexion par base » (E2E `db-connection`, cf. §4) : `{ switches, error, left }`.
 - `app/app/app.vue` : `runSync()` retourne tôt si `VITE_TEST_MODE`.
 
-### E2E — 22 parcours (local + CI), dans `e2e/specs/`
+### E2E — 23 parcours (local + CI), dans `e2e/specs/`
 1. `smoke` — header, nav.
 2. `collection-add` — `/search` → Dark Magician → `#card-detail` → `#btn-quick-add` → `data-owned-count >= 1`.
 3. `container-crud` — créer deckbox → vérifier → renommer → supprimer.
@@ -438,6 +445,7 @@ Principe : tout ce qui n'est pas une règle propre à un jeu est **commun** (une
 12. `share` — `__seedOwned` → `/share` → `#share-owner-input` → `#share-generate-btn` → `[data-share-code]` (CMSHARE1) + `#share-qr[data-qr-frames]` → `[data-share-section=receive]` → `#share-import-input` → `#share-import-btn` → `#shared-view` `.shared-card[data-shared-qty/mine]` → `#shared-only-missing` → `#shared-delete-btn`.
 13. `scan` — langue (`LOB-FR005` → fr), 1re édition lue + bascule, rareté à choisir quand le code en a plusieurs (`window.__seedRarities(code, [...])`, la fixture n'a pas de raretés) ; `/scan` → `window.__scanFeed` (lignes OCR simulées : `LOB-EN005`, `MP25-EN050`) ×2 → `[data-scan-count]` / `[data-scan-entry]` ; pas de doublon tant que la carte reste ; 2e exemplaire après 3 images vides ; `[data-scan-undo]` ; mode manuel `#scan-auto-add` + `#scan-add-btn`.
 16. `db-transaction` — requêtes simultanées puis export + réimport d'une sauvegarde (`window.__txProbe`) : la transaction doit tenir (échouait avant la sérialisation de `useDatabase`).
+23. `db-connection` — `window.__dbConnectionProbe(3000)` : 3 000 écritures successives sur la base Lorcana pendant que trois autres bases travaillent restent sur la même connexion (table TEMP), puis une transaction de 1 000 écritures annulée ne laisse rien (sans `db_pool.rs` : « database is locked », l'erreur du téléphone en v1.0.0).
 15. `mtg` — `#game-picker` (`data-current-game`) → `window.__seedMtg(échantillon Scryfall)` → recherche (une ligne par carte, `[data-mtg-filters]`) → fiche `#card-printing-select` + ajout → collection → deck (zones main/side/commander, 6 Forest acceptées, 5e Lightning Bolt refusé) → retour YGO. En E2E, la fenêtre « Which game? » n'apparaît jamais (`useCurrentGame` en mode test).
 14. `mobile` — fenêtre 390×844 (`browser.setWindowSize` après `waitForApp`, qui attend l'en-tête du mode bureau) : barre d'onglets (`[data-tab]`, 4 hors Android, `data-active`), bascule `[data-mobile-segment]` + création d'un rangement depuis la liste mobile, `[data-mobile-back-all]`, fiche carte en panneau du bas + ajout rapide, deck : `[data-mobile-board]` (une zone à la fois) + `[data-mobile-deck-add]` → panneau de recherche, partage `[data-mobile-share-section]`, réglages empilés (`[data-section-body]` sur chaque section, pas de `[data-section]`).
 10. `settings-storage` — `/settings` → `[data-section=storage]` → `#image-cache-size[data-cache-bytes]` numérique → `#image-cache-clear` → `0` (vérifie que les commandes Rust sont enregistrées).
@@ -571,7 +579,7 @@ PRAGMA WAL/foreign_keys retirés des deux `001` (échouaient sur base vierge) ; 
 - Types YGOPRODeck en casse variable (« XYZ Monster ») : toujours comparer en minuscules.
 - Contrainte à retirer en SQLite = reconstruire la table dans une migration (et supprimer/recréer les vues qui en dépendent, sinon le RENAME échoue). Recopier en filtrant les orphelines (anciennes bases sans foreign_keys).
 - Soft delete de `collection` : passer par `removeCard` (qui détache des conteneurs), jamais un `UPDATE ... deleted_at` direct. (§6)
-- Transactions SQLite côté front : ne JAMAIS contourner `useDatabase()` (requêtes sérialisées) ; un `Database.load` direct referait des connexions parallèles et casserait `BEGIN`/`COMMIT`. Les tests unitaires (une seule connexion) ne voient pas ce problème : c'est l'E2E `db-transaction` qui le garde.
+- Transactions SQLite côté front : ne JAMAIS contourner `useDatabase()` (requêtes sérialisées + une connexion par base via `db_single_connection`) ; un `Database.load` direct rendrait un pool de 10 connexions et casserait `BEGIN`/`COMMIT` (« database is locked »). Les tests unitaires (une seule connexion) ne voient pas ce problème : ce sont les E2E `db-transaction` et `db-connection` qui le gardent.
 - Tests unitaires : Node >= 22 obligatoire (`node:sqlite`) ; le warning « SQLite is an experimental feature » est normal.
 - Grande liste de cartes : props simples par carte (pas d'objet construit dans le template), `shallowRef`, `VirtualGrid` au-delà de ~200 éléments. Images : toujours `useCardImage` / `cardImageUrl` (protocole `cardimg`), jamais d'appel Rust par vignette. (§5 « Performances »)
 - Écriture dans user.db hors `useDatabase()` : le compteur d'écritures ne la voit pas → la synchro au retour dans l'appli pourrait la croire inutile. (§5 « Performances »)

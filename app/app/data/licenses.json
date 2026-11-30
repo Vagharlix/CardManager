@@ -176,6 +176,13 @@
       "kind": "crate"
     },
     {
+      "name": "sqlx",
+      "version": "0.8.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/launchbadge/sqlx",
+      "kind": "crate"
+    },
+    {
       "name": "tauri",
       "version": "2.11.1",
       "license": "Apache-2.0 OR MIT",

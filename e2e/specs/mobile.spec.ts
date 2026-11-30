@@ -71,9 +71,12 @@ describe('Interface mobile', () => {
   it('fiche carte en panneau du bas : ajout rapide', async () => {
     await click('#container-content .container-card .card-thumb')
     await waitFor('#card-detail')
-    const before = Number(await attrOf('#card-detail-owned', 'data-owned-count'))
+    // les 2 exemplaires semés : la fiche a fini de lire la collection (pendant
+    // la lecture, le compteur vaut 0 ; le lire tout de suite rendait le test
+    // dépendant de la vitesse de la machine)
+    await waitForAttr('#card-detail-owned', 'data-owned-count', (v) => v === '2')
     await click('#btn-quick-add')
-    await waitForAttr('#card-detail-owned', 'data-owned-count', (v) => Number(v) === before + 1)
+    await waitForAttr('#card-detail-owned', 'data-owned-count', (v) => v === '3')
     // (browser.keys n'atteint pas le WebView de test : on ferme par le bouton)
     await click('#card-detail-close')
     await browser.waitUntil(async () => (await countOf('#card-detail')) === 0, { timeout: 5000 })

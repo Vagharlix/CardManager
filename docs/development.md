@@ -16,7 +16,7 @@ card-manager/
 │   ├── plugins/           local Android plugins: card scanner (ML Kit), safe area, Google sign-in
 │   └── icons/source/      app icon sources (SVG) and the tauri icon manifest
 ├── e2e/                   WebdriverIO tests on the real app (tauri-driver)
-│   ├── specs/             the 22 end-to-end tests
+│   ├── specs/             the 23 end-to-end tests
 │   └── screens/           screenshot tools (README, phone layouts, devices)
 ├── scripts/               licenses list, Android signing key, README prices
 └── .github/workflows/     checks, e2e, release
@@ -48,6 +48,7 @@ cd app && pnpm --ignore-workspace typecheck     # vue-tsc, must stay at 0 errors
 cd app && pnpm --ignore-workspace test:unit     # Vitest
 cd e2e && npm ci && xvfb-run -a npm test        # builds the app in test mode, then runs the E2E tests
 rustc --edition 2021 --test src-tauri/src/cache_store.rs -o /tmp/t && /tmp/t   # Rust modules without Tauri
+cd src-tauri && cargo test --lib                 # Rust tests that need the whole crate (system libraries)
 ```
 
 GitHub Actions runs `checks` (typecheck, unit tests, Rust tests) and `e2e` on every pull request and push to `dev`.
