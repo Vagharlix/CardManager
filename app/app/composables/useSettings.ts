@@ -4,12 +4,15 @@ import {
   setFavoriteGame as persistFavoriteGame,
   setShowGamePicker as persistShowGamePicker,
   setImageCacheLimitMb as persistCacheLimit,
+  setPriceCurrency as persistPriceCurrency,
+  setEnabledGames as persistEnabledGames,
   setGameSetting as persistGameSetting,
   invalidateSettingsCache,
   type GlobalSettings,
   type GameSettings,
   type GameSettingKey,
 } from '~/services/settings'
+import { defaultCurrency, type Currency } from '~/utils/currency'
 
 // ============================================================
 // useSettings — reactive, app-wide settings store
@@ -32,6 +35,8 @@ export const useSettings = createGlobalState(() => {
     favoriteGame: '',
     showGamePicker: true,
     imageCacheLimitMb: 200,
+    priceCurrency: defaultCurrency(),
+    enabledGames: [],
   })
 
   // ── per-game settings, keyed by game id ──
@@ -90,6 +95,16 @@ export const useSettings = createGlobalState(() => {
     await persistCacheLimit(clamped)
   }
 
+  async function setPriceCurrency(currency: Currency): Promise<void> {
+    global.priceCurrency = currency
+    await persistPriceCurrency(currency)
+  }
+
+  async function setEnabledGames(list: string[]): Promise<void> {
+    global.enabledGames = [...list]
+    await persistEnabledGames(list)
+  }
+
   // ── per-game write-through setter ──
   async function setGameDefault(game: string, key: GameSettingKey, value: string): Promise<void> {
     const gs = await ensureGame(game)
@@ -117,6 +132,8 @@ export const useSettings = createGlobalState(() => {
     setFavoriteGame,
     setShowGamePicker,
     setImageCacheLimitMb,
+    setPriceCurrency,
+    setEnabledGames,
     setGameDefault,
     reload,
   }

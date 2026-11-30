@@ -2,7 +2,7 @@
 
 > Fichier lu automatiquement par Claude Code. Il donne la carte du projet, les
 > règles impératives, l'état **fait / à faire**, et comment vérifier une modif.
-> Gestionnaire de collection de cartes TCG : **Yu-Gi-Oh!, Magic: The Gathering et Riftbound** (multi-TCG par conception).
+> Gestionnaire de collection de cartes TCG : **Yu-Gi-Oh!, Magic: The Gathering, Riftbound, Disney Lorcana et Pokémon TCG** (multi-TCG par conception, même fonctionnement pour tous les jeux, règles propres à chacun).
 
 ---
 
@@ -10,9 +10,11 @@
 
 - **Stack** : Tauri v2 (Rust) + Nuxt 4 SPA (`app/`) + Nuxt UI v4 (4.8.1, embarque Reka UI) + Tailwind v4 + SQLite (`tauri-plugin-sql`) + VueUse. `withGlobalTauri: true`.
 - **Dépôt** : branche d'intégration `dev`, commits conventionnels. Claude travaille sur des branches `claude/*`, committe et pousse lui-même, ouvre une PR vers `dev` ; **Félix relit et merge**. Jamais de push direct sur `dev`.
+- **Icône** : celle de Card Studio à peine modifiée et passée en violet (même direction artistique, choix de Félix, 30 nov. 2026) : tuile `#2a1a5c`, disque `#9a78f0`, carte blanche inclinée (fenêtre d'illustration couleur du disque, deux lignes `#d4c5f9`), plus deux cartes claires `#e6defb` en éventail derrière (= collection). Teintes claires = disque mêlé de blanc (57 % pour les lignes, 75,5 % pour les cartes de derrière), comme chez Card Studio. Sources dans `src-tauri/icons/source/` : `icon.svg` (bureau : tuile pleine aux coins arrondis, comme Card Studio), `android-fg.svg` / `android-bg.svg` (icône adaptative : la toile fait 108 dp dont 72 visibles ; dessin à l'échelle 0,7833 = 2/3 × 1,175, le zoom avec lequel Card Studio s'affiche sur le téléphone de Félix), `android-mono.svg` (icônes à thème, Android 13+), manifeste `icon.json`. Régénérer : `pnpm tauri icon src-tauri/icons/source/icon.json -o /tmp/icons` puis copier les icônes bureau dans `src-tauri/icons/` (pas les dossiers `android/` ni `ios/`) ; la CI Android relance la commande après `tauri android init`.
+- **README** : **en anglais**, « Pokemon » écrit sans accent (demande de Félix), même présentation que ceux de CardStudio et de Mango (demande de Félix, 30 nov. 2026) : logo centré, accroche, badges, liens, captures, « Install in 30 seconds », « Features », « First steps », FAQ en `<details>`, bug, « Built with AI » (**sans nom de modèle**), crédits, mention légale. Doc développeur : `docs/development.md` (anglais). Captures `docs/assets/*.jpg` : `e2e/screens/readme.spec.ts` (outil hors suite : vraie appli, vraies cartes de la fixture et des échantillons, thème sombre, `GDK_SCALE=2`) + `scripts/readme-prices.py` (vrais prix du jour, YGOPRODeck / Scryfall) ; commandes dans `docs/development.md`.
 - **Langue** : répondre à Félix **en français**. **L'interface de l'appli est en anglais** (décision du 9 nov. 2026) : tout nouveau texte visible (libellés, notifications, messages d'erreur montrés à l'utilisateur) s'écrit en anglais. Vocabulaire : rangement = *storage*, non rangées = *unsorted*, ranger = *store*, à l'échange = *for trade*, exemplaire = *copy*, classeur = *binder*, boîte = *bulk box*, 1re édition = *1st edition*. Les commentaires de code et la doc restent en français.
 - **OS dev** : CachyOS (Arch). Bases dans `~/.config/com.card-manager.app/`.
-- **CI** : GitHub Actions, `checks` (typecheck + Vitest + tests Rust std-only, ~1 min) et `e2e` (19 parcours WebdriverIO, ~10 min) sur push `dev` + PR ; `release` = **versions numérotées** (tag `vX.Y.Z`, Linux / Windows / macOS / Android), cf. §5 « Release ».
+- **CI** : GitHub Actions, `checks` (typecheck + Vitest + tests Rust std-only, ~1 min) et `e2e` (22 parcours WebdriverIO, ~10 min) sur push `dev` + PR ; `release` = **versions numérotées** (tag `vX.Y.Z`, Linux / Windows / macOS / Android), cf. §5 « Release ». Version actuelle : **1.0.0**.
 
 ---
 
@@ -47,6 +49,9 @@ cd src-tauri && cargo test --lib card_data
 cd app && MTG_GZ=/chemin/default-cards.jsonl.gz npx vitest run test/unit/mtgFullImport.test.ts
 # Mise à jour Riftbound sur le VRAI catalogue RiftHunt (réseau, ~15 s)
 cd app && RB_LIVE=1 npx vitest run test/unit/riftboundLive.test.ts
+# Lorcana sur le VRAI catalogue Lorcast (réseau, ~7 s) ; Pokémon sur le VRAI TCGdex (~50 s, 2 × 25 Mo)
+cd app && LOR_LIVE=1 npx vitest run test/unit/lorcanaLive.test.ts
+cd app && PKM_LIVE=1 npx vitest run test/unit/pokemonLive.test.ts --reporter=verbose
 
 # Lancer UN seul spec (utile en debug)
 cd e2e && npx wdio run ./wdio.conf.ts --spec ./specs/deck-range.spec.ts
@@ -79,8 +84,8 @@ card-manager/
 ├── src-tauri/
 │   ├── src/lib.rs            # db_name() (test/dev/prod) + enregistrement migrations + commandes
 │   ├── src/image_cache.rs    # protocole cardimg (images servies depuis le cache disque, téléchargées au besoin) + commandes taille / vider / élaguer
-│   ├── src/card_sources.rs   # (std seul, testé) URL des images par jeu + URL autorisées pour les données de cartes
-│   ├── src/card_data.rs      # téléchargement en flux des données en masse (Magic : JSONL gzip) : jsonl_open/next/close, card_data_get
+│   ├── src/card_sources.rs   # (std seul, testé) URL des images par jeu (indices : Riftbound, Lorcana, Pokémon) + URL autorisées (GET par préfixe, POST exactes)
+│   ├── src/card_data.rs      # téléchargement en flux des données en masse (Magic : JSONL gzip) : jsonl_open/next/close, card_data_get, card_data_post (prix Magic par lots, GraphQL TCGdex)
 │   ├── src/cache_store.rs    # logique disque du cache (std seul, testée par rustc --test)
 │   ├── plugins/card-scanner/ # plugin LOCAL Android : OCR ML Kit (commande `recognize`), Kotlin dans android/
 │   ├── plugins/safe-area/    # plugin LOCAL Android : marges système → variables CSS --safe-* (commande `insets`)
@@ -95,19 +100,25 @@ card-manager/
 │       │        006_collection_trade_qty.sql, 007_shared_collections.sql,
 │       │        008_collection_rarity_edition.sql, 009_sync_state.sql, 010_container_games.sql,
 │       │        011_deck_boards.sql
-│       ├── ygo/001_initial.sql, 002_printing_rarities.sql, 003_card_contract.sql (vues communes), 004_card_hashes.sql
-│       ├── mtg/001_initial.sql   # Magic (Scryfall) : une carte = une impression ; 002_incremental.sql (promo / variation, needs_full)
-│       └── riftbound/001_initial.sql  # Riftbound (RiftHunt) : une carte = une impression ; card_legality = vue datée
+│       ├── ygo/001_initial.sql, 002_printing_rarities.sql, 003_card_contract.sql (vues communes), 004_card_hashes.sql,
+│       │       005_card_prices.sql (prix), 006_release_dates.sql (ygo_details.released_at)
+│       ├── mtg/001_initial.sql   # Magic (Scryfall) : une carte = une impression ; 002_incremental.sql (promo / variation, needs_full) ; 003_prices_rulings.sql
+│       ├── riftbound/001_initial.sql  # Riftbound (RiftHunt) : une carte = une impression ; card_legality = vue datée ; 002_prices_rulings.sql
+│       ├── lorcana/001_initial.sql    # Lorcana (Lorcast) : une carte = une impression, carte logique = nom complet ; prix compris
+│       └── pokemon/001_initial.sql    # Pokémon (TCGdex) : une carte = une impression, carte logique = empreinte de la carte en jeu ; pk_sets ; prix compris
 ├── app/                      # racine de config Nuxt (package.json "app", scripts generate/dev/build)
 │   ├── pnpm-lock.yaml
 │   ├── vitest.config.ts      # alias ~ -> app/app, env node, include test/unit/**
 │   ├── test/unit/            # tests Vitest (HORS de app/app, donc pas vus par Nuxt)
 │   │   ├── deckLink, collection, decks, containers, share, scan, settings,
 │   │   │   search, cardDetail, userSync, drive, backup, perf, multiGame,
-│   │   │   mtgImport, mtg, mtgFullImport, riftbound, riftboundLive (.test.ts)
+│   │   │   mtgImport, mtg, mtgFullImport, riftbound, riftboundLive, prices, lorcana, lorcanaLive,
+│   │   │   pokemon, pokemonLive (.test.ts)
 │   │   ├── fixtures/fake-game/   # schéma de la base de cartes du FAUX JEU
 │   │   ├── fixtures/scryfall-sample.jsonl  # 36 vraies impressions Scryfall (pièges choisis), aussi utilisé par l'E2E
 │   │   ├── fixtures/rifthunt-sample.json   # 59 vraies impressions Riftbound (bulk + objets carte), aussi utilisé par l'E2E
+│   │   ├── fixtures/lorcast-sample.json    # 37 vraies impressions Lorcana (+ toutes les extensions), aussi utilisé par l'E2E
+│   │   ├── fixtures/tcgdex-sample.json     # 24 vraies cartes Pokémon (+ toutes les extensions, dont TCG Pocket), aussi utilisé par l'E2E
 │   │   └── helpers/testDb.ts, seed.ts, ygoCards.ts, fakeGame.ts
 │   └── app/                  # ⚠️ DOUBLE app/ : LE CODE SOURCE RÉEL est ici
 │       ├── pages/            # decks/[id].vue, decks/index.vue, collection.vue, index.vue,
@@ -124,6 +135,19 @@ card-manager/
 │       ├── components/MtgSearchFilters.vue  # filtres de recherche Magic (searchFilters.vue = YGO)
 │       ├── services/{card,scan,search,deck,game}/riftbound.ts, services/riftboundData/ (import.ts pur, sync.ts)  # tout ce qui est Riftbound
 │       ├── components/RiftboundSearchFilters.vue  # filtres de recherche Riftbound
+│       ├── services/{card,scan,search,deck,game}/lorcana.ts, services/lorcanaData/ (import.ts pur, sync.ts), components/LorcanaSearchFilters.vue
+│       ├── services/{card,scan,search,deck,game}/pokemon.ts, services/pokemonData/ (import.ts pur, sync.ts), components/PokemonSearchFilters.vue
+│       ├── components/CommonSearchFilters.vue  # panneau commun de la recherche (tri, extension, rareté, format), tous les jeux
+│       ├── services/search/common.ts   # requête FTS sûre (ftsMatch), tri commun (orderClause)
+│       ├── services/prices.ts          # prix (lecture, valeur, mise à jour) ; priceRows.ts (lignes écrites par les sources, module feuille) ; utils/currency.ts
+│       ├── services/rulings.ts         # clarifications de règles (routeur : Magic services/mtgData/rulings.ts, Riftbound)
+│       ├── services/cardDataQueue.ts   # file des écritures lourdes dans les bases de cartes (mises à jour, prix)
+│       ├── services/scan/language.ts   # langue devinée d'après le texte (scan)
+│       ├── utils/avif.ts               # le moteur décode-t-il l'AVIF ? (images Lorcana)
+│       ├── services/appInfo.ts         # version, journal de la version (.github/release-notes.md), mises à jour (releases GitHub), « What's new »
+│       ├── utils/changelog.ts          # lecture du journal (sections ### Added / Changed / Fixed, puces) ; components/ChangelogView.vue
+│       ├── components/AboutPanel.vue, WhatsNewModal.vue, WhatsNewOnUpdate.vue  # Réglages → About ; fenêtre au 1er lancement d'une version
+│       ├── data/licenses.json          # licences des dépendances (généré par scripts/licenses.mjs)
 │       ├── utils/hash.ts               # empreinte cyrb53 (mises à jour incrémentales des bases de cartes)
 │       ├── services/cardData.ts        # mise à jour de la base de cartes d'un jeu (routeur) + cardDataProgress.ts
 │       ├── composables/useCurrentGame.ts, components/GamePicker.vue, GameLaunchModal.vue, utils/gameUi.ts
@@ -150,6 +174,7 @@ card-manager/
 │   ├── perf/perf.spec.ts     # OUTIL de mesure (2000 cartes), hors suite : --spec ./perf/perf.spec.ts
 │   └── fixtures/             # cards-ygo.test.db (committée), build-fixture.sh, passcodes.txt
 ├── scripts/android-keystore.sh   # génère la clé de signature APK + affiche les secrets GitHub (cf. §5 Release)
+├── scripts/licenses.mjs      # liste des licences des dépendances → app/app/data/licenses.json (Réglages → About)
 └── .github/workflows/checks.yml, e2e.yml, release.yml
 ```
 
@@ -184,6 +209,9 @@ Deux bases, nom suffixé selon le mode.
 - **Une base de cartes par jeu** (`GameDefinition.cardDb`, ex. `cards-ygo`), ouverte par `useDatabase().cards(game)` — seul point d'accès. **Contrat commun** (ce que lisent les couches génériques, via `services/card/meta.ts`) : `cards(id, name, image_url*, legal_text)`, `printings`, `printing_rarities`, et deux vues que chaque jeu définit sur son schéma : `card_meta(card_id, root, type)` (une ligne par carte ; `root` = carte logique, les artworks la partagent ; `type` = indication pour le moteur de deck) et `card_legality(card_id, format, status)` (pas de ligne = aucune restriction). YGO : migration `ygo/003`.
 - **`cards-mtg.db`** — Magic, importée depuis Scryfall (cf. §5 « Magic »). **Une carte = une impression** (`cards.id` = uuid Scryfall), carte logique (`root`) = `oracle_id`. Tables `mtg_oracle` (règles, `default_print` = impression montrée par la recherche, `deck_limit`), `mtg_prints` (extension, numéro, rareté…), `card_meta` / `card_legality` (**tables** remplies par l'import, pas des vues : jointure trop lente sur 110 000 lignes), `printings` (vue, code « BLB #280 »), `printing_rarities` (vide), FTS `mtg_oracle_fts` (reconstruit à chaque import), `sync_meta` (`db_version` = `updated_at` Scryfall, `synced_at`).
 - **`cards-riftbound.db`** — Riftbound, depuis RiftHunt (cf. §5 « Riftbound »). **Une carte = une impression** (`cards.id` = uuid RiftHunt `printing_id`), `root` = `oracle_id`. `cards.name` = nom de la carte logique (sans « (Alternate Art) »), `cards.image_url` = **indice d'image** (chemin relatif envoyé à Rust). Tables `rb_cards` (carte logique : type, supertype Champion/Signature/Token/Basic, `domains` « Fury,Chaos », énergie, power, might, `tags`, `keywords`, texte avec symboles `:rb_*:`, `default_print`), `rb_prints` (extension, numéro imprimé « 001 » / « 299s » / « r01 », id de Riot, rareté, variante, nom imprimé), `rb_legality` (brut : banned / not_legal + `since`), `card_meta` (table, `type` = « Champion Unit »…), `card_hashes`, **vue `card_legality`** (bannissement effectif à sa date `since <= date('now')`, `not_legal` des jetons, `deck_limit` 12 rune / 1 légende ou champ de bataille), `printings` (vue, « OGN #001 »), FTS `rb_cards_fts` (nom, texte, étiquettes), `sync_meta` (`db_version` = `fetched` RiftHunt, `synced_at`, `checked_at`, `full_at`, `sets_sig`).
+- **`cards-lorcana.db`** — Disney Lorcana, depuis Lorcast (cf. §5 « Lorcana »). **Une carte = une impression** (`cards.id` = id Lorcast « crd_… »), `root` = **nom complet normalisé** (« ariel - on human legs » : rééditions, Enchanted, Epic, Iconic, promos le partagent). Tables `lor_cards` (carte logique : nom, version, `full_name`, type « Action · Song », `types`, `inks` « Amethyst,Sapphire », coût, encrable, force, volonté, lore, coût de déplacement, classifications, mots-clés, texte avec symboles `{I}` `{E}`…, `deck_limit` 99 / -1), `lor_prints` (extension « 1 »…« 14 » / « P1 »…, numéro « 205 » / « 25ja », rareté « Super Rare »…, id TCGplayer, `layout` landscape pour les lieux, `image_hint`), `lor_legality` (core / infinity : banned / not_legal), `card_meta`, `card_hashes`, vue `card_legality` (+ `deck_limit`), vue `printings` (« 1 #205 »), `card_prices`, FTS `lor_cards_fts` (nom complet, texte, classifications), `sync_meta` (`db_version`, `checked_at`, `full_at`, `sets_sig`, `prices_at`).
+- **`cards-pokemon.db`** — Pokémon TCG, depuis TCGdex (cf. §5 « Pokémon »). **Une carte = une impression** (`cards.id` = id TCGdex « sv03.5-025 », points compris), `root` = **empreinte de la carte en jeu** (nom, catégorie, PV, types, talents, attaques, texte : les rééditions identiques la partagent ; la règle des 4 copies, elle, porte sur le **nom**). Tables `pk_sets` (extensions hors TCG Pocket : série, date, nombre imprimé), `pk_cards` (catégorie Pokemon / Trainer / Energy, stade, type de Dresseur, type d'Énergie, suffixe ex / V…, PV, types, retraite, évolution, faiblesses, résistances, texte lisible des talents et attaques, `ace_spec`, `radiant`, `deck_limit` -1 pour les Énergies de base), `pk_prints` (extension, numéro « 025 », taille imprimée, rareté, marque de règlement, illustrateur, variantes, `image_hint` « en/sv/sv03.5/025 »), `pk_legality` (standard / expanded : not_legal), `card_meta` (type « Pokemon Basic »…), vue `printings` (« sv03.5 025/165 »), `card_prices`, FTS `pk_cards_fts`.
+- **Contrat commun ajouté (v1.0)** : `card_prices(card_id, printing, currency, normal, foil, source, updated_at)` dans **chaque** base de cartes (`printing` = '' pour la carte ; YGO : code d'impression, ou « code@rareté ») et `sync_meta.prices_at` ; `card_rulings(root, position, published, source, question, text, url)` pour Magic (+ `card_rulings_fetched`) et Riftbound.
 - **`cards-ygo.db`** — données de référence (lecture seule côté app). Schéma = migration `ygo/001` :
   `cards` + `ygo_details` + `printings` + lookups (`card_types`/`card_attributes`/`card_races`) + `sync_meta` + FTS5 (`cards_fts`, `content=cards`, triggers de synchro).
   - `ygo_details.alias` → passcode « principal » d'une carte à artworks multiples.
@@ -191,6 +219,8 @@ Deux bases, nom suffixé selon le mode.
   - Peuplée par une vraie **sync réseau YGOPRODeck** déclenchée dans l'app, **incrémentale** (cf. « Mises à jour des bases de cartes »).
   - `printings.id` = code d'impression : quand un code existe en plusieurs raretés, `printings` n'en garde qu'une (la dernière écrite). **Toutes** les raretés sont dans `printing_rarities(set_code, rarity, rarity_code)` (migration `ygo/002`, remplie par la synchro ; vide sur une base synchronisée avant → la synchro relance **un** téléchargement complet). Lecture : `printingRarities()` / `CardPrinting.rarities` (`services/card/detail.ts`), repli sur `printings.rarity`.
 - **`user.db`** — collection, containers, decks, settings. Migrations `user/001` (collection, containers, decks, deck_cards, deckbox_cards, deckbox_decks, binder_slots, bulk_box_contents, *_details, vue `card_locations`), `002` (settings k/v + seed), `003` (`printing_id` sur collection), `004` (nettoyage des assignations d'entrées soft-deleted), `005` (`binder_slots` reconstruite sans `UNIQUE(collection_id)` : plusieurs cases par pile ; vue `card_locations` recréée), `006` (`collection.trade_qty` : copies proposées à l'échange, 0..quantity borné par l'app), `007` (`shared_collections` : collections reçues, une par (jeu, propriétaire), code stocké tel quel), `008` (`collection.rarity` TEXT NULL = non précisée, `collection.first_edition` 0/1), `009` (`sync_state` k/v : `device_id`, `base` = instantané de la dernière synchro, `backup` = état local avant la dernière fusion ; jamais synchronisée), `010` (`containers.games` : jeux d'un rangement, « ygo,mtg », NULL = tous les jeux ; les rangements existants prennent les jeux de leurs cartes), `011` (`deck_cards` reconstruite : `board` accepte tout nom de zone court, `CHECK(length(board) BETWEEN 1 AND 32)`, pour les zones Riftbound ; vue `card_locations` recréée).
+
+- YGO `ygo_details.released_at` (migration ygo 006, `misc_info.tcg_date` sinon `ocg_date`) : tri par date de la recherche ; la date compte dans l'empreinte → la 1re mise à jour après la migration réécrit chaque carte une fois.
 
 **Choix du nom** (`app/app/utils/db-names.ts`, `dbName(base)`) : `.test.db` si `VITE_TEST_MODE==='true'`, `.dev.db` si `import.meta.env.DEV`, sinon `.db`. Exporte `DB_NAMES = {user, ygo}`.
 **Côté Rust** (`src-tauri/src/lib.rs`, `db_name()`) : `option_env!("VITE_TEST_MODE")==Some("true")` → `.test.db` ; `cfg!(debug_assertions)` → `.dev.db` ; sinon `.db`.
@@ -203,7 +233,44 @@ Deux bases, nom suffixé selon le mode.
 ## 5. CE QUI EST FAIT
 
 ### Phases
-Phases 1–4 ✅ · **Phase 5 (OCR) ✅** (fonctionne sur téléphone ; rareté, 1re édition, langue) · Phase 6 ✅ · Phase 7 ✅ · **Phase 8 (Partage) ✅** (scan QR à valider sur téléphone) · **Phase 10 (Testing) ✅** (E2E + unitaires) · **Phase 9 (Settings) en cours** · Phase 2 ✅ (structure, refonte mobile).
+Phases 1–4 ✅ · **Phase 5 (OCR) ✅** (fonctionne sur téléphone ; rareté, 1re édition, langue) · Phase 6 ✅ · Phase 7 ✅ · **Phase 8 (Partage) ✅** (scan QR à valider sur téléphone) · **Phase 10 (Testing) ✅** (E2E + unitaires) · **Phase 9 (Settings) ✅** (devise des prix, jeux proposés : v1.0) · Phase 2 ✅ (structure, refonte mobile).
+
+### v1.0.0 (nov. 2026) — 5 jeux, même fonctionnement partout (demande de Félix)
+Principe : tout ce qui n'est pas une règle propre à un jeu est **commun** (une fonction existe pour tous les jeux ou pour aucun) ; ce qui est propre à un jeu passe par son module (`GameModule`).
+- **Prix** (`services/prices.ts`, `GameModule.prices : { currencies, maxAgeDays, perCard?, refresh }`) : table `card_prices` dans chaque base. Lecture : impression + rareté, impression, puis carte (`pickPrice` / `priceRowFor`), foil s'il est coté sinon normal, **devise choisie jamais convertie** (`displayCurrency` : la préférence si le jeu la fournit, sinon la sienne — Lorcana : USD seulement). Sources : YGOPRODeck (Cardmarket € / TCGplayer $ par carte, TCGplayer par impression et « code@rareté », avec le fichier complet ; `refreshYgoPrices` chaque semaine), Scryfall (toutes les impressions à l'import complet, `prices` dans `SCRYFALL_KEYS` ; cartes possédées par lots de 75 en POST `/cards/collection`), RiftHunt (`/bulk/prices`, chaque jour), Lorcast (avec le catalogue), TCGdex (REST carte par carte, au plus `PRICE_BATCH` = 1500 par passage). `refreshPrices(game)` au lancement (`app.vue`, après la base de cartes) : rien si `prices_at` est plus récent que `maxAgeDays` ; sources complètes dans la file `cardDataQueue` (jamais pendant un import du même jeu), sources carte par carte (`perCard`) **hors de la file** (écritures courtes, cartes les plus anciennement chiffrées d'abord). `refreshCardPrices` : fiche ouverte (perCard), prix manquant ou trop vieux. `pricesVersion` : les écrans relisent leurs valeurs.
+- **Valeur** : `listCollectionCards` / `listUnrangedCards` / `listContainerCards` / `listBinderSlots` renvoient `value` (`valuesByGroup`) ; tri `value` ; `collectionCard.vue` `[data-card-value]` ; titre de la vue `[data-view-value]` ; fiche `#card-detail-price[data-price][data-price-foil][data-price-currency]`, `[data-copies-value]`, `[data-printing-price]`. Réglages → Prices : `#settings-price-currency` (réglage `price_currency`, synchronisé), `#prices-update-btn`, `[data-prices-updated]`.
+- **Recherche commune** : `SearchParams.common { set, rarity, format }` + `sort` (`relevance` | `name` | `newest` | `oldest`) ; `CardSearchEngine.options()` (extensions récentes d'abord, raretés dans l'ordre du jeu, formats du moteur de deck sauf casual) ; `CommonSearchFilters.vue` (`[data-common-filters]`, `#search-sort`, `#search-set-filter` (USelectMenu virtualisé), `#search-rarity-filter`, `#search-format-filter`). Avec un filtre d'extension / rareté, l'impression correspondante est montrée. **YGO : une ligne par carte logique** (`alias IS NULL`). Requête FTS sûre partagée (`ftsMatch` : mots entre guillemets) ; nom exact en tête partout.
+- **Règles de deck communes** : taille de chaque zone (`boardSizeIssues`, code = id de la zone) pour tous les jeux, sauf si le moteur a déjà signalé cette zone ; `DeckEngine.boardSize(board, format)` (null = le moteur vérifie lui-même). **Magic Commander** (`deck/mtg.ts`, `mtgIssues`) : 1–2 commandants (`canBeCommander`, `pairOk` : Partner, Partner with, Friends forever, Background, Doctor's companion), 100 cartes, **identité de couleur** (`identity`, cartes en cause encadrées), zone Commander vide hors Commander (`zone`).
+- **Clarifications de règles** (`GameModule.rulings`, `services/rulings.ts`) : Magic (Scryfall `/cards/<id>/rulings` à la demande, gardées 30 j, hors ligne = ce qu'on a), Riftbound (RiftHunt `/bulk/rulings` = Riftbound FAQ, CC BY-SA 4.0, avec le catalogue au plus tous les 7 j ; renvois aux règles « [355.10] » retirés). Fiche : `#card-rulings[data-rulings-count]`, `#card-rulings-toggle`, `[data-ruling]`.
+- **Langue au scan** : `identifyCard` devine la langue d'après le texte (`guessLanguage` : mots courants, écritures ja / ko / zh) quand le moteur du jeu n'en lit pas, parmi les langues du jeu, seulement si le texte penche nettement.
+- **Jeux proposés** : réglage `enabled_games` (synchronisé ; vide = tous) → `useCurrentGame().games` (sélecteur, fenêtre « Which game? », favori) ; Réglages → Games `[data-enabled-game]` (au moins un). Un jeu masqué garde ses données.
+- `GameDefinition.foilLabel` (Pokémon « Reverse holo ») : libellé de la case foil.
+- **Réglages → About** (`AboutPanel.vue`, section `about`) : icône de l'appli, version (`#about-version[data-version][data-channel]` : « Stable 1.0.0 (30/11/2026 08:45) » ; version lue dans `src-tauri/tauri.conf.json` à la construction, date = `__BUILD_TIME__` défini dans `nuxt.config`), **Check for updates** (`#about-check-updates` : dernière release GitHub par l'API publique, pré-versions comprises si la version installée en est une ; plus récente → fenêtre avec ses notes + « Download » vers la page de la release ; sinon « No new updates available »), **What's new** (`#about-whats-new`), **Open source licenses** (`#about-licenses`, `[data-license-item]`, `[data-card-data-credits]` : sources des données et marques), **Privacy policy** (`#about-privacy`), lien GitHub seul (`#about-github[data-href]`). Pas de site, pas de Discord, pas de « coming soon », pas de « help translate » (choix de Félix).
+- **« What's new » au 1er lancement d'une nouvelle version** (`WhatsNewOnUpdate.vue` dans `app.vue`, `shouldShowWhatsNew`) : version vue gardée dans le réglage `last_seen_version` (propre à l'appareil : ni synchronisé ni sauvegardé) ; pas à la 1re installation ; une installation sans version vue mais avec des données = mise à jour depuis une version d'avant cet écran → affichée ; attend la fermeture de « Which game? » ; jamais en E2E. Contenu = `.github/release-notes.md` embarqué à la construction (`?raw`), rendu par `ChangelogView` (`#whats-new`, `[data-changelog][data-changelog-version]`, `[data-changelog-section=added|changed|fixed]`, `[data-changelog-item]`), sans HTML brut ; liens http(s) ouverts dans le navigateur (`utils/external.ts`, plugin opener).
+- **Licences** : `node scripts/licenses.mjs` après l'ajout d'une dépendance (npm `dependencies` d'`app/package.json` + crates de `src-tauri/Cargo.toml`, hors plugins locaux) ; `about.test.ts` échoue si une dépendance manque.
+- **Imports circulaires** : `services/prices` → `game/modules` → modules → importeurs. Les importeurs purs importent `services/priceRows` (feuille), les réglages `utils/currency` (feuille) ; jamais d'utilisation **au chargement** d'une valeur importée d'un module du cycle (bug réel : `new Set(LOR_INKS)` vide au chargement, cf. §8).
+
+### Disney Lorcana (v1.0) — 4e jeu
+- **Données** : **Lorcast** (`api.lorcast.com/v0`, gratuit, sans clé, 50–100 ms entre requêtes) : `/sets` + `/sets/<code>/cards` (~30 requêtes, ~5 Mo). Vrai catalogue (nov. 2026) : 3 519 impressions, 2 741 cartes, ~7 s ; 2e passage : 0 écriture.
+- **Mise à jour** (`lorcanaData/sync.ts`) : au lancement au plus toutes les 24 h, `/sets` (signature) ; catalogue si installation, Force, extension nouvelle, ou tous les `FULL_DAYS` = 7 j (légalités, prix) ; incrémental par empreintes ; prix réécrits avec le catalogue. `refreshLorcanaPrices` : « Update prices now ».
+- **Import** (`lorcanaData/import.ts`) : carte logique = nom complet normalisé (tirets / apostrophes typographiques unifiés) ; impression par défaut = extension principale, pas Enchanted / Epic / Iconic / promo, la plus ancienne ; légalité de la carte logique : bannie si une impression l'est, légale si une l'est (rééditions), Infinity absente = légale ; `deck_limit` d'après le texte (« up to 99 copies » → 99, « any number of cards named » → -1) ; raretés « Super_rare » → « Super Rare ».
+- **Images** : AVIF de Lorcast (indice `l/<fichier>.avif?<v>`) ou JPEG TCGplayer (`t/<id>`) si le moteur ne décode pas l'AVIF (`utils/avif.ts`, détecté à l'exécution ; WebKitGTK sans libavif) ; ~4 cartes sans image chez Lorcast → TCGplayer.
+- **Recherche** : encres = cartes **jouables avec ces encres** (leurs encres ⊂ celles choisies), types (Song compris), encrable, classification, coût / force / volonté / lore ; `[data-lor-filters]`, `[data-lor-ink]`, `[data-lor-type]`, `#lor-inkable-filter`, `#lor-classification-filter`.
+- **Fiche** : nom complet, impressions (Enchanted… nommées), symboles lisibles (`{I}` → [Ink], `{E}` → [Exert]…), Core / Infinity, lieux en paysage (`layout` landscape).
+- **Deck** (`deck/lorcana.ts`) : zone unique (60+), 4 par nom complet (toutes impressions), `deck_limit`, **deux encres au plus** (`lorcanaIssues`, code `inks` : les deux encres les plus présentes sont gardées, ex æquo par ordre alphabétique) ; formats core (défaut), infinity, casual.
+- **Scan** (`scan/lorcana.ts`) : « 205/204 • EN • 1 » → impression exacte + langue (EN / FR / DE / IT / JA / ZH) ; sinon nom + version sur deux lignes.
+- **Tests** : `lorcana.test.ts` (17), `lorcanaLive.test.ts` (`LOR_LIVE=1`), E2E `lorcana` (`window.__seedLorcana`).
+
+### Pokémon TCG (v1.0) — 5e jeu
+- **Données** : **TCGdex** (`api.tcgdex.net`, gratuit, sans clé). Catalogue en **GraphQL** (`POST /v2/graphql`, commande `card_data_post`, URL exacte autorisée) : `sets { id name releaseDate serie { id } cardCount { official total } }` puis `cards(filters: {category: …}, pagination: {page, itemsPerPage: 500})` (~50 pages, ~25 Mo). Pas de filtre par extension en GraphQL (d'où le catalogue complet), pas de prix en GraphQL (REST `/v2/en/cards/<id>`). TCGdex répond parfois **503** : reprises après 2, 4, 8, 16, 32 s ; réponses partielles (« Cannot return null… ») gardées. **TCG Pocket** (série `tcgp`, sets A1…, P-A) écarté. Vrai catalogue (nov. 2026) : 21 432 impressions, 15 977 cartes, ~18 s, 948 requêtes SQL ; 2 146 cartes légales en Standard ; 1 622 sans image.
+- **Mise à jour** (`pokemonData/sync.ts`) : au lancement au plus toutes les 24 h, la liste des extensions (signature : ids, nombre total, dates) ; catalogue si installation, Force, extension nouvelle / complétée, ou tous les `FULL_DAYS` = 30 j ; incrémental par empreintes.
+- **Import** : carte logique = empreinte (`rootOf`) ; impression par défaut = avec image, pas promo, rareté ordinaire, la plus récente ; légalité de la carte logique = une impression légale suffit ; Énergie de base `deck_limit` -1 ; `ace_spec` (rareté « ACE SPEC Rare »), `radiant` (« Radiant … »). Texte lisible des talents et attaques (coûts « [Grass][Colorless] »).
+- **Prix** : Cardmarket € (`trend`, `trend-holo`), TCGplayer $ (`normal` ou `holofoil` pour une rare holo, foil = `reverse-holofoil`) ; la case foil d'un exemplaire = **reverse holo** (`foilLabel`).
+- **Images** : `https://assets.tcgdex.net/<indice>/{low|high}.webp` (indice « en/sv/sv03.5/025 ») ; ids avec points acceptés par `is_safe_name` (pas en tête, pas « .. ») ; 2 Unown (`exu-!`, `exu-%3F`) refusés (sans image de toute façon).
+- **Recherche** : catégorie, types (OU), stade, type de Dresseur, PV, retraite, marque de règlement ; `[data-pk-filters]`, `[data-pk-category]`, `[data-pk-type]`, `#pk-stage-filter`, `#pk-trainer-filter`, `#pk-regulation-filter`.
+- **Deck** (`deck/pokemon.ts`) : zone unique **exactement 60**, **4 par nom** (cartes différentes de même nom comprises : `pokemonIssues` code `name`, la limite par carte logique reste 4), Énergies de base illimitées, `ace-spec` (1), `radiant` (1), `basic` (au moins un Pokémon de base) ; formats standard (défaut), expanded, casual.
+- **Scan** (`scan/pokemon.ts`) : « 025/165 » (+ TG / GG / SV / RC) → impressions de ce numéro dans une extension de cette taille imprimée, le nom lu (sans « HP 60 ») départage ; sinon le nom. Code d'extension imprimé (« MEW ») non utilisé : TCGdex ne le donne qu'en REST, extension par extension.
+- **Tests** : `pokemon.test.ts` (15), `pokemonLive.test.ts` (`PKM_LIVE=1`), E2E `pokemon` (`window.__seedPokemon`).
 
 ### Phase 9 — Settings (en cours)
 - `services/game/` : registre par jeu (`GameDefinition` : conditions, langues, défauts). Les couches génériques interrogent le registre, jamais de valeurs YGO en dur.
@@ -353,10 +420,11 @@ Phases 1–4 ✅ · **Phase 5 (OCR) ✅** (fonctionne sur téléphone ; rareté,
 - `app/app/plugins/test-reset.client.ts` (actif si `VITE_TEST_MODE==='true'`) :
   - `window.__resetTestDb()` — vide les tables user (sauf `_sqlx_migrations`).
   - `window.__seedRarities(setCode, raretés)` — remplit `printing_rarities` pour un code (la fixture n'en contient pas).
-  - `window.__seedOwned(cardId, qty)` — INSERT direct d'une ligne `collection` pour un `card_id` exact ; lit `PRAGMA table_info(collection)` pour s'adapter aux colonnes (condition/language/printing_id/timestamps si présents ; NOT NULL sans défaut → valeur de secours).
+  - `window.__seedOwned(cardId, qty, game = 'ygo')` — INSERT direct d'une ligne `collection` pour un `card_id` exact ; lit `PRAGMA table_info(collection)` pour s'adapter aux colonnes (condition/language/printing_id/timestamps si présents ; NOT NULL sans défaut → valeur de secours).
+  - `window.__seedPrices(game, lignes)` — écrit des prix (`writePrices`) comme une source, marque `prices_at` et incrémente `pricesVersion` (captures du README).
 - `app/app/app.vue` : `runSync()` retourne tôt si `VITE_TEST_MODE`.
 
-### E2E — 19 parcours (local + CI), dans `e2e/specs/`
+### E2E — 22 parcours (local + CI), dans `e2e/specs/`
 1. `smoke` — header, nav.
 2. `collection-add` — `/search` → Dark Magician → `#card-detail` → `#btn-quick-add` → `data-owned-count >= 1`.
 3. `container-crud` — créer deckbox → vérifier → renommer → supprimer.
@@ -375,6 +443,9 @@ Phases 1–4 ✅ · **Phase 5 (OCR) ✅** (fonctionne sur téléphone ; rareté,
 10. `settings-storage` — `/settings` → `[data-section=storage]` → `#image-cache-size[data-cache-bytes]` numérique → `#image-cache-clear` → `0` (vérifie que les commandes Rust sont enregistrées).
 17. `container-games` — rangement créé dans YGO (jeu coché par défaut) + un sans jeu → bascule MTG : le premier masqué en « This game », visible avec badge en « All games », puis associé aussi à MTG via « Edit ».
 18. `search-select` — `#search-select-btn` → cocher / décocher (pas de fiche ouverte) → `#search-add-selected` → 2 copies rangées dans une deckbox → `.card-thumb[data-owned]` + contenu de la deckbox.
+20. `lorcana` — `#game-picker` → `window.__seedLorcana(échantillon Lorcast)` → recherche (`[data-lor-filters]`, `[data-common-filters]`) → fiche : impression Enchanted + ajout, prix en dollars (`#card-detail-price[data-price-currency=usd]`) → deck : 4 par nom complet (5e refusée), règle `main`, 3e encre → `inks` + carte en cause `[data-warned]` → retour YGO.
+22. `about` — Réglages → About : `#about-version[data-version]` = version de `tauri.conf.json`, `#about-github[data-href]`, What's new (`#whats-new [data-changelog-section]`), licences (`[data-license-item]`, `[data-card-data-credits]`), confidentialité (`#privacy-policy`).
+21. `pokemon` — `#game-picker` → `window.__seedPokemon(échantillon TCGdex)` (TCG Pocket écarté) → recherche (`[data-pk-filters]`, rééditions identiques = une ligne) → fiche : autre impression + ajout → deck : 4 Pikachu ex (5e refusée), 10 Énergies de base, 2 ACE SPEC → `ace-spec` → retour YGO.
 19. `riftbound` — `#game-picker` → `window.__seedRiftbound(échantillon RiftHunt)` → recherche (`[data-rb-filters]`) → fiche `#card-printing-select` + ajout → deck : 6 zones `[data-board]`, légende placée seule, champion choisi par `[data-menu-action=move-to-champion]`, 12 runes acceptées (13e refusée), 1 champ de bataille, règles `[data-deck-issue]` (identity, main, battlefields) → retour YGO.
 
 **Leçon deck-range** (⚠️ réutilisable) : « Dark Magician » a plusieurs artworks ; l'ordre des résultats diffère entre `/search` et la sidebar du deck → la carte possédée ≠ la carte du deck → `owned=0`. Résolu en possédant **le `card_id` exact** de la carte du deck via `__seedOwned`. Tout test qui a besoin d'un état de collection précis doit faire pareil, ne pas dépendre de l'ordre de recherche.
@@ -427,6 +498,7 @@ Phases 1–4 ✅ · **Phase 5 (OCR) ✅** (fonctionne sur téléphone ; rareté,
 - Code mort supprimé (`listCollection`, `listCollectionGrouped`, `assignToContainer`, `unassignDeckboxCard`, `unassignBulkBoxCard`, `clearBinderSlot`, `getSetting`) ; restes de templates (`public/` racine, README Nuxt) ; `.gitignore` réparé (commentaires en fin de ligne = motifs invalides : `*.db-shm`/`*.db-wal` n'étaient pas ignorés).
 
 ### Releases (`.github/workflows/release.yml`) — versions numérotées, comme CardStudio et Mango
+- **Notes de version** (`.github/release-notes.md`) : **en anglais**, au format des changelogs (demande de Félix, modèle : release v2.5.5 de Chimahon) : sections `### Added`, `### Changed`, `### Fixed` (seulement celles qui s'appliquent, dans cet ordre), une ligne par changement, sans point final, formulations courtes du point de vue de l'utilisateur (Added : « Discord Rich Presence for novels » ; Changed : « X now does Y » ; Fixed : le défaut, « OPDS catalog search failing on Android »), pas de détail technique, **pas de titre** (le nom de la release le donne). Le même texte sert à la release GitHub **et** à l'appli (fenêtre « What's new », Réglages → About) ; `release-install.md` (installation, en anglais aussi) n'est ajouté que sur GitHub, après « --- ».
 - **Quand** : push sur `dev` qui modifie `.github/release-notes.md` (version = `src-tauri/tauri.conf.json`, rien si le tag existe déjà → **monter la version avec les notes**) ; push d'un tag `vX.Y.Z` ; ou onglet Actions → « Run workflow » (cases Linux / Windows / macOS / Android + tag ; `-beta.N` = pré-release ; sans tag = construction seule, fichiers en artefacts). PR qui touche le workflow : tout est construit, rien publié.
 - **Fichiers** : `Card-Manager-vX.Y.Z-linux-x86_64` (exécutable seul, Félix l'utilise), `-linux-amd64.deb`, `-linux-x86_64.rpm`, `-linux-x86_64.AppImage`, `-windows-x64-setup.exe` (+ `.msi` hors pré-release : WiX refuse « -beta »), `-macos-arm64.dmg` (non signée), `-android-arm64.apk`. Notes = `.github/release-notes.md` + `.github/release-install.md` (installation par système).
 - **Version** : `tauri.conf.json` (0.2.0 = première version numérotée ; les anciens builds `dev-latest` étaient 0.1.N, l'APK 0.2.0 se met à jour par-dessus). versionCode Android dérivé de la version.
@@ -459,7 +531,7 @@ PRAGMA WAL/foreign_keys retirés des deux `001` (échouaient sur base vierge) ; 
 - Ranger 2 copies d'une même pile dans un classeur plantait (`UNIQUE(collection_id)`) → migration 005.
 - Vue deck : « possédées » compté par artwork exact → par carte logique (comme le rangement).
 
-### ✅ Tests unitaires settings / recherche / fiche carte : faits. 339 Vitest au total (nov. 2026, avec Riftbound).
+### ✅ Tests unitaires settings / recherche / fiche carte : faits. 404 Vitest au total (v1.0.0, nov. 2026) + 4 tests sur les vrais catalogues (variables d'environnement).
 
 ### ✖ Protection de branche : abandonnée (choix de Félix) ; les merges se font après CI verte.
 
@@ -469,9 +541,10 @@ PRAGMA WAL/foreign_keys retirés des deux `001` (échouaient sur base vierge) ; 
 - **Phase 2 (structure)** : terminée avec la refonte mobile.
 - **Synchro PC ↔ mobile** : faite (cf. §5), synchro au premier plan + restauration faites ; à valider sur PC + téléphone réels (connexion Google, aller-retour Drive).
 - **Plan validé par Félix (9 nov. 2026)** : 1) sauvegarde ✅ ; 2) appli **entièrement en anglais** ✅ ; 3) performances 5000 cartes + E2E en taille téléphone ✅ ; 4) préparation multi-jeu ✅ (cf. §5 « Multi-jeu ») ; 5) **Magic: The Gathering** ✅ (cf. §5 « Magic »), à valider sur appareil.
-- **Riftbound** ✅ (nov. 2026, cf. §5 « Riftbound »), à valider sur appareil. **Prochain jeu envisagé : Lorcana.**
-- **Pistes Riftbound** : prix (RiftHunt `/bulk/prices` : TCGplayer + Cardmarket), règles de mots-clés (rulings `/bulk/rulings`), langues d'impression lues au scan.
-- **Pistes Magic** : identité de couleur du commandant (validation commander), prix (Scryfall les fournit), recherche par extension / rareté, mise à jour sans bloquer l'écran.
+- **Riftbound** ✅ (nov. 2026, cf. §5 « Riftbound »), à valider sur appareil.
+- **v1.0.0** ✅ (nov. 2026, cf. §5 « v1.0.0 ») : Lorcana, Pokémon, prix et valeur, recherche commune, règles de deck communes + Commander, rulings, langue au scan, jeux proposés. Anciennes pistes Riftbound (prix, rulings, langue) et Magic (identité du commandant, prix, recherche par extension / rareté) faites.
+- **À valider sur appareil** : téléchargements Lorcana / Pokémon sur téléphone, images Lorcana (AVIF / TCGplayer), scan de vraies cartes Lorcana et Pokémon.
+- **Pistes** : code d'extension imprimé des cartes Pokémon récentes (« MEW ») au scan (TCGdex REST par extension), cartes ACE SPEC de l'époque Noir & Blanc (TCGdex ne les marque pas), Prism Star (Expanded), prix Lorcana en euros (Lorcast n'en a pas), One Piece / Digimon / Flesh and Blood si besoin.
 
 ---
 
@@ -507,3 +580,6 @@ PRAGMA WAL/foreign_keys retirés des deux `001` (échouaient sur base vierge) ; 
 - Image d'un jeu dont l'URL ne se déduit pas de l'id (Riftbound) : passer par les indices (`image_sources_set`), jamais une URL complète dans `<img src>` ; Rust refait l'adresse et refuse tout indice qui n'est pas un chemin relatif simple. (§5 « Riftbound »)
 - RiftHunt : pas plus d'un téléchargement du catalogue par jour, pause entre les pages, User-Agent du projet (Rust) ; un 429 se rattrape par la reprise de `getJson`.
 - Migration user ajoutée → incrémenter `USER_SCHEMA_VERSION` (test) ; un appareil resté sur l'ancienne version refuse alors la synchro (« update the app ») : mettre à jour tous les appareils.
+- **Imports circulaires** (`services/prices` ↔ `game/modules` ↔ importeurs) : sous Vite / Vitest, une valeur importée d'un module encore en cours de chargement vaut `undefined` → jamais d'utilisation **au chargement** (constante calculée en haut de module : `new Set(IMPORTÉ)`) ; la lire à l'appel. Un importeur pur importe `services/priceRows` (feuille), pas `services/prices`. (§5 « v1.0.0 »)
+- Pokémon : la règle des 4 copies porte sur le **nom** (deckIssues `name`), pas sur la carte logique ; Énergies de base illimitées (`deck_limit` -1).
+- Nouvelle base de cartes : migrations dans `lib.rs`, `createTestDatabases` (helpers/testDb.ts), fichiers supprimés par `e2e/wdio.conf.ts`, listes de la garde de `multiGame.test.ts`.

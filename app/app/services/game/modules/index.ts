@@ -4,9 +4,12 @@ import type { CardDetail } from '~/services/card/detail'
 import type { Identified, ScanZone } from '~/services/scan/types'
 import type { OcrLine } from '~/services/scan/text'
 import { registerGame, unregisterGame, type GameDefinition } from '~/services/game'
+import type { Currency } from '~/utils/currency'
 import { ygoModule } from './ygo'
 import { mtgModule } from './mtg'
 import { riftboundModule } from './riftbound'
+import { lorcanaModule } from './lorcana'
+import { pokemonModule } from './pokemon'
 
 // ============================================================
 // MODULES DE JEU — point d'entrée unique de chaque jeu.
@@ -18,7 +21,7 @@ import { riftboundModule } from './riftbound'
 // Ajouter un jeu :
 //   1. sa définition (services/game/<jeu>.ts : vocabulaire, base de cartes ;
 //      états = sous-ensemble de NM/LP/MP/HP/DMG, zones de deck parmi
-//      main/side/extra/commander/maybe/legend/champion/runes/battlefields,
+//      main/side/extra/commander/maybe/legend/champion/runes/battlefields…,
 //      cf. Board ; user.db accepte tout nom court depuis la migration 011)
 //   2. sa base de cartes : migrations src-tauri/migrations/<jeu>/ qui
 //      fournissent le contrat commun (cf. migrations/ygo/003), enregistrées
@@ -48,6 +51,37 @@ export interface CardDataReport {
   removed: number // retirées de la source
 }
 
+// prix des cartes (table card_prices de la base du jeu, cf. services/prices)
+export interface PriceSource {
+  // devises fournies (la devise choisie par l'utilisateur sinon la 1re)
+  currencies: Currency[]
+  // âge des prix au-delà duquel ils sont relus au lancement (jours)
+  maxAgeDays: number
+  // sait relire le prix d'une carte seule (fiche ouverte)
+  perCard?: boolean
+  // met les prix à jour : owned = cartes possédées (une source qui chiffre
+  // carte par carte ne lit que celles-ci), cardIds = ces cartes seulement
+  // (perCard). Renvoie le nombre de prix écrits.
+  refresh(opts: { owned?: string[]; cardIds?: string[] }): Promise<number>
+}
+
+// clarifications de règles d'une carte (fiche)
+export interface CardRuling {
+  question: string | null
+  text: string
+  published: string | null // date ISO (AAAA-MM-JJ)
+  source: string | null
+  url: string | null
+}
+
+export interface RulingsSource {
+  // nom affiché de la source et licence (attribution)
+  credit: string
+  creditUrl?: string
+  // clarifications de la carte logique de cardId (peut les télécharger)
+  rulings(cardId: string): Promise<CardRuling[]>
+}
+
 export interface GameModule {
   def: GameDefinition
   deck: DeckEngine
@@ -59,6 +93,10 @@ export interface GameModule {
   scanZones?: ScanZone[]
   // absent = base de cartes fournie autrement (tests)
   cardData?: CardDataSource
+  // absent = pas de prix pour ce jeu
+  prices?: PriceSource
+  // absent = pas de clarifications de règles pour ce jeu
+  rulings?: RulingsSource
 }
 
 const MODULES = new Map<string, GameModule>()
@@ -89,3 +127,5 @@ export function gameModuleOrNull(game: string): GameModule | null {
 registerGameModule(ygoModule)
 registerGameModule(mtgModule)
 registerGameModule(riftboundModule)
+registerGameModule(lorcanaModule)
+registerGameModule(pokemonModule)

@@ -13,6 +13,8 @@ import { hashString } from '~/utils/hash'
 // Une carte = une impression ; carte logique = oracle_id.
 // ============================================================
 
+import { priceNumber, type PriceWrite } from '~/services/priceRows'
+
 export interface RiftHuntSet {
   id: string // 'OGN'
   name: string
@@ -330,4 +332,111 @@ export function oracleColumns(o: OracleRow, defaultPrint: string): unknown[] {
     o.keywords,
     o.text,
   ]
+}
+
+// ============================================================
+// PRIX (RiftHunt /bulk/prices) : TCGplayer en dollars (prix « market ») et
+// Cardmarket en euros (prix « trend »), normal / foil, par impression.
+// ============================================================
+
+interface RiftHuntFinish {
+  market?: number | null
+  trend?: number | null
+}
+
+export interface RiftHuntPriceEntry {
+  printing_id: string
+  finishes?: { normal?: RiftHuntFinish; foil?: RiftHuntFinish }
+}
+
+export interface RiftHuntPrices {
+  fetched?: string
+  prices?: RiftHuntPriceEntry[]
+  cardmarket?: { prices?: RiftHuntPriceEntry[] }
+}
+
+export function riftboundPriceRows(p: RiftHuntPrices): PriceWrite[] {
+  const rows: PriceWrite[] = []
+  for (const e of p.prices ?? []) {
+    const normal = priceNumber(e.finishes?.normal?.market)
+    const foil = priceNumber(e.finishes?.foil?.market)
+    if (e.printing_id && (normal != null || foil != null))
+      rows.push({ cardId: e.printing_id, currency: 'usd', normal, foil, source: 'tcgplayer' })
+  }
+  for (const e of p.cardmarket?.prices ?? []) {
+    const normal = priceNumber(e.finishes?.normal?.trend)
+    const foil = priceNumber(e.finishes?.foil?.trend)
+    if (e.printing_id && (normal != null || foil != null))
+      rows.push({ cardId: e.printing_id, currency: 'eur', normal, foil, source: 'cardmarket' })
+  }
+  return rows
+}
+
+// ============================================================
+// CLARIFICATIONS DE RÈGLES (RiftHunt /bulk/rulings : Riftbound FAQ,
+// riftboundfaq.com, CC BY-SA 4.0), par nom de carte logique.
+// ============================================================
+
+export interface RiftHuntRulings {
+  license?: string
+  cards?: {
+    card: string
+    url?: string
+    createdAt?: string
+    rulings?: { id?: string; question?: string; text?: string; html?: string }[]
+  }[]
+}
+
+export interface RulingRow {
+  name: string // nom de la carte logique (rb_cards.name)
+  position: number
+  published: string | null
+  question: string | null
+  text: string
+  url: string | null
+}
+
+// texte lisible : renvois aux règles « [355.10] » retirés, espaces resserrés
+export function cleanRulingText(text: string): string {
+  return text
+    .replace(/\[\d{3}(?:\.[0-9a-z]+)*\]/gi, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim()
+}
+
+// texte d'un fragment HTML (repli quand « text » manque)
+function htmlText(html: string): string {
+  return html
+    .replace(/<sup[^>]*>.*?<\/sup>/gis, '')
+    .replace(/<\/(p|li)>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '- ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ')
+}
+
+export function rulingRows(r: RiftHuntRulings): RulingRow[] {
+  const out: RulingRow[] = []
+  for (const c of r.cards ?? []) {
+    if (!c.card) continue
+    let position = 0
+    for (const q of c.rulings ?? []) {
+      const text = cleanRulingText(q.text ?? (q.html ? htmlText(q.html) : ''))
+      if (!text) continue
+      out.push({
+        name: c.card,
+        position: position++,
+        published: c.createdAt?.slice(0, 10) ?? null,
+        question: q.question?.trim() || null,
+        text,
+        url: c.url ?? null,
+      })
+    }
+  }
+  return out
 }

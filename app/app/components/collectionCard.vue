@@ -23,6 +23,13 @@
       class="absolute bottom-1.5 left-1.5 z-20"
       :label="String(tradeQty)"
     />
+    <!-- valeur des exemplaires (prix connus) -->
+    <span
+      v-if="value && !selectMode"
+      :data-card-value="value"
+      class="absolute bottom-1.5 right-1.5 z-20 px-1.5 rounded bg-black/65 text-white text-[11px] font-medium tabular-nums pointer-events-none"
+      >{{ value }}</span
+    >
     <UButton
       v-if="removable && !selectMode"
       :data-unassign="displayId"
@@ -56,6 +63,9 @@
       variant="soft"
       :label="`${tradeQty} for trade`"
     />
+    <span v-if="value" :data-card-value="value" class="text-sm text-muted tabular-nums">{{
+      value
+    }}</span>
     <UBadge color="neutral" variant="soft">×{{ totalQty }}</UBadge>
     <UButton
       v-if="removable"
@@ -84,6 +94,7 @@ const props = defineProps<{
   name: string
   totalQty: number
   tradeQty?: number
+  value?: string | null // valeur formatée (« €12.34 »), absente = inconnue
   selectMode: boolean
   selected: boolean
   removable: boolean // vrai rangement : bouton « retirer »

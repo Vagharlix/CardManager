@@ -42,21 +42,6 @@
             />
           </div>
           <NumericFilterInput v-model="local.cmc" label="MV" />
-          <div>
-            <p class="text-sm text-muted mb-1">Legal in</p>
-            <USelect
-              id="mtg-format-filter"
-              v-model="local.format"
-              :items="formatItems"
-              placeholder="Any format"
-              size="sm"
-              class="w-full"
-            >
-              <template #item="{ item }">
-                <span :data-select-value="item.value">{{ item.label }}</span>
-              </template>
-            </USelect>
-          </div>
         </div>
       </template>
     </UAccordion>
@@ -65,10 +50,10 @@
 
 <script setup lang="ts">
 import { MTG_TYPES, type MtgFilters } from '~/services/search/mtg'
-import { mtgDeckEngine } from '~/services/deck/mtg'
 
 // ============================================================
-// Filtres de recherche Magic (panneau branché par utils/gameUi.ts).
+// Filtres de recherche Magic (panneau branché par utils/gameUi.ts) ;
+// extension, rareté, format et tri : panneau commun (CommonSearchFilters).
 // ============================================================
 
 const props = defineProps<{ modelValue: MtgFilters }>()
@@ -87,11 +72,8 @@ const COLORS = [
 ]
 const sections = [
   { label: 'Colors', value: 'colors', slot: 'colors' },
-  { label: 'Type & legality', value: 'type', slot: 'type' },
+  { label: 'Type & mana value', value: 'type', slot: 'type' },
 ]
-const formatItems = mtgDeckEngine.rules.formats
-  .filter((f) => f.id !== 'casual')
-  .map((f) => ({ label: f.label, value: f.id }))
 
 function selected(id: string): boolean {
   return id === 'C' ? !!local.colorless : !!local.colors?.includes(id)

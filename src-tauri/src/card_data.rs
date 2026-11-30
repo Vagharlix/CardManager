@@ -85,6 +85,30 @@ fn check(url: &str) -> Result<(), String> {
     }
 }
 
+/// POST JSON (prix Magic par lots, catalogue Pokémon en GraphQL), réponse
+/// renvoyée telle quelle. Adresses exactes : card_sources::card_data_post_allowed.
+#[tauri::command]
+pub async fn card_data_post(url: String, body: String) -> Result<String, String> {
+    if !card_sources::card_data_post_allowed(&url) {
+        return Err(format!("URL not allowed: {url}"));
+    }
+    tauri::async_runtime::spawn_blocking(move || {
+        let resp = client()?
+            .post(&url)
+            .header("Accept", "application/json")
+            .header("Content-Type", "application/json")
+            .body(body)
+            .send()
+            .map_err(|e| e.to_string())?;
+        if !resp.status().is_success() {
+            return Err(format!("fetch failed: {}", resp.status()));
+        }
+        resp.text().map_err(|e| e.to_string())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 /// GET d'un petit document JSON (métadonnées), renvoyé tel quel.
 #[tauri::command]
 pub async fn card_data_get(url: String) -> Result<String, String> {

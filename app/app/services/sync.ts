@@ -1,5 +1,7 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { hashString } from '~/utils/hash'
+import { markPricesRefreshed, writePrices } from '~/services/prices'
+import { priceNumber, type PriceWrite } from '~/services/priceRows'
 type CardDb = import('@tauri-apps/plugin-sql').default
 import {
   syncProgress,
@@ -61,7 +63,8 @@ interface YgoApiCard {
     ban_ocg?: string
     ban_goat?: string
   }
-  misc_info?: { konami_id?: number }[]
+  misc_info?: { konami_id?: number; tcg_date?: string; ocg_date?: string }[]
+  card_prices?: { cardmarket_price?: string; tcgplayer_price?: string }[]
 }
 
 interface YgoApiResponse {
@@ -171,6 +174,69 @@ function preProcess(cards: YgoApiCard[]): PreProcessResult {
   }
 }
 
+// ============================================================
+// PRIX (contrat commun, services/prices) : par carte, le prix Cardmarket
+// (EUR) et TCGplayer (USD) de l'impression la moins chère ; par impression,
+// le prix TCGplayer (USD) de chaque rareté (« LOB-EN005@Ultra Rare ») et,
+// pour le code seul, le moins cher de ses raretés.
+// ============================================================
+
+export function ygoPriceRows(cards: YgoApiCard[]): PriceWrite[] {
+  const rows: PriceWrite[] = []
+  for (const c of cards) {
+    const cardId = String(c.id)
+    const p = c.card_prices?.[0]
+    const eur = priceNumber(p?.cardmarket_price)
+    const usd = priceNumber(p?.tcgplayer_price)
+    if (eur != null) rows.push({ cardId, currency: 'eur', normal: eur, foil: null, source: 'cardmarket' })
+    if (usd != null) rows.push({ cardId, currency: 'usd', normal: usd, foil: null, source: 'tcgplayer' })
+    const cheapest = new Map<string, number>()
+    for (const s of c.card_sets ?? []) {
+      const price = priceNumber(s.set_price)
+      if (price == null || !s.set_code) continue
+      if (s.set_rarity)
+        rows.push({
+          cardId,
+          printing: `${s.set_code}@${s.set_rarity}`,
+          currency: 'usd',
+          normal: price,
+          foil: null,
+          source: 'tcgplayer',
+        })
+      cheapest.set(s.set_code, Math.min(price, cheapest.get(s.set_code) ?? Infinity))
+    }
+    for (const [code, price] of cheapest)
+      rows.push({ cardId, printing: code, currency: 'usd', normal: price, foil: null, source: 'tcgplayer' })
+  }
+  // une seule ligne par clé (une impression listée deux fois par la source)
+  const byKey = new Map<string, PriceWrite>()
+  for (const r of rows) byKey.set(`${r.cardId}|${r.printing ?? ''}|${r.currency}`, r)
+  return [...byKey.values()]
+}
+
+// prix seuls (la source a changé ses prix, pas ses cartes), dans une transaction
+export async function writeYgoPrices(ygo: CardDb, cards: YgoApiCard[]): Promise<number> {
+  await ygo.execute('BEGIN TRANSACTION')
+  try {
+    const n = await writePrices(ygo, ygoPriceRows(cards), { replaceAll: true })
+    await markPricesRefreshed(ygo)
+    await ygo.execute('COMMIT')
+    return n
+  } catch (err) {
+    await ygo.execute('ROLLBACK').catch(() => {})
+    throw err
+  }
+}
+
+// mise à jour des prix (GameModule.prices) : le fichier complet (seule
+// source des prix de YGOPRODeck), prix réécrits, cartes inchangées
+export async function refreshYgoPrices(): Promise<number> {
+  const ygo = (await useDatabase()).cards('ygo')
+  setProgress(10, 'Downloading prices...')
+  const cards = await fetchAllCards()
+  return writeYgoPrices(ygo, cards)
+}
+
 async function batchInsert(
   db: CardDb,
   table: string,
@@ -199,13 +265,13 @@ async function batchInsert(
 // Le fichier complet est petit (~3,5 Mo compressés) : on le télécharge,
 // mais on n'ÉCRIT que les cartes dont l'empreinte a changé (texte, stats,
 // banlist, impressions, alias), et on supprime celles qui ont disparu.
-// Les prix ne comptent pas (non affichés : sinon presque tout changerait à
-// chaque mise à jour de la source).
+// Les prix ne comptent pas dans l'empreinte (sinon presque tout changerait à
+// chaque mise à jour de la source) : ils sont réécrits à part (card_prices).
 // ============================================================
 
 export { hashString } from '~/utils/hash'
 
-// tout ce qui est écrit pour une carte, sauf les prix
+// tout ce qui est écrit pour une carte, sauf les prix (table à part)
 export function cardHash(c: YgoApiCard, alias: string | null): string {
   return hashString(
     JSON.stringify([
@@ -228,8 +294,16 @@ export function cardHash(c: YgoApiCard, alias: string | null): string {
       c.banlist_info?.ban_tcg ?? null,
       c.banlist_info?.ban_ocg ?? null,
       (c.card_sets ?? []).map((s) => [s.set_name, s.set_code, s.set_rarity, s.set_rarity_code]),
+      releasedAt(c),
     ])
   )
+}
+
+// date de 1re sortie (TCG, sinon OCG) : « 2002-03-08 »
+export function releasedAt(c: YgoApiCard): string | null {
+  const m = c.misc_info?.[0]
+  const d = m?.tcg_date || m?.ocg_date
+  return d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null
 }
 
 export interface YgoUpdatePlan {
@@ -360,6 +434,7 @@ export async function writeYgoUpdate(
         'banlist_tcg',
         'banlist_ocg',
         'banlist_md',
+        'released_at',
       ],
       plan.changed.map((c) => {
         const passcode = String(c.id)
@@ -380,6 +455,7 @@ export async function writeYgoUpdate(
           c.banlist_info?.ban_tcg ?? null,
           c.banlist_info?.ban_ocg ?? null,
           null,
+          releasedAt(c),
         ]
       })
     )
@@ -417,6 +493,10 @@ export async function writeYgoUpdate(
       changedIds.map((id) => [id, plan.hashes.get(id)!]),
       500
     )
+    // prix de toutes les cartes (le fichier complet vient d'être lu)
+    setProgress(95, 'Writing prices...')
+    await writePrices(ygo, ygoPriceRows(cards), { replaceAll: true })
+    await markPricesRefreshed(ygo)
     await ygo.execute(`INSERT OR REPLACE INTO sync_meta (key, value) VALUES ('db_version', ?)`, [
       version,
     ])

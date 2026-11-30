@@ -9,12 +9,16 @@ import type { GameDefinition } from './types'
 import { ygoGame } from './ygo'
 import { mtgGame } from './mtg'
 import { riftboundGame } from './riftbound'
+import { lorcanaGame } from './lorcana'
+import { pokemonGame } from './pokemon'
 import { CARD_ASPECT_STANDARD, DEFAULT_CONDITION, DEFAULT_LANGUAGE } from './common'
 
 const GAMES: Record<string, GameDefinition> = {
   ygo: ygoGame,
   mtg: mtgGame,
   riftbound: riftboundGame,
+  lorcana: lorcanaGame,
+  pokemon: pokemonGame,
 }
 
 // ajoute un jeu (appelé par registerGameModule ; tests : faux jeu)

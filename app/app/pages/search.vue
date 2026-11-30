@@ -1,7 +1,12 @@
 <template>
   <AppPage sidebar-label="Filters" title="Search">
     <template #sidebar>
-      <component :is="filterPanel" v-if="filterPanel" v-model="filters" />
+      <div class="space-y-4">
+        <!-- commun à tous les jeux : tri, extension, rareté, format -->
+        <CommonSearchFilters v-model="common" v-model:sort="sort" :game="GAME" />
+        <!-- propre au jeu -->
+        <component :is="filterPanel" v-if="filterPanel" v-model="filters" />
+      </div>
     </template>
     <div class="flex flex-col h-full">
       <!-- barre de recherche : fixe -->
@@ -148,7 +153,13 @@
   </AppPage>
 </template>
 <script setup lang="ts">
-import { searchCards, countCards, type CardSearchResult } from '~/services/search'
+import {
+  searchCards,
+  countCards,
+  type CardSearchResult,
+  type CommonFilters,
+  type SearchSort,
+} from '~/services/search'
 import { searchFilterPanel } from '~/utils/gameUi'
 import { syncFirstInstall, syncingGame } from '~/services/cardData'
 import { ownedCardIds, addCard } from '~/services/collection'
@@ -169,6 +180,9 @@ const field = ref<'name' | 'effect'>('name')
 // filtres propres au jeu (panneau fourni par utils/gameUi.ts, ou aucun)
 const filterPanel = searchFilterPanel(GAME)
 const filters = ref<Record<string, unknown>>({})
+// filtres communs (panneau CommonSearchFilters) et tri
+const common = ref<CommonFilters>({})
+const sort = ref<SearchSort>('relevance')
 const fieldItems = [
   { label: 'Name', value: 'name' },
   { label: 'Effect', value: 'effect' },
@@ -195,6 +209,8 @@ async function load() {
       query: query.value,
       field: field.value,
       filters: filters.value,
+      common: common.value,
+      sort: sort.value,
       limit: perPage.value,
       offset: (page.value - 1) * perPage.value,
     }
@@ -206,7 +222,7 @@ async function load() {
   }
 }
 watchDebounced(
-  [query, field, filters, perPage],
+  [query, field, filters, common, sort, perPage],
   () => {
     page.value = 1
     load()

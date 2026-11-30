@@ -28,4 +28,6 @@ export const mtgGame: GameDefinition = {
     { id: 'zh-tw', label: 'Chinese (Traditional)' },
   ],
   defaultLanguage: DEFAULT_LANGUAGE,
+  credits:
+    'Card data, images and rulings from Scryfall. Magic: The Gathering is a trademark of Wizards of the Coast.',
 }

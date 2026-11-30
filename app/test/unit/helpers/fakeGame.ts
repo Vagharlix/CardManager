@@ -62,6 +62,9 @@ const search: CardSearchEngine = {
     )
     return rows[0]?.n ?? 0
   },
+  async options() {
+    return { sets: [], rarities: [], formats: [] }
+  },
 }
 
 async function detail(id: string): Promise<CardDetail | null> {

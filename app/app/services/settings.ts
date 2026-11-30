@@ -1,5 +1,6 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { fallbackCondition, fallbackLanguage } from '~/services/game'
+import { defaultCurrency, CURRENCIES, type Currency } from '~/utils/currency'
 
 // ============================================================
 // SETTINGS SERVICE
@@ -24,6 +25,8 @@ const DEFAULTS = {
   default_language: 'en', //  keys below; kept only for back-compat
   image_cache_limit_mb: '200',
   share_owner_name: '', // nom affiché aux joueurs avec qui on partage sa collection
+  price_currency: '', // 'eur' | 'usd' ; '' = selon la langue du système (cf. defaultCurrency)
+  enabled_games: '', // jeux affichés, « ygo,mtg » ; '' = tous
 } satisfies Record<string, string>
 
 let cache: Record<string, string> | null = null
@@ -65,6 +68,21 @@ export interface GlobalSettings {
   favoriteGame: string // '' = none chosen yet
   showGamePicker: boolean
   imageCacheLimitMb: number
+  priceCurrency: Currency
+  enabledGames: string[] // [] = tous les jeux
+}
+
+// « eur » / « usd » ; valeur inconnue ou vide → selon la langue du système
+export function decodeCurrency(raw: string | undefined): Currency {
+  return CURRENCIES.includes(raw as Currency) ? (raw as Currency) : defaultCurrency()
+}
+
+// « ygo,mtg » → ['ygo', 'mtg'] ; '' → [] (= tous)
+export function decodeEnabledGames(raw: string | undefined): string[] {
+  return (raw ?? '')
+    .split(',')
+    .map((g) => g.trim())
+    .filter(Boolean)
 }
 
 export async function getGlobalSettings(): Promise<GlobalSettings> {
@@ -73,7 +91,18 @@ export async function getGlobalSettings(): Promise<GlobalSettings> {
     favoriteGame: all['favorite_game'] ?? DEFAULTS.favorite_game,
     showGamePicker: (all['show_game_picker'] ?? DEFAULTS.show_game_picker) === 'true',
     imageCacheLimitMb: parseInt(all['image_cache_limit_mb'] ?? DEFAULTS.image_cache_limit_mb, 10),
+    priceCurrency: decodeCurrency(all['price_currency']),
+    enabledGames: decodeEnabledGames(all['enabled_games']),
   }
+}
+
+export async function setPriceCurrency(currency: Currency): Promise<void> {
+  await setSetting('price_currency', currency)
+}
+
+// [] ou tous les jeux = '' (un jeu ajouté plus tard sera affiché aussi)
+export async function setEnabledGames(games: string[]): Promise<void> {
+  await setSetting('enabled_games', [...new Set(games)].join(','))
 }
 
 export async function setFavoriteGame(game: string): Promise<void> {
@@ -94,6 +123,27 @@ export async function setShareOwnerName(name: string): Promise<void> {
 
 export async function setImageCacheLimitMb(mb: number): Promise<void> {
   await setSetting('image_cache_limit_mb', String(Math.max(0, Math.round(mb))))
+}
+
+// ── version vue (fenêtre « What's new ») : propre à l'appareil, jamais
+// synchronisée (cf. SYNCED_SETTING) ni sauvegardée ──
+export async function getLastSeenVersion(): Promise<string | null> {
+  return (await loadAll())['last_seen_version'] ?? null
+}
+
+export async function setLastSeenVersion(version: string): Promise<void> {
+  await setSetting('last_seen_version', version)
+}
+
+// l'appli a-t-elle déjà servi sur cet appareil (cartes, decks, rangements) ?
+export async function hasUserData(): Promise<boolean> {
+  const { user } = await useDatabase()
+  const rows = await user.select<{ n: number }[]>(
+    `SELECT (SELECT COUNT(*) FROM collection WHERE deleted_at IS NULL)
+          + (SELECT COUNT(*) FROM decks WHERE deleted_at IS NULL)
+          + (SELECT COUNT(*) FROM containers WHERE deleted_at IS NULL) AS n`
+  )
+  return (rows[0]?.n ?? 0) > 0
 }
 
 // ============================================================

@@ -1,0 +1,8 @@
+<!-- Android 13+, icône à thème : silhouette d'une seule couleur, teintée par le système. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <g transform="translate(512 512) scale(0.7833) translate(-512 -512)">
+    <defs><mask id="behind"><rect width="1024" height="1024" fill="#fff"/><g transform="rotate(-9 513 502)"><rect x="319" y="229" width="388" height="546" rx="32" fill="#000" stroke="#000" stroke-width="44"/></g></mask><mask id="front"><rect width="1024" height="1024" fill="#000"/><g transform="rotate(-9 513 502)"><rect x="319" y="229" width="388" height="546" rx="32" fill="#fff"/><rect x="373" y="287" width="280" height="214" rx="16" fill="#000"/><rect x="379" y="555" width="276" height="32" rx="16" fill="#000"/><rect x="385" y="627" width="192" height="32" rx="16" fill="#000"/></g></mask></defs>
+    <g mask="url(#behind)" fill="#fff"><g transform="rotate(-17 443 532)"><rect x="249" y="259" width="388" height="546" rx="32" fill="#fff"/></g><g transform="rotate(15 589 530)"><rect x="395" y="257" width="388" height="546" rx="32" fill="#fff"/></g></g>
+    <g mask="url(#front)"><rect width="1024" height="1024" fill="#fff"/></g>
+  </g>
+</svg>

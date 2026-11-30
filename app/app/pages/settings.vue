@@ -202,6 +202,50 @@
         </div>
       </section>
 
+      <!-- ── Prix ── -->
+      <section v-if="show('prices')" :class="sectionClass" data-section-body="prices">
+        <h2 :class="titleClass">Prices</h2>
+        <div class="space-y-1">
+          <p class="text-sm font-medium">Currency</p>
+          <p class="text-xs text-muted">
+            Euro prices come from Cardmarket, dollar prices from TCGplayer. A game that only has one
+            of them shows that one. Prices are never converted.
+          </p>
+          <USelect
+            id="settings-price-currency"
+            :model-value="global.priceCurrency"
+            :items="currencyItems"
+            :size="fieldSize"
+            :class="fieldClass"
+            @update:model-value="onPriceCurrency"
+          >
+            <template #item="{ item }">
+              <span :data-select-value="item.value">{{ item.label }}</span>
+            </template>
+          </USelect>
+        </div>
+        <div v-if="gamePrices" class="space-y-1">
+          <p class="text-sm font-medium">{{ gameLabel }} prices</p>
+          <p class="text-xs text-muted" :data-prices-updated="pricesAt ?? ''">
+            {{ pricesAt ? `Updated ${formatDateTime(pricesAt)}` : 'Not downloaded yet' }} · refreshed
+            every {{ gamePrices.maxAgeDays === 1 ? 'day' : `${gamePrices.maxAgeDays} days` }}
+          </p>
+        </div>
+        <div v-if="gamePrices">
+          <UButton
+            id="prices-update-btn"
+            label="Update prices now"
+            icon="i-lucide-refresh-cw"
+            color="neutral"
+            variant="soft"
+            :size="fieldSize"
+            :block="isMobile"
+            :loading="updatingPrices"
+            @click="updatePrices"
+          />
+        </div>
+      </section>
+
       <!-- ── Partage ── -->
       <section v-if="show('share')" :class="sectionClass" data-section-body="share">
         <h2 :class="titleClass">Sharing</h2>
@@ -335,6 +379,25 @@
           />
         </div>
 
+        <div class="space-y-2">
+          <p class="text-sm font-medium">Games shown</p>
+          <p class="text-xs text-muted">
+            A hidden game keeps its cards and decks on this device; it is just no longer offered.
+          </p>
+          <div class="flex flex-col gap-2">
+            <UCheckbox
+              v-for="g in allGameDefs"
+              :key="g.id"
+              :data-enabled-game="g.id"
+              :data-checked="isGameShown(g.id) || undefined"
+              :model-value="isGameShown(g.id)"
+              :disabled="isGameShown(g.id) && shownCount === 1"
+              :label="g.label"
+              @update:model-value="(v) => onGameShown(g.id, v === true)"
+            />
+          </div>
+        </div>
+
         <div class="flex items-center justify-between gap-4">
           <div>
             <p class="text-sm font-medium">Show the game picker</p>
@@ -342,6 +405,12 @@
           </div>
           <USwitch :model-value="global.showGamePicker" @update:model-value="onShowGamePicker" />
         </div>
+      </section>
+
+      <!-- ── À propos ── -->
+      <section v-if="show('about')" :class="sectionClass" data-section-body="about">
+        <h2 :class="titleClass">About</h2>
+        <AboutPanel />
       </section>
     </div>
   </AppPage>
@@ -363,6 +432,14 @@ import {
   syncProgress,
 } from '~/services/cardData'
 import { getShareOwnerName, setShareOwnerName } from '~/services/settings'
+import { gameModuleOrNull } from '~/services/game/modules'
+import {
+  CURRENCIES,
+  CURRENCY_LABELS,
+  pricesUpdatedAt,
+  refreshPrices,
+  type Currency,
+} from '~/services/prices'
 import {
   googleAvailable,
   googleAccount,
@@ -391,11 +468,13 @@ const sections = [
   { id: 'devices', label: 'Sync' },
   { id: 'backup', label: 'Backup' },
   { id: 'collection', label: 'Adding cards' },
+  { id: 'prices', label: 'Prices' },
   { id: 'share', label: 'Sharing' },
   { id: 'appearance', label: 'Appearance' },
   { id: 'sync', label: 'Card database' },
   { id: 'storage', label: 'Storage' },
   { id: 'games', label: 'Games' },
+  { id: 'about', label: 'About' },
 ]
 const active = ref('devices')
 
@@ -437,6 +516,8 @@ const {
   setShowGamePicker,
   setImageCacheLimitMb,
   setGameDefault,
+  setPriceCurrency,
+  setEnabledGames,
 } = useSettings()
 
 // chargement avant rendu (page = Suspense Nuxt, top-level await OK)
@@ -449,10 +530,56 @@ const toast = useToast()
 // NONE : Reka UI interdit un item avec value='' (réservé au clear/placeholder),
 // donc on utilise une sentinelle qu'on retraduit en '' au stockage.
 const NONE = '__none__'
-const favoriteGameItems = [
+const favoriteGameItems = computed(() => [
   { label: 'None', value: NONE },
-  ...allGames().map((g) => ({ label: g.label, value: g.id })),
-]
+  ...shownGames.value.map((g) => ({ label: g.label, value: g.id })),
+])
+
+// ── jeux proposés ──
+const allGameDefs = allGames()
+const shownGames = computed(() => useCurrentGame().games.value)
+const shownCount = computed(() => shownGames.value.length)
+const isGameShown = (id: string) => shownGames.value.some((g) => g.id === id)
+function onGameShown(id: string, on: boolean) {
+  const next = new Set(shownGames.value.map((g) => g.id))
+  if (on) next.add(id)
+  else next.delete(id)
+  if (!next.size) return // au moins un jeu
+  // tous cochés = réglage vide (un jeu ajouté plus tard sera proposé aussi)
+  const list = allGameDefs.filter((g) => next.has(g.id)).map((g) => g.id)
+  void setEnabledGames(list.length === allGameDefs.length ? [] : list)
+  if (!on && global.favoriteGame === id) void setFavoriteGame('')
+}
+
+// ── prix ──
+const currencyItems = CURRENCIES.map((c) => ({ label: CURRENCY_LABELS[c], value: c }))
+const gamePrices = gameModuleOrNull(GAME)?.prices ?? null
+const pricesAt = ref<string | null>(null)
+const updatingPrices = ref(false)
+const onPriceCurrency = (v: string) => setPriceCurrency(v as Currency)
+async function refreshPricesAt() {
+  pricesAt.value = await pricesUpdatedAt(GAME)
+}
+async function updatePrices() {
+  updatingPrices.value = true
+  try {
+    const n = await refreshPrices(GAME, { force: true })
+    toast.add({
+      title: `Prices updated (${(n ?? 0).toLocaleString('en')})`,
+      icon: 'i-lucide-check',
+      color: 'success',
+    })
+  } catch (e) {
+    toast.add({
+      title: 'Could not update the prices',
+      description: e instanceof Error ? e.message : String(e),
+      color: 'error',
+    })
+  } finally {
+    updatingPrices.value = false
+    await refreshPricesAt()
+  }
+}
 const def = gameDef(GAME)
 const gameLabel = def.label
 const conditionItems = def.conditions.map((c) => ({ label: c.label, value: c.id }))
@@ -704,5 +831,6 @@ onMounted(async () => {
   ownerName.value = await getShareOwnerName()
   refreshCacheSize()
   refreshVersion()
+  refreshPricesAt()
 })
 </script>

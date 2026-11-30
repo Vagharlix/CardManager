@@ -4,7 +4,8 @@ import { mtgDeckEngine } from '~/services/deck/mtg'
 import { mtgSearchEngine } from '~/services/search/mtg'
 import { getMtgDetail } from '~/services/card/mtg'
 import { identifyMtg } from '~/services/scan/mtg'
-import { localMtgVersion, syncMtg } from '~/services/mtgData/sync'
+import { localMtgVersion, refreshMtgPrices, syncMtg } from '~/services/mtgData/sync'
+import { mtgRulings } from '~/services/mtgData/rulings'
 
 // ============================================================
 // MODULE Magic: The Gathering.
@@ -22,4 +23,7 @@ export const mtgModule: GameModule = {
   // bas gauche : « 0280 U » / « BLB • EN »
   scanZones: [{ x: 0, y: 0.88, w: 0.6, h: 0.12 }],
   cardData: { localVersion: localMtgVersion, sync: syncMtg },
+  // Scryfall : TCGplayer ($) et Cardmarket (€), normal / foil, par impression
+  prices: { currencies: ['eur', 'usd'], maxAgeDays: 7, perCard: true, refresh: refreshMtgPrices },
+  rulings: { credit: 'Scryfall', creditUrl: 'https://scryfall.com', rulings: (id) => mtgRulings(id) },
 }

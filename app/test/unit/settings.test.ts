@@ -36,6 +36,9 @@ describe('réglages globaux', () => {
       favoriteGame: '',
       showGamePicker: true,
       imageCacheLimitMb: 200,
+      // devise selon la langue du système, tous les jeux proposés
+      priceCurrency: expect.stringMatching(/^(eur|usd)$/),
+      enabledGames: [],
     })
   })
 

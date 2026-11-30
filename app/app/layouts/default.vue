@@ -34,7 +34,10 @@
             dual ? { width: `${segments.leftWidth + segments.hingeWidth - 16}px` } : undefined
           "
         >
-          card-manager
+          <span id="app-brand" class="inline-flex items-center gap-2">
+            <img :src="appIcon" alt="" class="size-6" />
+            card-manager
+          </span>
         </div>
         <nav class="flex text-sm" :class="dual ? 'flex-1 justify-center gap-4' : 'gap-6'">
           <NuxtLink
@@ -60,6 +63,8 @@
 </template>
 
 <script setup lang="ts">
+import appIcon from '../../../src-tauri/icons/128x128.png'
+
 const { isMobile } = useResponsive()
 const route = useRoute()
 // pages en plein écran sur mobile (scan : la caméra prend tout)

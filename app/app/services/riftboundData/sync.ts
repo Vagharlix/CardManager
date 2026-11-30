@@ -17,13 +17,20 @@ import {
   oracleColumns,
   printColumns,
   printHash,
+  riftboundPriceRows,
+  rulingRows,
   type LegalityRow,
+  type RiftHuntPrices,
+  type RiftHuntRulings,
+  type RulingRow,
   type RiftHuntBulk,
   type RiftHuntCard,
   type RiftHuntSet,
   type RiftboundData,
 } from './import'
 import { hashString } from '~/utils/hash'
+import { writePrices } from '~/services/prices'
+import type { CardRuling } from '~/services/game/modules'
 
 // ============================================================
 // MISE À JOUR DE LA BASE RIFTBOUND depuis RiftHunt — incrémentale.
@@ -46,6 +53,8 @@ import { hashString } from '~/utils/hash'
 const API = 'https://api.rifthunt.com'
 export const AUTO_HOURS = 24
 export const FULL_DAYS = 30
+// clarifications de règles : relues au plus toutes les RULINGS_DAYS
+export const RULINGS_DAYS = 7
 // RiftHunt : « moins de ~10 requêtes/s, une pause entre deux appels »
 const PAGE_DELAY_MS = 300
 // réponse 429 (trop de requêtes) : nouvel essai après 2, 4, 8, 16 s
@@ -62,6 +71,8 @@ export interface RiftboundSource {
   bulk(): Promise<RiftHuntBulk>
   // objets « carte » de toutes les impressions des extensions ; onPage = progression
   prints(sets: RiftHuntSet[], onPage?: (done: number, total: number) => void): Promise<RiftHuntCard[]>
+  // clarifications de règles (facultatif : les tests peuvent s'en passer)
+  rulings?(): Promise<RiftHuntRulings>
 }
 
 export interface RiftboundStats {
@@ -290,6 +301,7 @@ export async function updateRiftbound(
 
   if (!catalogDue) {
     const changed = await writeBans(db, banRows(await source.bans()), now)
+    await refreshRulings(db, source, now, !!opts.force)
     return { changed, removed: 0, unchanged: 0, catalog: false }
   }
 
@@ -301,7 +313,85 @@ export async function updateRiftbound(
   const data = mapRiftbound(bulk, objects)
   if (!data.prints.length) throw new Error('RiftHunt returned no cards')
   const stats = await writeRiftbound(db, data, { force: opts.force, setsSig: sig, now })
+  await refreshRulings(db, source, now, true)
   return { ...stats, catalog: true }
+}
+
+// ── clarifications de règles ────────────────────────────────
+
+// écrit toutes les clarifications (remplace les précédentes) : nom de la
+// carte → carte logique ; noms inconnus ignorés
+export async function writeRulings(db: CardDb, rows: RulingRow[], now = new Date()): Promise<number> {
+  const names = await db.select<{ oracle_id: string; name: string }[]>(
+    `SELECT oracle_id, name FROM rb_cards`
+  )
+  const byName = new Map(names.map((n) => [n.name.toLowerCase(), n.oracle_id]))
+  const kept = rows
+    .map((r) => ({ ...r, root: byName.get(r.name.toLowerCase()) }))
+    .filter((r): r is RulingRow & { root: string } => !!r.root)
+  await db.execute('BEGIN TRANSACTION')
+  try {
+    await db.execute(`DELETE FROM card_rulings`)
+    await insertRows(
+      db,
+      'card_rulings',
+      ['root', 'position', 'published', 'source', 'question', 'text', 'url'],
+      kept.map((r) => [r.root, r.position, r.published, 'riftboundfaq', r.question, r.text, r.url]),
+      100
+    )
+    await setMeta(db, [['rulings_at', now.toISOString()]])
+    await db.execute('COMMIT')
+  } catch (err) {
+    await db.execute('ROLLBACK').catch(() => {})
+    throw err
+  }
+  return kept.length
+}
+
+// relues au plus toutes les RULINGS_DAYS (sauf due) ; une erreur ici ne
+// fait pas échouer la mise à jour des cartes
+async function refreshRulings(db: CardDb, source: RiftboundSource, now: Date, due: boolean) {
+  if (!source.rulings) return
+  if (!due && recentEnough(await meta(db, 'rulings_at'), now.getTime(), RULINGS_DAYS * DAY_MS))
+    return
+  try {
+    await writeRulings(db, rulingRows(await source.rulings()), now)
+  } catch {
+    // réessayé à la prochaine vérification
+  }
+}
+
+// clarifications d'une carte (fiche) : celles de sa carte logique
+export async function riftboundRulings(cardId: string): Promise<CardRuling[]> {
+  const db = (await useDatabase()).cards('riftbound')
+  const rows = await db.select<
+    { question: string | null; text: string; published: string | null; url: string | null }[]
+  >(
+    `SELECT r.question, r.text, r.published, r.url FROM card_rulings r
+     JOIN card_meta m ON m.root = r.root
+     WHERE m.card_id = ? ORDER BY r.position`,
+    [cardId]
+  )
+  return rows.map((r) => ({ ...r, source: 'Riftbound FAQ' }))
+}
+
+// ── prix (GameModule.prices) : tout le catalogue d'un coup (~1,5 Mo) ──
+
+export async function writeRiftboundPrices(db: CardDb, prices: RiftHuntPrices): Promise<number> {
+  await db.execute('BEGIN TRANSACTION')
+  try {
+    const n = await writePrices(db, riftboundPriceRows(prices), { replaceAll: true })
+    await db.execute('COMMIT')
+    return n
+  } catch (err) {
+    await db.execute('ROLLBACK').catch(() => {})
+    throw err
+  }
+}
+
+export async function refreshRiftboundPrices(): Promise<number> {
+  const db = (await useDatabase()).cards('riftbound')
+  return writeRiftboundPrices(db, await getJson<RiftHuntPrices>('/bulk/prices'))
 }
 
 // ── images : indices envoyés à Rust ─────────────────────────
@@ -386,6 +476,7 @@ export const riftHuntSource: RiftboundSource = {
     return [...now, ...(await searchAll('banned:upcoming', 'cards'))]
   },
   bulk: () => getJson<RiftHuntBulk>('/bulk/cards'),
+  rulings: () => getJson<RiftHuntRulings>('/bulk/rulings'),
   // extension par extension (« set:ogn ») : ~15 pages de 175 en tout
   async prints(sets, onPage) {
     const total = sets.reduce((n, s) => n + s.count, 0)

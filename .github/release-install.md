@@ -1,18 +1,18 @@
 ## Installation
 
-Télécharge le fichier de ton système ci-dessous.
+Download the file for your system below.
 
-**Android** : `Card-Manager-…-android-arm64.apk`. Autorise l'installation d'applis inconnues. Pour mettre à jour, installe par-dessus l'ancienne version, sans la désinstaller (tes données sont gardées).
+**Android**: `Card-Manager-…-android-arm64.apk`. Allow installing apps from unknown sources. To update, install it over the previous version without uninstalling it (your data is kept).
 
 **Linux**
-- Arch, CachyOS, Manjaro… : `Card-Manager-…-linux-x86_64` (nécessite le paquet `webkit2gtk-4.1`), puis `chmod +x` et le lancer.
-- Debian, Ubuntu, Mint… : le `.deb` (`sudo apt install ./fichier.deb`).
-- Fedora, openSUSE… : le `.rpm` (`sudo dnf install ./fichier.rpm`).
-- Sinon : l'`.AppImage` (`chmod +x`, puis la lancer).
-- Fenêtre vide au lancement : `WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Card-Manager-…-linux-x86_64`.
+- Arch, CachyOS, Manjaro…: `Card-Manager-…-linux-x86_64` (needs the `webkit2gtk-4.1` package), then `chmod +x` it and run it.
+- Debian, Ubuntu, Mint…: the `.deb` (`sudo apt install ./file.deb`).
+- Fedora, openSUSE…: the `.rpm` (`sudo dnf install ./file.rpm`).
+- Otherwise: the `.AppImage` (`chmod +x`, then run it).
+- Blank window at launch: `WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Card-Manager-…-linux-x86_64`.
 
-**Windows** : `Card-Manager-…-windows-x64-setup.exe` (ou le `.msi`). Si SmartScreen s'affiche : « Informations complémentaires » → « Exécuter quand même ».
+**Windows**: `Card-Manager-…-windows-x64-setup.exe` (or the `.msi`). If SmartScreen shows up: "More info" → "Run anyway".
 
-**macOS (Apple Silicon)** : `Card-Manager-…-macos-arm64.dmg`. App non signée : la première fois, clic droit → Ouvrir.
+**macOS (Apple Silicon)**: `Card-Manager-…-macos-arm64.dmg`. The app is not signed: the first time, right-click → Open.
 
-Synchronisation entre appareils : Réglages → Sync, avec le même compte Google partout. Mets à jour tous tes appareils : une version plus ancienne refuse les données d'une plus récente.
+Sync between devices: Settings → Sync, with the same Google account everywhere. Update all your devices: an older version refuses data from a newer one.

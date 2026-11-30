@@ -1,0 +1,2272 @@
+{
+ "sets": [
+  {
+   "id": "set_c254adfcbf6d4e3482a675ecece86dcc",
+   "name": "Promo Set 1",
+   "code": "P1",
+   "released_at": "2023-08-18",
+   "prereleased_at": "2023-08-18"
+  },
+  {
+   "id": "set_7ecb0e0c71af496a9e0110e23824e0a5",
+   "name": "The First Chapter",
+   "code": "1",
+   "released_at": "2023-08-18",
+   "prereleased_at": "2023-08-18"
+  },
+  {
+   "id": "set_142d2dfb5d4b4b739a1017dc4bb0fcd2",
+   "name": "Rise of the Floodborn",
+   "code": "2",
+   "released_at": "2023-11-17",
+   "prereleased_at": "2023-11-17"
+  },
+  {
+   "id": "set_10a1db03fe66417c9912494b94463e8e",
+   "name": "Into the Inklands",
+   "code": "3",
+   "released_at": "2024-02-23",
+   "prereleased_at": "2024-02-23"
+  },
+  {
+   "id": "set_8f4cbf5aef324eb295c4add5673e684f",
+   "name": "Ursula's Return",
+   "code": "4",
+   "released_at": "2024-05-17",
+   "prereleased_at": "2024-05-17"
+  },
+  {
+   "id": "set_e0eb34fc0fbb446886f84c34381d4dce",
+   "name": "Challenge Promo",
+   "code": "cp",
+   "released_at": "2024-05-17",
+   "prereleased_at": "2024-05-17"
+  },
+  {
+   "id": "set_c64f092e725a4f66966f43af3aa161b6",
+   "name": "Shimmering Skies",
+   "code": "5",
+   "released_at": "2024-08-09",
+   "prereleased_at": "2024-08-09"
+  },
+  {
+   "id": "set_ec81a739fb204f10b31dc649c535c82e",
+   "name": "D23 Collection",
+   "code": "D23",
+   "released_at": "2024-08-09",
+   "prereleased_at": "2024-08-09"
+  },
+  {
+   "id": "set_1fd69818f6e44dd79e922f403aa4f6d9",
+   "name": "Promo Set 2",
+   "code": "P2",
+   "released_at": "2024-08-09",
+   "prereleased_at": "2024-08-09"
+  },
+  {
+   "id": "set_0df34ab314e04a479ef3538fd6c3e4e1",
+   "name": "Azurite Sea",
+   "code": "6",
+   "released_at": "2024-11-15",
+   "prereleased_at": "2024-11-15"
+  },
+  {
+   "id": "set_ceb34c63638a4ce6b80e518393964c8f",
+   "name": "Archazia's Island",
+   "code": "7",
+   "released_at": "2025-03-07",
+   "prereleased_at": "2025-03-07"
+  },
+  {
+   "id": "set_e4fe64374c144642a035ee7b8451f990",
+   "name": "Reign of Jafar",
+   "code": "8",
+   "released_at": "2025-05-30",
+   "prereleased_at": "2025-05-30"
+  },
+  {
+   "id": "set_1e6669367c7a4a208ce51fd8bd7d2c41",
+   "name": "Promo Set 3",
+   "code": "P3",
+   "released_at": "2025-08-18",
+   "prereleased_at": "2025-08-18"
+  },
+  {
+   "id": "set_42a2e9232c43494dab2c72945ea6879e",
+   "name": "Fabled",
+   "code": "9",
+   "released_at": "2025-08-29",
+   "prereleased_at": "2025-08-29"
+  },
+  {
+   "id": "set_8b7f731a52bf4478a0c41f09c7f74a2a",
+   "name": "Whispers in the Well",
+   "code": "10",
+   "released_at": "2025-11-07",
+   "prereleased_at": "2025-11-07"
+  },
+  {
+   "id": "set_cc126d2d050b406aa0bbbc18268fb119",
+   "name": "EPCOT Festival of the Arts",
+   "code": "DIS",
+   "released_at": "2026-01-16",
+   "prereleased_at": "2026-01-16"
+  },
+  {
+   "id": "set_dacbe79496a14ffa99567e4ae8577e49",
+   "name": "Lorcana Challenge Year 3",
+   "code": "C2",
+   "released_at": "2026-01-16",
+   "prereleased_at": "2026-01-16"
+  },
+  {
+   "id": "set_c794231df3e14fce9f63c19c59241ee3",
+   "name": "Winterspell",
+   "code": "11",
+   "released_at": "2026-02-13",
+   "prereleased_at": "2026-02-13"
+  },
+  {
+   "id": "set_bd17976749ec48359e1957f2bed51e83",
+   "name": "Wilds Unknown",
+   "code": "12",
+   "released_at": "2026-05-08",
+   "prereleased_at": "2026-05-08"
+  },
+  {
+   "id": "set_57c6817823c14dda8eccbca4b555d858",
+   "name": "Attack of the Vine!",
+   "code": "13",
+   "released_at": "2026-07-17",
+   "prereleased_at": "2026-07-17"
+  },
+  {
+   "id": "set_4de576a6b64146949be957ca6a382022",
+   "name": "Curator's Collection: Heroines Edition",
+   "code": "CC1",
+   "released_at": "2026-07-17",
+   "prereleased_at": "2026-07-17"
+  },
+  {
+   "id": "set_e4494299abd84f6596a14f428398c9ce",
+   "name": "Promo Set 4",
+   "code": "P4",
+   "released_at": "2026-07-17",
+   "prereleased_at": "2026-07-17"
+  },
+  {
+   "id": "set_ea7d596e608340e3a383b868050b94c4",
+   "name": "Format Coconut",
+   "code": "Coconut",
+   "released_at": "2026-07-28",
+   "prereleased_at": "2026-07-28"
+  },
+  {
+   "id": "set_b55bc6fc08484b40841f6956ba416fb2",
+   "name": "PD1",
+   "code": "PD1",
+   "released_at": "2026-07-28",
+   "prereleased_at": "2026-07-28"
+  },
+  {
+   "id": "set_5a55ed51fe9144248bc9d1b5656bc6b4",
+   "name": "Hunny Rescue – Illumineer's Quest",
+   "code": "Q3",
+   "released_at": "2026-10-02",
+   "prereleased_at": "2026-10-02"
+  },
+  {
+   "id": "set_d7dea16c31dd4f52b8055014f1e4bf85",
+   "name": "RPH",
+   "code": "RPH",
+   "released_at": "2026-10-16",
+   "prereleased_at": "2026-10-16"
+  },
+  {
+   "id": "set_03ecae5ead004dd5a51cf133b9b224ef",
+   "name": "Hyperia City",
+   "code": "14",
+   "released_at": "2026-10-16",
+   "prereleased_at": "2026-10-16"
+  }
+ ],
+ "cards": [
+  {
+   "id": "crd_d9f3b86af85f48579ed9d0d7ce0de129",
+   "name": "Ariel",
+   "version": "On Human Legs",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_d9f3b86af85f48579ed9d0d7ce0de129.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_d9f3b86af85f48579ed9d0d7ce0de129.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_d9f3b86af85f48579ed9d0d7ce0de129.avif?1709690747"
+    }
+   },
+   "cost": 4,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+   ],
+   "text": "VOICELESS This character can't {E} to sing songs.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 4,
+   "lore": 2,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Matthew Robert Davies"
+   ],
+   "collector_number": "1",
+   "lang": "en",
+   "flavor_text": "\"...\"",
+   "tcgplayer_id": 494102,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_7ecb0e0c71af496a9e0110e23824e0a5",
+    "code": "1",
+    "name": "The First Chapter"
+   },
+   "prices": {
+    "usd": "0.09",
+    "usd_foil": "0.61"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/494102"
+   }
+  },
+  {
+   "id": "crd_be92bba983424f2f9546f237e65ce357",
+   "name": "Ariel",
+   "version": "Spectacular Singer",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_be92bba983424f2f9546f237e65ce357.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_be92bba983424f2f9546f237e65ce357.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_be92bba983424f2f9546f237e65ce357.avif?1709690747"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+   ],
+   "text": "Singer 5 (This character counts as cost 5 to sing songs.)\nMUSICAL DEBUT When you play this character, look at the top 4 cards of your deck. You may reveal a song card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+   "keywords": [
+    "Singer"
+   ],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 3,
+   "lore": 1,
+   "rarity": "Super_rare",
+   "illustrators": [
+    "Alice Pisoni"
+   ],
+   "collector_number": "2",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 504451,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_7ecb0e0c71af496a9e0110e23824e0a5",
+    "code": "1",
+    "name": "The First Chapter"
+   },
+   "prices": {
+    "usd": "3.05",
+    "usd_foil": "15.7"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/504451"
+   }
+  },
+  {
+   "id": "crd_3515b2c02dd04daa83e5f77d46738b97",
+   "name": "Ariel",
+   "version": "Spectacular Singer",
+   "layout": "normal",
+   "released_at": "2026-07-17",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_3515b2c02dd04daa83e5f77d46738b97.avif?1788886502",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_3515b2c02dd04daa83e5f77d46738b97.avif?1788886502",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_3515b2c02dd04daa83e5f77d46738b97.avif?1788886502"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+   ],
+   "text": "Singer 5 (This character counts as cost 5 to sing songs.)\nMUSICAL DEBUT When you play this character, look at the top 4 cards of your deck. You may reveal a song card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+   "keywords": [
+    "Singer"
+   ],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 3,
+   "lore": 1,
+   "rarity": "Promo",
+   "illustrators": [
+    "Jane Pica"
+   ],
+   "collector_number": "1",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": null,
+   "legalities": {
+    "core": "legal"
+   },
+   "set": {
+    "id": "set_4de576a6b64146949be957ca6a382022",
+    "code": "CC1",
+    "name": "Curator's Collection: Heroines Edition"
+   },
+   "prices": {},
+   "purchase_uris": {
+    "tcgplayer": null
+   }
+  },
+  {
+   "id": "crd_ab901cb3afed4b95b0bbca4350b0d4d7",
+   "name": "Hades",
+   "version": "King of Olympus",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_ab901cb3afed4b95b0bbca4350b0d4d7.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_ab901cb3afed4b95b0bbca4350b0d4d7.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_ab901cb3afed4b95b0bbca4350b0d4d7.avif?1709690747"
+    }
+   },
+   "cost": 8,
+   "inkwell": false,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Floodborn",
+    "Villain",
+    "King",
+    "Deity"
+   ],
+   "text": "Shift 6 (You may pay 6 {I} to play this on top of one of your characters named Hades.)\nSINISTER PLOT This character gets +1 {L} for each other Villain character you have in play.",
+   "keywords": [
+    "Shift"
+   ],
+   "move_cost": null,
+   "strength": 6,
+   "willpower": 7,
+   "lore": 1,
+   "rarity": "Rare",
+   "illustrators": [
+    "Alex Accorsi"
+   ],
+   "collector_number": "5",
+   "lang": "en",
+   "flavor_text": "\"Oh hey, I'm gonna need new business cards.\"",
+   "tcgplayer_id": 485364,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_7ecb0e0c71af496a9e0110e23824e0a5",
+    "code": "1",
+    "name": "The First Chapter"
+   },
+   "prices": {
+    "usd": "0.17",
+    "usd_foil": "0.39"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/485364"
+   }
+  },
+  {
+   "id": "crd_a9c86e6316084d76a03b32be95977091",
+   "name": "Hades",
+   "version": "King of Olympus",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_a9c86e6316084d76a03b32be95977091.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_a9c86e6316084d76a03b32be95977091.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_a9c86e6316084d76a03b32be95977091.avif?1709690747"
+    }
+   },
+   "cost": 8,
+   "inkwell": false,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Floodborn",
+    "Villain",
+    "King",
+    "Deity"
+   ],
+   "text": "Shift 6 (You may pay 6 {I} to play this on top of one of your characters named Hades.)\nSINISTER PLOT This character gets +1 {L} for each other Villain character you have in play.",
+   "keywords": [
+    "Shift"
+   ],
+   "move_cost": null,
+   "strength": 6,
+   "willpower": 7,
+   "lore": 1,
+   "rarity": "Enchanted",
+   "illustrators": [
+    "Juan Diego Leon"
+   ],
+   "collector_number": "205",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 510148,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_7ecb0e0c71af496a9e0110e23824e0a5",
+    "code": "1",
+    "name": "The First Chapter"
+   },
+   "prices": {
+    "usd_foil": "101.35"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/510148"
+   }
+  },
+  {
+   "id": "crd_682afbbf65fa43ec8d17d382183a81e0",
+   "name": "Mickey Mouse",
+   "version": "True Friend",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_682afbbf65fa43ec8d17d382183a81e0.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_682afbbf65fa43ec8d17d382183a81e0.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_682afbbf65fa43ec8d17d382183a81e0.avif?1709690747"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero"
+   ],
+   "text": null,
+   "keywords": [],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Dave Beauchene"
+   ],
+   "collector_number": "12",
+   "lang": "en",
+   "flavor_text": "As long as he's around, newcomers to the Great Illuminary will always get a warm welcome.",
+   "tcgplayer_id": 493476,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_7ecb0e0c71af496a9e0110e23824e0a5",
+    "code": "1",
+    "name": "The First Chapter"
+   },
+   "prices": {
+    "usd": "0.09",
+    "usd_foil": "7.07"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/493476"
+   }
+  },
+  {
+   "id": "crd_da34abc7da464b338103666b1ca3d0f8",
+   "name": "Mickey Mouse",
+   "version": "True Friend",
+   "layout": "normal",
+   "released_at": "2025-08-29",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_da34abc7da464b338103666b1ca3d0f8.avif?1755540150",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_da34abc7da464b338103666b1ca3d0f8.avif?1755540150",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_da34abc7da464b338103666b1ca3d0f8.avif?1755540150"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero"
+   ],
+   "text": null,
+   "keywords": [],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Dave Beauchene"
+   ],
+   "collector_number": "13",
+   "lang": "en",
+   "flavor_text": "As long as he's around, newcomers to the Great Illuminary will always get a warm welcome.",
+   "tcgplayer_id": 649962,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_42a2e9232c43494dab2c72945ea6879e",
+    "code": "9",
+    "name": "Fabled"
+   },
+   "prices": {
+    "usd": "0.13",
+    "usd_foil": "0.49"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/649962"
+   }
+  },
+  {
+   "id": "crd_a204f84909b6469c95cf671500547b35",
+   "name": "Mickey Mouse",
+   "version": "True Friend",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_a204f84909b6469c95cf671500547b35.avif?1732759865",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_a204f84909b6469c95cf671500547b35.avif?1732759865",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_a204f84909b6469c95cf671500547b35.avif?1732759865"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero"
+   ],
+   "text": "",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Promo",
+   "illustrators": [
+    "Dave Beauchene"
+   ],
+   "collector_number": "25ja",
+   "lang": "en",
+   "flavor_text": "As long as he's around, newcomers to the Great Illuminary will always get a warm welcome.",
+   "tcgplayer_id": 588124,
+   "legalities": {
+    "core": "legal"
+   },
+   "set": {
+    "id": "set_c254adfcbf6d4e3482a675ecece86dcc",
+    "code": "P1",
+    "name": "Promo Set 1"
+   },
+   "prices": {},
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/588124"
+   }
+  },
+  {
+   "id": "crd_e12a06c8188f4b1ba084b7c6b14b466d",
+   "name": "Mickey Mouse",
+   "version": "True Friend",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_e12a06c8188f4b1ba084b7c6b14b466d.avif?1728609660",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_e12a06c8188f4b1ba084b7c6b14b466d.avif?1728609660",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_e12a06c8188f4b1ba084b7c6b14b466d.avif?1728609660"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero"
+   ],
+   "text": "",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Promo",
+   "illustrators": [
+    "Dave Beauchene"
+   ],
+   "collector_number": "25zh",
+   "lang": "en",
+   "flavor_text": "As long as he's around, newcomers to the Great Illuminary will always get a warm welcome.",
+   "tcgplayer_id": 588123,
+   "legalities": {
+    "core": "legal"
+   },
+   "set": {
+    "id": "set_c254adfcbf6d4e3482a675ecece86dcc",
+    "code": "P1",
+    "name": "Promo Set 1"
+   },
+   "prices": {},
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/588123"
+   }
+  },
+  {
+   "id": "crd_d90411afb17e4ed3b6788da7f15c9c4e",
+   "name": "Mickey Mouse",
+   "version": "True Friend",
+   "layout": "normal",
+   "released_at": "2024-08-09",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_d90411afb17e4ed3b6788da7f15c9c4e.avif?1775865391",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_d90411afb17e4ed3b6788da7f15c9c4e.avif?1775865391",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_d90411afb17e4ed3b6788da7f15c9c4e.avif?1775865391"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero"
+   ],
+   "text": "",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Promo",
+   "illustrators": [
+    "Dave Benachene"
+   ],
+   "collector_number": "15",
+   "lang": "en",
+   "flavor_text": "",
+   "tcgplayer_id": 616373,
+   "legalities": {
+    "core": "legal"
+   },
+   "set": {
+    "id": "set_1fd69818f6e44dd79e922f403aa4f6d9",
+    "code": "P2",
+    "name": "Promo Set 2"
+   },
+   "prices": {
+    "usd": "115"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/616373"
+   }
+  },
+  {
+   "id": "crd_efd1ac7f32014d28938b008066f592ab",
+   "name": "Mickey Mouse",
+   "version": "True Friend",
+   "layout": "normal",
+   "released_at": "2024-08-09",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_efd1ac7f32014d28938b008066f592ab.avif?1773367138",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_efd1ac7f32014d28938b008066f592ab.avif?1773367138",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_efd1ac7f32014d28938b008066f592ab.avif?1773367138"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero"
+   ],
+   "text": "",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Promo",
+   "illustrators": [
+    "Dave Beauchene"
+   ],
+   "collector_number": "36",
+   "lang": "en",
+   "flavor_text": "As long as he's around, newcomers to the Great Illuminary will always get a warm welcome.",
+   "tcgplayer_id": null,
+   "legalities": {
+    "core": "legal"
+   },
+   "set": {
+    "id": "set_1fd69818f6e44dd79e922f403aa4f6d9",
+    "code": "P2",
+    "name": "Promo Set 2"
+   },
+   "prices": {},
+   "purchase_uris": {
+    "tcgplayer": null
+   }
+  },
+  {
+   "id": "crd_407481b12c5a4448a9c837d024bfbb55",
+   "name": "Mickey Mouse",
+   "version": "True Friend",
+   "layout": "normal",
+   "released_at": "2025-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_407481b12c5a4448a9c837d024bfbb55.avif?1773508744",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_407481b12c5a4448a9c837d024bfbb55.avif?1773508744",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_407481b12c5a4448a9c837d024bfbb55.avif?1773508744"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero"
+   ],
+   "text": null,
+   "keywords": [],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Promo",
+   "illustrators": [
+    "Dave Beauchene"
+   ],
+   "collector_number": "10",
+   "lang": "en",
+   "flavor_text": "As long as he's around, newcomers to the Great\nIlluminariy will always get a warm welcome.",
+   "tcgplayer_id": 650207,
+   "legalities": {
+    "core": "legal"
+   },
+   "set": {
+    "id": "set_1e6669367c7a4a208ce51fd8bd7d2c41",
+    "code": "P3",
+    "name": "Promo Set 3"
+   },
+   "prices": {
+    "usd_foil": "1500"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/650207"
+   }
+  },
+  {
+   "id": "crd_5a280549e94f43c09ef0bcdf8ce4fa31",
+   "name": "Cinderella",
+   "version": "Gentle and Kind",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_5a280549e94f43c09ef0bcdf8ce4fa31.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_5a280549e94f43c09ef0bcdf8ce4fa31.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_5a280549e94f43c09ef0bcdf8ce4fa31.avif?1709690747"
+    }
+   },
+   "cost": 4,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+   ],
+   "text": "Singer 5 (This character counts as cost 5 to sing songs.)\nA WONDERFUL DREAM {E} — Remove up to 3 damage from chosen Princess character.",
+   "keywords": [
+    "Singer"
+   ],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 5,
+   "lore": 2,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Javier Salas"
+   ],
+   "collector_number": "3",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 508692,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_7ecb0e0c71af496a9e0110e23824e0a5",
+    "code": "1",
+    "name": "The First Chapter"
+   },
+   "prices": {
+    "usd": "0.11",
+    "usd_foil": "0.44"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/508692"
+   }
+  },
+  {
+   "id": "crd_0ae012bfcad54631949412a2947a8f7d",
+   "name": "Cinderella",
+   "version": "Gentle and Kind",
+   "layout": "normal",
+   "released_at": "2025-08-29",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_0ae012bfcad54631949412a2947a8f7d.avif?1755540202",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_0ae012bfcad54631949412a2947a8f7d.avif?1755540202",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_0ae012bfcad54631949412a2947a8f7d.avif?1755540202"
+    }
+   },
+   "cost": 4,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+   ],
+   "text": "Singer 5 (This character counts as cost 5 to sing songs.)\nA WONDERFUL DREAM {E} — Remove up to 3 damage from chosen Princess character.",
+   "keywords": [
+    "Singer"
+   ],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 5,
+   "lore": 2,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Javi Salas"
+   ],
+   "collector_number": "19",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 649967,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_42a2e9232c43494dab2c72945ea6879e",
+    "code": "9",
+    "name": "Fabled"
+   },
+   "prices": {
+    "usd": "0.07",
+    "usd_foil": "0.32"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/649967"
+   }
+  },
+  {
+   "id": "crd_97f8be5e176144378d58823c6f9c29c7",
+   "name": "Dalmatian Puppy",
+   "version": "Tail Wagger",
+   "layout": "normal",
+   "released_at": "2024-02-23",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_97f8be5e176144378d58823c6f9c29c7.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_97f8be5e176144378d58823c6f9c29c7.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_97f8be5e176144378d58823c6f9c29c7.avif?1709690747"
+    }
+   },
+   "cost": 2,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Puppy"
+   ],
+   "text": "WHERE DID THEY ALL COME FROM? You may have up to 99 copies of Dalmatian Puppy - Tail Wagger in your deck.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 3,
+   "lore": 1,
+   "rarity": "Common",
+   "illustrators": [
+    "Kapik"
+   ],
+   "collector_number": "4a",
+   "lang": "en",
+   "flavor_text": "First they steal your heart. Then they steal your chair.",
+   "tcgplayer_id": 532867,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_10a1db03fe66417c9912494b94463e8e",
+    "code": "3",
+    "name": "Into the Inklands"
+   },
+   "prices": {
+    "usd": "0.21",
+    "usd_foil": "0.46"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/532867"
+   }
+  },
+  {
+   "id": "crd_2ecfea1cd29e41618fda08362f460bdc",
+   "name": "Dalmatian Puppy",
+   "version": "Tail Wagger",
+   "layout": "normal",
+   "released_at": "2024-02-23",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_2ecfea1cd29e41618fda08362f460bdc.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_2ecfea1cd29e41618fda08362f460bdc.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_2ecfea1cd29e41618fda08362f460bdc.avif?1709690747"
+    }
+   },
+   "cost": 2,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Puppy"
+   ],
+   "text": "WHERE DID THEY ALL COME FROM? You may have up to 99 copies of Dalmatian Puppy - Tail Wagger in your deck.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 3,
+   "lore": 1,
+   "rarity": "Common",
+   "illustrators": [
+    "Kapik"
+   ],
+   "collector_number": "4b",
+   "lang": "en",
+   "flavor_text": "First they steal your heart. Then they steal your chair.",
+   "tcgplayer_id": 532868,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_10a1db03fe66417c9912494b94463e8e",
+    "code": "3",
+    "name": "Into the Inklands"
+   },
+   "prices": {
+    "usd": "0.22",
+    "usd_foil": "0.45"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/532868"
+   }
+  },
+  {
+   "id": "crd_bb181c94e74a4e6e8983a33275b59f55",
+   "name": "Microbots",
+   "layout": "normal",
+   "released_at": "2024-11-15",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_bb181c94e74a4e6e8983a33275b59f55.avif?1730901319",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_bb181c94e74a4e6e8983a33275b59f55.avif?1730901319",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_bb181c94e74a4e6e8983a33275b59f55.avif?1730901319"
+    }
+   },
+   "cost": 2,
+   "inkwell": true,
+   "ink": "Sapphire",
+   "inks": null,
+   "type": [
+    "Item"
+   ],
+   "classifications": null,
+   "text": "LIMITLESS APPLICATIONS You may have any number of cards named Microbots in your deck.\nINSPIRED TECH When you play this item, chosen character gets -1 {S} this turn for each item named Microbots you have in play.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": null,
+   "willpower": null,
+   "lore": null,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Stefano Spagnuolo"
+   ],
+   "collector_number": "167",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 588323,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_0df34ab314e04a479ef3538fd6c3e4e1",
+    "code": "6",
+    "name": "Azurite Sea"
+   },
+   "prices": {
+    "usd": "0.2",
+    "usd_foil": "0.58"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/588323"
+   }
+  },
+  {
+   "id": "crd_e0ddeb51820a4e46840686240e076a57",
+   "name": "Hiram Flaversham",
+   "version": "Toymaker",
+   "layout": "normal",
+   "released_at": "2023-11-17",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_e0ddeb51820a4e46840686240e076a57.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_e0ddeb51820a4e46840686240e076a57.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_e0ddeb51820a4e46840686240e076a57.avif?1709690747"
+    }
+   },
+   "cost": 4,
+   "inkwell": true,
+   "ink": "Sapphire",
+   "inks": null,
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Inventor"
+   ],
+   "text": "ARTIFICER When you play this character and whenever he quests, you may banish one of your items to draw 2 cards.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 1,
+   "willpower": 6,
+   "lore": 1,
+   "rarity": "Rare",
+   "illustrators": [
+    "Leonardo Giammichele"
+   ],
+   "collector_number": "149",
+   "lang": "en",
+   "flavor_text": "His creations are even more wondrous with the Illuminary's resources at his fingertips.",
+   "tcgplayer_id": 527277,
+   "legalities": {
+    "core": "banned",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_142d2dfb5d4b4b739a1017dc4bb0fcd2",
+    "code": "2",
+    "name": "Rise of the Floodborn"
+   },
+   "prices": {
+    "usd": "0.28",
+    "usd_foil": "4.13"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/527277"
+   }
+  },
+  {
+   "id": "crd_5359fd5a9e4f43568d3419a2cd737640",
+   "name": "Fortisphere",
+   "layout": "normal",
+   "released_at": "2024-05-17",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_5359fd5a9e4f43568d3419a2cd737640.avif?1716052430",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_5359fd5a9e4f43568d3419a2cd737640.avif?1716052430",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_5359fd5a9e4f43568d3419a2cd737640.avif?1716052430"
+    }
+   },
+   "cost": 1,
+   "inkwell": true,
+   "ink": "Steel",
+   "inks": null,
+   "type": [
+    "Item"
+   ],
+   "classifications": null,
+   "text": "RESOURCEFUL When you play this item, you may draw a card.\nEXTRACT OF STEEL 1 {I}, Banish this item — Chosen character of yours gains Bodyguard until the start of your next turn. (An opposing character who challenges one of your characters must choose one with Bodyguard if able.)",
+   "keywords": [],
+   "move_cost": null,
+   "strength": null,
+   "willpower": null,
+   "lore": null,
+   "rarity": "Common",
+   "illustrators": [
+    "Mariana Moreno"
+   ],
+   "collector_number": "200",
+   "lang": "en",
+   "flavor_text": "",
+   "tcgplayer_id": 550626,
+   "legalities": {
+    "core": "banned",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_8f4cbf5aef324eb295c4add5673e684f",
+    "code": "4",
+    "name": "Ursula's Return"
+   },
+   "prices": {
+    "usd": "0.09",
+    "usd_foil": "0.29"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/550626"
+   }
+  },
+  {
+   "id": "crd_516d19ec66bf46689607d453ce6f267d",
+   "name": "Duckburg",
+   "version": "Funso's Funzone",
+   "layout": "landscape",
+   "released_at": "2025-11-07",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_516d19ec66bf46689607d453ce6f267d.avif?1761752088",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_516d19ec66bf46689607d453ce6f267d.avif?1761752088",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_516d19ec66bf46689607d453ce6f267d.avif?1761752088"
+    }
+   },
+   "cost": 2,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber"
+   ],
+   "type": [
+    "Location"
+   ],
+   "classifications": null,
+   "text": "WHERE FUN IS IN THE ZONE Whenever a character quests while here, you pay 2 less for the next character you play this turn.",
+   "keywords": [],
+   "move_cost": 2,
+   "strength": null,
+   "willpower": 6,
+   "lore": 0,
+   "rarity": "Rare",
+   "illustrators": [
+    "Nevena Nikolcheva"
+   ],
+   "collector_number": "34",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 660034,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_8b7f731a52bf4478a0c41f09c7f74a2a",
+    "code": "10",
+    "name": "Whispers in the Well"
+   },
+   "prices": {
+    "usd": "0.13",
+    "usd_foil": "0.3"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/660034"
+   }
+  },
+  {
+   "id": "crd_f0a21489090449a4af62aa6f09ad9552",
+   "name": "The Great Illuminary",
+   "version": "Abandoned Laboratory",
+   "layout": "landscape",
+   "released_at": "2025-11-07",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_f0a21489090449a4af62aa6f09ad9552.avif?1761752279",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_f0a21489090449a4af62aa6f09ad9552.avif?1761752279",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_f0a21489090449a4af62aa6f09ad9552.avif?1761752279"
+    }
+   },
+   "cost": 2,
+   "inkwell": true,
+   "ink": "Amethyst",
+   "inks": [
+    "Amethyst"
+   ],
+   "type": [
+    "Location"
+   ],
+   "classifications": null,
+   "text": "STARTLING DISCOVERY Characters gain \" {E} — Draw a card\" while here.",
+   "keywords": [],
+   "move_cost": 1,
+   "strength": null,
+   "willpower": 3,
+   "lore": 1,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Priya Kakati"
+   ],
+   "collector_number": "68",
+   "lang": "en",
+   "flavor_text": "\"Remember, we're looking for clues to who tore up the lorebook pages.\" —Elisa Maza",
+   "tcgplayer_id": 658467,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_8b7f731a52bf4478a0c41f09c7f74a2a",
+    "code": "10",
+    "name": "Whispers in the Well"
+   },
+   "prices": {
+    "usd": "0.08",
+    "usd_foil": "0.31"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/658467"
+   }
+  },
+  {
+   "id": "crd_2d7345f0bdb249708ef511c1fe289bc7",
+   "name": "Pocahontas & Meeko",
+   "version": "Adventurous Friends",
+   "layout": "normal",
+   "released_at": "2026-07-17",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_2d7345f0bdb249708ef511c1fe289bc7.avif?1783188517",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_2d7345f0bdb249708ef511c1fe289bc7.avif?1783188517",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_2d7345f0bdb249708ef511c1fe289bc7.avif?1783188517"
+    }
+   },
+   "cost": 4,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber",
+    "Amethyst"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Team",
+    "Hero",
+    "Princess"
+   ],
+   "text": "Shift 2 {I} (You may pay 2 {I} to play this on top of one of your characters named Pocahontas or Meeko.)\nEvasive\nWELCOME RETURN Whenever this character quests, you may return chosen character of yours with cost 1 to your hand. If you do, you may play a character with cost 1 for free.",
+   "keywords": [
+    "Evasive",
+    "Shift"
+   ],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Legendary",
+   "illustrators": [
+    "Amber Kommavongsa"
+   ],
+   "collector_number": "27",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 704558,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_57c6817823c14dda8eccbca4b555d858",
+    "code": "13",
+    "name": "Attack of the Vine!"
+   },
+   "prices": {
+    "usd": "0.51",
+    "usd_foil": "2.79"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/704558"
+   }
+  },
+  {
+   "id": "crd_49437643a6454368a630d12ba20c146f",
+   "name": "Be Our Guest",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_49437643a6454368a630d12ba20c146f.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_49437643a6454368a630d12ba20c146f.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_49437643a6454368a630d12ba20c146f.avif?1709690747"
+    }
+   },
+   "cost": 2,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Action",
+    "Song"
+   ],
+   "classifications": null,
+   "text": "(A character with cost 2 or more can {E} to sing this song for free.)\nLook at the top 4 cards of your deck. You may reveal a character card and put it into your hand. Put the rest on the bottom of your deck in any order.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": null,
+   "willpower": null,
+   "lore": null,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "R. La Barbera / L. Giammichele"
+   ],
+   "collector_number": "25",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 494110,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_7ecb0e0c71af496a9e0110e23824e0a5",
+    "code": "1",
+    "name": "The First Chapter"
+   },
+   "prices": {
+    "usd": "0.11",
+    "usd_foil": "0.77"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/494110"
+   }
+  },
+  {
+   "id": "crd_4ab0c55e07324d30903f51b7bbd41c8d",
+   "name": "Dinglehopper",
+   "layout": "normal",
+   "released_at": "2023-08-18",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_4ab0c55e07324d30903f51b7bbd41c8d.avif?1709690747",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_4ab0c55e07324d30903f51b7bbd41c8d.avif?1709690747",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_4ab0c55e07324d30903f51b7bbd41c8d.avif?1709690747"
+    }
+   },
+   "cost": 1,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": null,
+   "type": [
+    "Item"
+   ],
+   "classifications": null,
+   "text": "STRAIGHTEN HAIR {E} — Remove up to 1 damage from chosen character.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": null,
+   "willpower": null,
+   "lore": null,
+   "rarity": "Common",
+   "illustrators": [
+    "Eri Welli"
+   ],
+   "collector_number": "32",
+   "lang": "en",
+   "flavor_text": "Enjoy the finest of human hairstyles!",
+   "tcgplayer_id": 492733,
+   "legalities": {
+    "core": "not_legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_7ecb0e0c71af496a9e0110e23824e0a5",
+    "code": "1",
+    "name": "The First Chapter"
+   },
+   "prices": {
+    "usd": "0.07",
+    "usd_foil": "0.23"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/492733"
+   }
+  },
+  {
+   "id": "crd_1416db548e594c8baff2fab420ae3c59",
+   "name": "Rapunzel",
+   "version": "Ethereal Protector",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_1416db548e594c8baff2fab420ae3c59.avif?1770259969",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_1416db548e594c8baff2fab420ae3c59.avif?1770259969",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_1416db548e594c8baff2fab420ae3c59.avif?1770259969"
+    }
+   },
+   "cost": 3,
+   "inkwell": false,
+   "ink": "Steel",
+   "inks": [
+    "Steel"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Princess",
+    "Whisper"
+   ],
+   "text": "Boost 2 {I} (Once during your turn, you may pay 2 {I} to put the top card of your deck facedown under this character.)\nCLONK! Whenever this character quests, if there’s a card under her, chosen opposing character can’t challenge until the start of your next turn.",
+   "keywords": [
+    "Boost"
+   ],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Rare",
+   "illustrators": [
+    "Grace Tran"
+   ],
+   "collector_number": "171",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 676235,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "0.18",
+    "usd_foil": "0.49"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/676235"
+   }
+  },
+  {
+   "id": "crd_31c0320e66744254b1a8a70f108427aa",
+   "name": "Launchpad",
+   "version": "Hideout Defender",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_31c0320e66744254b1a8a70f108427aa.avif?1770259973",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_31c0320e66744254b1a8a70f108427aa.avif?1770259973",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_31c0320e66744254b1a8a70f108427aa.avif?1770259973"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Steel",
+   "inks": [
+    "Steel"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Dreamborn",
+    "Ally"
+   ],
+   "text": "STAND GUARD Your locations gain Resist +1. (Damage dealt to them is reduced by 1.)",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 5,
+   "lore": 1,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Julian del Rey"
+   ],
+   "collector_number": "172",
+   "lang": "en",
+   "flavor_text": "\"No one'll crash the gate while I'm here. And I know about crashing!\"",
+   "tcgplayer_id": 677139,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "0.1",
+    "usd_foil": "0.24"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/677139"
+   }
+  },
+  {
+   "id": "crd_cb5f4cea3a664d12952b12a0a30fbbf3",
+   "name": "Wreck-it Ralph",
+   "version": "Raging Wrecker",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_cb5f4cea3a664d12952b12a0a30fbbf3.avif?1770259662",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_cb5f4cea3a664d12952b12a0a30fbbf3.avif?1770259662",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_cb5f4cea3a664d12952b12a0a30fbbf3.avif?1770259662"
+    }
+   },
+   "cost": 7,
+   "inkwell": false,
+   "ink": "Ruby",
+   "inks": [
+    "Ruby"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Whisper"
+   ],
+   "text": "Boost 1 {I} (Once during your turn, you may pay 1 {I} to put the top card of your deck facedown under this character.)\nPOWERED UP This character gets +1 {S} for each card under him.\nWHO'S COMIN' WITH ME? When this character is banished, banish all characters with {S} equal to or less than the {S} he had in play.",
+   "keywords": [
+    "Boost"
+   ],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 4,
+   "lore": 3,
+   "rarity": "Legendary",
+   "illustrators": [
+    "Rodrigo Camilo"
+   ],
+   "collector_number": "103",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 675344,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "1.18",
+    "usd_foil": "3.25"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/675344"
+   }
+  },
+  {
+   "id": "crd_4209198480ed495d9d5ed7608ece035f",
+   "name": "Scrooge McDuck",
+   "version": "Ghostly Ebenezer",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_4209198480ed495d9d5ed7608ece035f.avif?1770259667",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_4209198480ed495d9d5ed7608ece035f.avif?1770259667",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_4209198480ed495d9d5ed7608ece035f.avif?1770259667"
+    }
+   },
+   "cost": 2,
+   "inkwell": false,
+   "ink": "Ruby",
+   "inks": [
+    "Ruby"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Dreamborn",
+    "Villain",
+    "Ghost"
+   ],
+   "text": "Boost 1 {I} (Once during your turn, you may pay 1 {I} to put the top card of your deck facedown under this character.)\nCOUNTING COINS This character gets +1 {S} and +1 {W} for each card under him.",
+   "keywords": [
+    "Boost"
+   ],
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 1,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Lissette Carrera"
+   ],
+   "collector_number": "104",
+   "lang": "en",
+   "flavor_text": "This grim future is but one possibility.",
+   "tcgplayer_id": 676209,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "0.25",
+    "usd_foil": "4.29"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/676209"
+   }
+  },
+  {
+   "id": "crd_3825929341ca42099c98d099ed40d2ac",
+   "name": "Mulan",
+   "version": "Resourceful Recruit",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_3825929341ca42099c98d099ed40d2ac.avif?1770259509",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_3825929341ca42099c98d099ed40d2ac.avif?1770259509",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_3825929341ca42099c98d099ed40d2ac.avif?1770259509"
+    }
+   },
+   "cost": 2,
+   "inkwell": true,
+   "ink": "Emerald",
+   "inks": [
+    "Emerald"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Princess"
+   ],
+   "text": "RIGOROUS TRAINING Whenever this character quests, gain lore equal to her {S}, to a maximum of 6 lore.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 1,
+   "willpower": 4,
+   "lore": 0,
+   "rarity": "Super_rare",
+   "illustrators": [
+    "Amber Kommavongsa"
+   ],
+   "collector_number": "69",
+   "lang": "en",
+   "flavor_text": "\"Now remember, it's your first day of training, so listen to your teacher and no fightin', play nice with the other kids...\"\n—Mushu",
+   "tcgplayer_id": 675383,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "0.85",
+    "usd_foil": "3.56"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/675383"
+   }
+  },
+  {
+   "id": "crd_38185e538f0e444bbffd676c96efd9c9",
+   "name": "Stitch",
+   "version": "Naughty Experiment",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_38185e538f0e444bbffd676c96efd9c9.avif?1770259514",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_38185e538f0e444bbffd676c96efd9c9.avif?1770259514",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_38185e538f0e444bbffd676c96efd9c9.avif?1770259514"
+    }
+   },
+   "cost": 1,
+   "inkwell": true,
+   "ink": "Emerald",
+   "inks": [
+    "Emerald"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+   ],
+   "text": "I DARE YOU! {E} — Chosen opposing character gains Reckless until the start of your next turn. (They can't quest and must challenge if able.)",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 1,
+   "lore": 1,
+   "rarity": "Common",
+   "illustrators": [
+    "Jiahui Eva Gao"
+   ],
+   "collector_number": "70",
+   "lang": "en",
+   "flavor_text": "\"Hi.\"",
+   "tcgplayer_id": 675386,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "0.08",
+    "usd_foil": "0.25"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/675386"
+   }
+  },
+  {
+   "id": "crd_e2a1ea3f5b0d48db8e7197056581c11d",
+   "name": "Roo",
+   "version": "Little Helper",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_e2a1ea3f5b0d48db8e7197056581c11d.avif?1770259817",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_e2a1ea3f5b0d48db8e7197056581c11d.avif?1770259817",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_e2a1ea3f5b0d48db8e7197056581c11d.avif?1770259817"
+    }
+   },
+   "cost": 1,
+   "inkwell": true,
+   "ink": "Sapphire",
+   "inks": [
+    "Sapphire"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Ally",
+    "Whisper"
+   ],
+   "text": "HOPPING IN {E} — Put this character facedown under one of your characters or locations with Boost.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 1,
+   "willpower": 1,
+   "lore": 1,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Jeanne Plounevez"
+   ],
+   "collector_number": "137",
+   "lang": "en",
+   "flavor_text": "\"Look, Mama—the icy magic is going away! Aren't the flowers pretty?\"",
+   "tcgplayer_id": 676217,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "0.09",
+    "usd_foil": "0.48"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/676217"
+   }
+  },
+  {
+   "id": "crd_9f1b0784cd5e4536bad1c85dabbd1943",
+   "name": "Kanga",
+   "version": "Peaceful Gatherer",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_9f1b0784cd5e4536bad1c85dabbd1943.avif?1770259822",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_9f1b0784cd5e4536bad1c85dabbd1943.avif?1770259822",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_9f1b0784cd5e4536bad1c85dabbd1943.avif?1770259822"
+    }
+   },
+   "cost": 5,
+   "inkwell": true,
+   "ink": "Sapphire",
+   "inks": [
+    "Sapphire"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Ally",
+    "Whisper"
+   ],
+   "text": "Boost 2 {I} (Once during your turn, you may pay 2 {I} to put the top card of your deck facedown under this character.)\nEXTRA HELP While there’s a card under this character, she gets +1 {L}.",
+   "keywords": [
+    "Boost"
+   ],
+   "move_cost": null,
+   "strength": 5,
+   "willpower": 5,
+   "lore": 2,
+   "rarity": "Common",
+   "illustrators": [
+    "Jeanne Plounevez"
+   ],
+   "collector_number": "138",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 676218,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "0.08",
+    "usd_foil": "0.26"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/676218"
+   }
+  },
+  {
+   "id": "crd_c86496abfa1c4cc9a138143a845e15ce",
+   "name": "Nala",
+   "version": "Romping in the Snow",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_c86496abfa1c4cc9a138143a845e15ce.avif?1770259357",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_c86496abfa1c4cc9a138143a845e15ce.avif?1770259357",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_c86496abfa1c4cc9a138143a845e15ce.avif?1770259357"
+    }
+   },
+   "cost": 2,
+   "inkwell": true,
+   "ink": "Amethyst",
+   "inks": [
+    "Amethyst"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Ally"
+   ],
+   "text": "PLAYFUL SLIDE When you play this character, chosen character of yours gains Evasive until the start of your next turn. (Only characters with Evasive can challenge them.)",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 2,
+   "willpower": 2,
+   "lore": 1,
+   "rarity": "Common",
+   "illustrators": [
+    "Giulia Iacopini"
+   ],
+   "collector_number": "35",
+   "lang": "en",
+   "flavor_text": "\"Told ya I'd make it to the bottom first, Simba!\"",
+   "tcgplayer_id": 674840,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "0.07",
+    "usd_foil": "0.23"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/674840"
+   }
+  },
+  {
+   "id": "crd_4328715a70224a1fae6ee75034f305fa",
+   "name": "Alice",
+   "version": "Well-Read Whisper",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_4328715a70224a1fae6ee75034f305fa.avif?1770259362",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_4328715a70224a1fae6ee75034f305fa.avif?1770259362",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_4328715a70224a1fae6ee75034f305fa.avif?1770259362"
+    }
+   },
+   "cost": 4,
+   "inkwell": true,
+   "ink": "Amethyst",
+   "inks": [
+    "Amethyst"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Whisper"
+   ],
+   "text": "Boost 2 {I} (Once during your turn, you may pay 2 {I} to put the top card of your deck facedown under this character.)\nMYSTICAL INSIGHT Whenever this character quests, put all cards from under her into your hand.",
+   "keywords": [
+    "Boost"
+   ],
+   "move_cost": null,
+   "strength": 4,
+   "willpower": 4,
+   "lore": 1,
+   "rarity": "Uncommon",
+   "illustrators": [
+    "Hyuna Lee"
+   ],
+   "collector_number": "36",
+   "lang": "en",
+   "flavor_text": null,
+   "tcgplayer_id": 674841,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {
+    "usd": "0.09",
+    "usd_foil": "0.33"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/674841"
+   }
+  },
+  {
+   "id": "crd_0ad02170c068455bbd5e5ab3f8d47fc3",
+   "name": "Fru Fru",
+   "version": "VIP Guest",
+   "layout": "normal",
+   "released_at": "2026-10-16",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_0ad02170c068455bbd5e5ab3f8d47fc3.avif?1790792809",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_0ad02170c068455bbd5e5ab3f8d47fc3.avif?1790792809",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_0ad02170c068455bbd5e5ab3f8d47fc3.avif?1790792809"
+    }
+   },
+   "cost": 1,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Ally"
+   ],
+   "text": null,
+   "keywords": null,
+   "move_cost": null,
+   "strength": 1,
+   "willpower": 3,
+   "lore": 1,
+   "rarity": "Common",
+   "illustrators": [
+    "Hana Augustine"
+   ],
+   "collector_number": "1",
+   "lang": "en",
+   "flavor_text": "Gazelle's soaring voice and epic performances made Fru Fru feel ten feet tall.",
+   "tcgplayer_id": 722351,
+   "legalities": {
+    "core": "legal"
+   },
+   "set": {
+    "id": "set_03ecae5ead004dd5a51cf133b9b224ef",
+    "code": "14",
+    "name": "Hyperia City"
+   },
+   "prices": {
+    "usd": "0.04",
+    "usd_foil": "0.18"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/722351"
+   }
+  },
+  {
+   "id": "crd_abb0020d862c40c89ddc5cd65767e925",
+   "name": "Abuelita",
+   "version": "Loving Grandmother",
+   "layout": "normal",
+   "released_at": "2026-10-16",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_abb0020d862c40c89ddc5cd65767e925.avif?1790867799",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_abb0020d862c40c89ddc5cd65767e925.avif?1790867799",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_abb0020d862c40c89ddc5cd65767e925.avif?1790867799"
+    }
+   },
+   "cost": 3,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Ally"
+   ],
+   "text": null,
+   "keywords": null,
+   "move_cost": null,
+   "strength": 3,
+   "willpower": 3,
+   "lore": 2,
+   "rarity": "Common",
+   "illustrators": [
+    "Pepe Delgado Navarro"
+   ],
+   "collector_number": "2",
+   "lang": "en",
+   "flavor_text": "Shoes held the family together, but music will now bring the family joy.",
+   "tcgplayer_id": 722352,
+   "legalities": {
+    "core": "legal"
+   },
+   "set": {
+    "id": "set_03ecae5ead004dd5a51cf133b9b224ef",
+    "code": "14",
+    "name": "Hyperia City"
+   },
+   "prices": {
+    "usd": "0.03",
+    "usd_foil": "0.18"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://www.tcgplayer.com/product/722352"
+   }
+  },
+  {
+   "id": "crd_adca393d2367497aac99f2c4dd29b8ce",
+   "name": "Stitch",
+   "version": "Carefree Snowboarder",
+   "layout": "normal",
+   "released_at": "2026-02-13",
+   "image_uris": {
+    "digital": {
+     "small": "https://cards.lorcast.io/card/digital/small/crd_adca393d2367497aac99f2c4dd29b8ce.avif?1770260127",
+     "normal": "https://cards.lorcast.io/card/digital/normal/crd_adca393d2367497aac99f2c4dd29b8ce.avif?1770260127",
+     "large": "https://cards.lorcast.io/card/digital/large/crd_adca393d2367497aac99f2c4dd29b8ce.avif?1770260127"
+    }
+   },
+   "cost": 5,
+   "inkwell": true,
+   "ink": "Amber",
+   "inks": [
+    "Amber"
+   ],
+   "type": [
+    "Character"
+   ],
+   "classifications": [
+    "Storyborn",
+    "Hero",
+    "Alien"
+   ],
+   "text": "BRING YOUR FRIENDS Whenever this character quests, if you have 2 or more other characters in play, you may draw a card.",
+   "keywords": [],
+   "move_cost": null,
+   "strength": 4,
+   "willpower": 5,
+   "lore": 2,
+   "rarity": "Epic",
+   "illustrators": [
+    "Jochem van Gool"
+   ],
+   "collector_number": "207",
+   "lang": "en",
+   "flavor_text": "\"First one down the mountain gets all the marshmallows for their cocoa!\"\n—Lilo",
+   "tcgplayer_id": null,
+   "legalities": {
+    "core": "legal",
+    "infinity": "legal"
+   },
+   "set": {
+    "id": "set_c794231df3e14fce9f63c19c59241ee3",
+    "code": "11",
+    "name": "Winterspell"
+   },
+   "prices": {},
+   "purchase_uris": {
+    "tcgplayer": null
+   }
+  }
+ ]
+}

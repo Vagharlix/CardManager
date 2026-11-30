@@ -134,6 +134,18 @@ pub fn run() {
             sql: include_str!("../migrations/ygo/004_card_hashes.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 5,
+            description: "card prices",
+            sql: include_str!("../migrations/ygo/005_card_prices.sql"),
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 6,
+            description: "release dates",
+            sql: include_str!("../migrations/ygo/006_release_dates.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let mtg_migrations = vec![
@@ -149,12 +161,40 @@ pub fn run() {
             sql: include_str!("../migrations/mtg/002_incremental.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 3,
+            description: "prices and rulings",
+            sql: include_str!("../migrations/mtg/003_prices_rulings.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
-    let riftbound_migrations = vec![Migration {
+    let riftbound_migrations = vec![
+        Migration {
+            version: 1,
+            description: "initial riftbound schema",
+            sql: include_str!("../migrations/riftbound/001_initial.sql"),
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 2,
+            description: "prices and rulings",
+            sql: include_str!("../migrations/riftbound/002_prices_rulings.sql"),
+            kind: MigrationKind::Up,
+        },
+    ];
+
+    let lorcana_migrations = vec![Migration {
         version: 1,
-        description: "initial riftbound schema",
-        sql: include_str!("../migrations/riftbound/001_initial.sql"),
+        description: "initial lorcana schema",
+        sql: include_str!("../migrations/lorcana/001_initial.sql"),
+        kind: MigrationKind::Up,
+    }];
+
+    let pokemon_migrations = vec![Migration {
+        version: 1,
+        description: "initial pokemon schema",
+        sql: include_str!("../migrations/pokemon/001_initial.sql"),
         kind: MigrationKind::Up,
     }];
 
@@ -182,6 +222,8 @@ pub fn run() {
                 .add_migrations(&db_name("cards-ygo"), ygo_migrations)
                 .add_migrations(&db_name("cards-mtg"), mtg_migrations)
                 .add_migrations(&db_name("cards-riftbound"), riftbound_migrations)
+                .add_migrations(&db_name("cards-lorcana"), lorcana_migrations)
+                .add_migrations(&db_name("cards-pokemon"), pokemon_migrations)
                 .build(),
         )
         // images de cartes : <img src="cardimg://…"> servies par Rust (cache disque)
@@ -200,6 +242,7 @@ pub fn run() {
             image_cache::image_sources_set,
             image_cache::image_sources_count,
             card_data::card_data_get,
+            card_data::card_data_post,
             card_data::jsonl_open,
             card_data::jsonl_next,
             card_data::jsonl_close

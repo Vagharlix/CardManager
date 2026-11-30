@@ -19,5 +19,7 @@ export const ygoGame: GameDefinition = {
   defaultCondition: DEFAULT_CONDITION,
   languages: TCG_LANGUAGES,
   defaultLanguage: DEFAULT_LANGUAGE,
+  credits:
+    'Card data and images from YGOPRODeck. Yu-Gi-Oh! is a trademark of Konami.',
   firstEdition: true,
 }

@@ -284,11 +284,12 @@ jobs:
         run: pnpm --ignore-workspace generate
 
       # src-tauri/gen/ n'est pas versionné : on génère le projet Android ici,
-      # puis les icônes de l'app dans ses ressources.
+      # puis les icônes de l'app dans ses ressources (icône adaptative : premier
+      # plan, fond et silhouette des icônes à thème, cf. src-tauri/icons/source).
       - name: Init Android project
         run: |
           pnpm tauri android init --ci
-          pnpm tauri icon src-tauri/icons/icon.png
+          pnpm tauri icon src-tauri/icons/source/icon.json
 
       - name: Build APK (arm64)
         run: pnpm tauri android build --apk --target aarch64 --ci --config "{\"version\":\"$VERSION\"}"

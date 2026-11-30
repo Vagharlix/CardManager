@@ -29,7 +29,7 @@ export class TestDatabase {
 
   /** `upTo` : n'applique que les migrations <= ce numéro (tester une migration sur données). */
   constructor(
-    migrationSet: 'user' | 'ygo' | 'mtg' | 'riftbound' | { dir: string },
+    migrationSet: 'user' | 'ygo' | 'mtg' | 'riftbound' | 'lorcana' | 'pokemon' | { dir: string },
     opts: { upTo?: number } = {}
   ) {
     this.raw = new DatabaseSync(':memory:')
@@ -73,6 +73,8 @@ export interface TestDatabases {
   ygo: TestDatabase
   mtg: TestDatabase
   riftbound: TestDatabase
+  lorcana: TestDatabase
+  pokemon: TestDatabase
   // bases de cartes par jeu, comme useDatabase().cards(game)
   games: Map<string, TestDatabase>
   cards(game: string): TestDatabase
@@ -80,21 +82,34 @@ export interface TestDatabases {
 
 /** `user` / `ygo` : bases déjà créées (ex. une base user à une migration donnée). */
 export function createTestDatabases(
-  opts: { user?: TestDatabase; ygo?: TestDatabase; mtg?: TestDatabase; riftbound?: TestDatabase } = {}
+  opts: {
+    user?: TestDatabase
+    ygo?: TestDatabase
+    mtg?: TestDatabase
+    riftbound?: TestDatabase
+    lorcana?: TestDatabase
+    pokemon?: TestDatabase
+  } = {}
 ): TestDatabases {
   const ygo = opts.ygo ?? new TestDatabase('ygo')
   const mtg = opts.mtg ?? new TestDatabase('mtg')
   const riftbound = opts.riftbound ?? new TestDatabase('riftbound')
+  const lorcana = opts.lorcana ?? new TestDatabase('lorcana')
+  const pokemon = opts.pokemon ?? new TestDatabase('pokemon')
   const games = new Map<string, TestDatabase>([
     ['ygo', ygo],
     ['mtg', mtg],
     ['riftbound', riftbound],
+    ['lorcana', lorcana],
+    ['pokemon', pokemon],
   ])
   return {
     user: opts.user ?? new TestDatabase('user'),
     ygo,
     mtg,
     riftbound,
+    lorcana,
+    pokemon,
     games,
     cards(game: string) {
       const db = games.get(game)

@@ -23,6 +23,8 @@ const share = await import('~/services/share')
 const { identifyCard, canScan } = await import('~/services/scan')
 const { extractCollectorRefs, collectorNumbers } = await import('~/services/scan/mtg')
 const { ftsQuery } = await import('~/services/search/mtg')
+const { searchOptions } = await import('~/services/search')
+const { pairOk, canBeCommander, mtgIssues } = await import('~/services/deck/mtg')
 
 const SAMPLE = readFileSync(new URL('./fixtures/scryfall-sample.jsonl', import.meta.url), 'utf8')
   .split('\n')
@@ -84,11 +86,35 @@ describe('recherche', () => {
       'Fire // Ice', // carte coupée : valeur de mana = somme des deux moitiés
       'Jace, the Mind Sculptor',
     ])
-    const legacy = names(await searchCards('mtg', { filters: { format: 'legacy' }, limit: 100 }))
+    const legacy = names(await searchCards('mtg', { common: { format: 'legacy' }, limit: 100 }))
     expect(legacy).not.toContain('Black Lotus') // bannie
     expect(legacy).not.toContain('Goblin') // jeton : pas légal
     expect(legacy).toContain('Brainstorm')
     expect(await countCards('mtg', { filters: { colorless: true, types: ['Land'] } })).toBe(2) // Forest, Snow-Covered Island
+  })
+
+  it('filtres communs : extension et rareté montrent l’impression qui correspond ; tri ; options', async () => {
+    const sameSet = SAMPLE.find((c) => c.name === 'Lightning Bolt' && c.set === 'ptc')!.id
+    const inPtc = await searchCards('mtg', { common: { set: 'PTC' } })
+    expect(names(inPtc)).toEqual(['Lightning Bolt'])
+    expect(inPtc[0]!.id).toBe(sameSet)
+    const mythic = await searchCards('mtg', { common: { rarity: 'mythic' }, limit: 100 })
+    expect(names(mythic)).toContain('Delver of Secrets // Insectile Aberration')
+    expect(mythic.find((r) => r.name.startsWith('Delver'))!.id).toBe(
+      SAMPLE.find((c) => c.name.startsWith('Delver') && c.set === 'v17')!.id
+    )
+    // plus anciennes d'abord : 1re sortie de la carte (Dark Ritual, 1993, avant Ponder, 2008)
+    const oldest = names(await searchCards('mtg', { sort: 'oldest', limit: 200 }))
+    expect(oldest.indexOf('Dark Ritual')).toBeLessThan(oldest.indexOf('Ponder'))
+    const newest = names(await searchCards('mtg', { sort: 'newest', limit: 200 }))
+    expect(newest.indexOf('Ponder')).toBeLessThan(newest.indexOf('Dark Ritual'))
+    const o = await searchOptions('mtg')
+    expect(o.sets.map((s) => s.code)).toContain('ptc')
+    expect(o.sets[0]!.code).toBe(
+      [...SAMPLE].sort((a, b) => (b.released_at ?? '').localeCompare(a.released_at ?? ''))[0]!.set
+    )
+    expect(o.rarities).toEqual(['common', 'uncommon', 'rare', 'mythic', 'special'])
+    expect(o.formats.map((f) => f.id)).not.toContain('casual')
   })
 
   it('requête plein texte sûre', () => {
@@ -171,6 +197,83 @@ describe('decks : règles par format', () => {
       { name: 'Sol Ring', quantity: 2, limit: 0, formatStatus: 'banned' },
     ])
     expect(decks.deckEngine('mtg').limitLabel(0, 'banned')).toBe('banned')
+  })
+})
+
+describe('decks : règles du deck entier', () => {
+  const add = async (deck: string, name: string, n = 1) => {
+    for (let i = 0; i < n; i++) await decks.addCardToDeck(deck, 'mtg', id(name), null)
+  }
+  const codes = async (deck: string) =>
+    (await decks.getDeckState(deck)).issues.map((i) => i.code).sort()
+
+  it('tailles de zone communes : 60 au moins, réserve de 15 au plus, zone Commander vide', async () => {
+    const deck = await decks.createDeck('mtg', 'Small', 'modern')
+    await add(deck, 'Forest', 20)
+    const state = await decks.getDeckState(deck)
+    expect(state.issues).toEqual([{ code: 'main', message: 'Main Deck: 20 cards, at least 60 needed' }])
+    await add(deck, 'Forest', 40)
+    expect(await codes(deck)).toEqual([])
+    await add(deck, "Atraxa, Praetors' Voice")
+    await decks.moveCardBoard(deck, 'mtg', id("Atraxa, Praetors' Voice"), null, 'main', 'commander')
+    expect(await codes(deck)).toEqual(['zone'])
+  })
+
+  it('Commander : un commandant légendaire, 100 cartes, identité de couleur', async () => {
+    const edh = await decks.createDeck('mtg', 'Atraxa', 'commander')
+    expect(await codes(edh)).toEqual(['commander', 'main'])
+    await add(edh, "Atraxa, Praetors' Voice")
+    await decks.moveCardBoard(edh, 'mtg', id("Atraxa, Praetors' Voice"), null, 'main', 'commander')
+    await add(edh, 'Forest', 90)
+    await add(edh, 'Counterspell') // U : dans l'identité WUBG
+    await add(edh, 'Lightning Bolt') // R : hors identité
+    const state = await decks.getDeckState(edh)
+    const identity = state.issues.find((i) => i.code === 'identity')!
+    expect(identity.message).toContain('Lightning Bolt')
+    expect(identity.message).not.toContain('Counterspell')
+    expect(identity.cardIds).toEqual([id('Lightning Bolt')])
+    expect(state.issues.find((i) => i.code === 'main')!.message).toContain('(now 93)')
+    // un commandant non légendaire
+    await decks.moveCardBoard(edh, 'mtg', id('Counterspell'), null, 'main', 'commander')
+    expect(await codes(edh)).toContain('commander-type')
+  })
+
+  it('deux commandants : Partner, Partner with, Background (règles pures)', () => {
+    const card = (name: string, type: string, text = '', keywords = '', identity = '') => ({
+      oracle_id: name,
+      name,
+      type_line: type,
+      oracle_text: text,
+      color_identity: identity,
+      keywords,
+    })
+    const a = card('Thrasios', 'Legendary Creature — Merfolk', 'Partner', 'Partner', 'GU')
+    const b = card('Tymna', 'Legendary Creature — Human', 'Partner', 'Partner', 'WB')
+    const c = card('Pir', 'Legendary Creature — Human', 'Partner with Toothy, Imaginary Friend', 'Partner with', 'G')
+    const d = card('Toothy, Imaginary Friend', 'Legendary Creature — Illusion', 'Partner with Pir', 'Partner with', 'U')
+    const e = card('Wilson', 'Legendary Creature — Bear', 'Choose a Background', 'Choose a background', 'G')
+    const f = card('Raised by Giants', 'Legendary Enchantment — Background', '', '', 'G')
+    const g = card('Grunn', 'Legendary Creature — Giant', '', '', 'G')
+    expect(pairOk(a, b)).toBe(true)
+    expect(pairOk(c, d)).toBe(true)
+    expect(pairOk(a, c)).toBe(false) // « Partner with » ne s'associe qu'à sa carte
+    expect(pairOk(e, f)).toBe(true)
+    expect(pairOk(g, a)).toBe(false)
+    expect(canBeCommander(card('Lord', 'Legendary Creature — Elf'))).toBe(true)
+    expect(canBeCommander(card('Jace', 'Legendary Planeswalker — Jace'))).toBe(false)
+    expect(canBeCommander(card('Teferi', 'Legendary Planeswalker — Teferi', 'Teferi can be your commander.'))).toBe(true)
+    const bolt = card('Bolt', 'Instant', '', '', 'R')
+    const info = new Map([a, b, g, bolt].map((x) => [x.oracle_id, x]))
+    const deck = (cmd: typeof a[]) => ({
+      commander: cmd.map((x) => ({ cardId: x.name, root: x.oracle_id, name: x.name, quantity: 1 })),
+      main: [
+        { cardId: 'g', root: 'Grunn', name: 'Grunn', quantity: 97 },
+        { cardId: 'bolt', root: 'Bolt', name: 'Bolt', quantity: 1 },
+      ],
+    })
+    expect(mtgIssues(deck([a, b]), 'commander', info).map((i) => i.code)).toEqual(['identity'])
+    expect(mtgIssues(deck([a, g]), 'commander', info).map((i) => i.code)).toEqual(['partner', 'identity'])
+    expect(mtgIssues(deck([a]), 'commander', info).map((i) => i.code)).toEqual(['main', 'identity'])
   })
 })
 

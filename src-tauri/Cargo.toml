@@ -1,7 +1,7 @@
 [package]
 name = "card-manager"
 version = "0.1.0"
-description = "TCG card collection manager (Yu-Gi-Oh!, Magic: The Gathering)"
+description = "TCG card collection manager (Yu-Gi-Oh!, Magic: The Gathering, Riftbound, Disney Lorcana, Pokémon TCG)"
 authors = ["you"]
 edition = "2021"
 

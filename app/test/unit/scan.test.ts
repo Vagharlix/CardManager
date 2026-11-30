@@ -283,3 +283,17 @@ describe('identification (YGO)', () => {
     expect(await identifyCard('ygo', [])).toBeNull()
   })
 })
+
+describe('langue devinée d’après le texte (pas de code de langue lu)', () => {
+  it('mots courants du texte de règles ; écritures asiatiques ; prudente', async () => {
+    const { guessLanguage } = await import('~/services/scan')
+    expect(guessLanguage('When you play this card, deal 2 damage to each enemy unit.')).toBe('en')
+    expect(guessLanguage('Quand vous jouez cette carte, infligez 2 dégâts à chaque unité de votre adversaire.')).toBe('fr')
+    expect(guessLanguage('Wenn du diese Karte spielst, füge jeder gegnerischen Einheit 2 Schaden zu, bis zum Ende des Zuges.')).toBe('de')
+    expect(guessLanguage('Cuando juegues esta carta, inflige 2 de daño a cada unidad del oponente hasta el final del turno.')).toBe('es')
+    expect(guessLanguage('このカードを出したとき、相手のユニットすべてに2ダメージを与える。')).toBe('ja')
+    // trop peu de texte, ou langue hors du jeu : rien
+    expect(guessLanguage('Dark Magician')).toBeNull()
+    expect(guessLanguage('Quand vous jouez cette carte, infligez 2 dégâts à chaque unité.', ['en'])).toBeNull()
+  })
+})

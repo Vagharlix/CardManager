@@ -6,6 +6,7 @@ import { gameModuleOrNull, type CardDataReport } from '~/services/game/modules'
 // ============================================================
 
 import { cardDataInstalled, syncFirstInstall, syncingGame } from './cardDataProgress'
+import { runCardDataTask } from './cardDataQueue'
 
 export {
   syncProgress,
@@ -21,11 +22,8 @@ export function hasCardData(game: string): boolean {
   return !!gameModuleOrNull(game)?.cardData
 }
 
-// une mise à jour à la fois : les demandes suivantes attendent leur tour
-// (ex. changer de jeu pendant la mise à jour d'un autre en arrière-plan :
-// la base du nouveau jeu doit quand même être téléchargée ensuite)
-let queue: Promise<unknown> = Promise.resolve()
-
+// une mise à jour à la fois (prix compris) : les demandes suivantes
+// attendent leur tour (cf. cardDataQueue)
 export function syncCardData(
   game: string,
   options: { force?: boolean; auto?: boolean } = {}
@@ -45,9 +43,7 @@ export function syncCardData(
       syncFirstInstall.value = false
     }
   }
-  const next = queue.then(run, run)
-  queue = next.catch(() => {})
-  return next
+  return runCardDataTask(run)
 }
 
 export async function localCardDataVersion(game: string): Promise<string | null> {

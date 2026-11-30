@@ -118,6 +118,31 @@
           </span>
         </div>
 
+        <!-- prix de la carte affichée (impression / artwork), source et date -->
+        <div
+          v-if="priceOn"
+          id="card-detail-price"
+          class="flex items-center gap-2 text-sm flex-wrap"
+          :data-price="shownPrice?.normal ?? ''"
+          :data-price-foil="shownPrice?.foil ?? ''"
+          :data-price-currency="currency"
+        >
+          <UIcon name="i-lucide-tag" class="text-muted" />
+          <template v-if="shownPrice">
+            <span v-if="shownPrice.normal != null" class="font-medium">{{
+              formatPrice(shownPrice.normal, currency)
+            }}</span>
+            <span v-if="shownPrice.foil != null" :class="shownPrice.normal != null ? 'text-muted' : 'font-medium'">
+              {{ shownPrice.normal != null ? '· ' : '' }}Foil {{ formatPrice(shownPrice.foil, currency) }}
+            </span>
+            <span class="text-xs text-dimmed">
+              {{ PRICE_SOURCES[shownPrice.source] ?? shownPrice.source }} ·
+              {{ priceAge(shownPrice.updatedAt) }}
+            </span>
+          </template>
+          <span v-else class="text-muted">No price yet</span>
+        </div>
+
         <!-- ── ajout ── -->
         <div class="space-y-2">
           <div class="flex gap-2">
@@ -184,7 +209,7 @@
                 label="1st edition"
                 size="sm"
               />
-              <UCheckbox v-model="form.foil" label="Foil" size="sm" />
+              <UCheckbox v-model="form.foil" :label="foilLabel" size="sm" />
               <UCheckbox v-model="form.altered" label="Altered" size="sm" />
               <UCheckbox v-model="form.signed" label="Signed" size="sm" />
             </div>
@@ -243,7 +268,11 @@
 
         <!-- ── mes exemplaires ── -->
         <div v-if="entries.length" class="border-t border-default pt-4">
-          <p class="text-muted text-xs mb-2">MY COPIES ({{ entries.length }})</p>
+          <p class="text-muted text-xs mb-2" :data-copies-value="copiesValue?.total ?? ''">
+            MY COPIES ({{ entries.length }})<template v-if="copiesValue && copiesValue.total > 0">
+              · {{ formatPrice(copiesValue.total, copiesValue.currency) }}</template
+            >
+          </p>
           <div class="space-y-1.5">
             <div v-for="entry in entries" :key="entry.id" class="rounded-lg border border-default">
               <div class="flex items-center gap-2 p-2">
@@ -266,7 +295,9 @@
                   size="xs"
                   >1st ed.</UBadge
                 >
-                <UBadge v-if="entry.foil" color="warning" variant="soft" size="xs">Foil</UBadge>
+                <UBadge v-if="entry.foil" color="warning" variant="soft" size="xs">{{
+                  foilLabel
+                }}</UBadge>
                 <UBadge
                   v-if="entry.tradeQty"
                   :data-entry-trade-qty="entry.tradeQty"
@@ -363,7 +394,7 @@
                     label="1st edition"
                     size="sm"
                   />
-                  <UCheckbox v-model="editForm.foil" label="Foil" size="sm" />
+                  <UCheckbox v-model="editForm.foil" :label="foilLabel" size="sm" />
                   <UCheckbox v-model="editForm.altered" label="Altered" size="sm" />
                   <UCheckbox v-model="editForm.signed" label="Signed" size="sm" />
                 </div>
@@ -417,13 +448,49 @@
           </UBadge>
         </div>
 
+        <!-- clarifications de règles (Magic : Scryfall ; Riftbound : Riftbound FAQ) -->
+        <div
+          v-if="rulings.length"
+          id="card-rulings"
+          :data-rulings-count="rulings.length"
+          class="border-t border-default pt-4"
+        >
+          <button
+            type="button"
+            id="card-rulings-toggle"
+            class="w-full flex items-center justify-between text-muted text-xs"
+            @click="toggleRulings"
+          >
+            <span>RULINGS ({{ rulings.length }})</span>
+            <UIcon :name="showRulings ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'" />
+          </button>
+          <div v-if="showRulings" class="mt-3 space-y-3 text-sm">
+            <div v-for="(r, i) in rulings" :key="i" data-ruling class="space-y-1">
+              <p v-if="r.question" class="font-medium">{{ r.question }}</p>
+              <p class="whitespace-pre-line text-default">{{ r.text }}</p>
+              <p v-if="r.source || r.published" class="text-xs text-dimmed">
+                {{ [r.source, r.published].filter(Boolean).join(' · ') }}
+              </p>
+            </div>
+            <p v-if="rulingsSource" class="text-xs text-dimmed">Source: {{ rulingsSource }}</p>
+          </div>
+        </div>
+
         <!-- printings -->
         <div v-if="detail.printings.length" class="border-t border-default pt-4">
           <p class="text-muted text-xs mb-2">PRINTINGS ({{ detail.printings.length }})</p>
           <div class="space-y-1 text-sm max-h-48 overflow-y-auto">
-            <div v-for="p in detail.printings" :key="p.id" class="flex justify-between gap-2">
+            <div
+              v-for="p in detail.printings"
+              :key="p.id"
+              class="flex justify-between gap-2"
+              :data-printing-price="printingPrice(p) ?? undefined"
+            >
               <span class="truncate">{{ p.setName }}</span>
-              <span class="text-muted shrink-0">{{ p.setCode }} · {{ p.rarity }}</span>
+              <span class="text-muted shrink-0"
+                >{{ p.setCode }} · {{ p.rarity
+                }}<template v-if="printingPrice(p)"> · {{ printingPrice(p) }}</template></span
+              >
             </div>
           </div>
         </div>
@@ -484,6 +551,23 @@ import {
 } from '~/services/containers'
 import { useDatabase } from '~/composables/useDatabase'
 import { gameDef } from '~/services/game'
+import type { CardPrinting } from '~/services/card/detail'
+import {
+  displayCurrency,
+  formatPrice,
+  hasPrices,
+  priceAge,
+  priceKey,
+  priceRowFor,
+  pricesOf,
+  pricesVersion,
+  refreshCardPrices,
+  summarize,
+  PRICE_SOURCES,
+  CURRENCIES,
+  type CardPrice,
+} from '~/services/prices'
+import { cardRulings, rulingsCredit, type CardRuling } from '~/services/rulings'
 
 const props = defineProps<{
   open: boolean
@@ -547,6 +631,74 @@ const unrangedForCard = ref(0)
 // où est cette carte
 const locations = ref<CardLocation[]>([])
 
+// ── prix ──
+const settings = useSettings()
+const priceOn = computed(() => hasPrices(props.game))
+const currency = computed(() => displayCurrency(props.game, settings.global.priceCurrency))
+const prices = shallowRef<Map<string, CardPrice[]>>(new Map())
+// prix de la carte affichée (impression exacte pour Magic, Riftbound… ;
+// carte entière pour YGO : l'impression la moins chère)
+const shownPrice = computed(() =>
+  activeArtId.value ? priceRowFor(prices.value, { cardId: activeArtId.value }, currency.value) : null
+)
+// valeur de mes exemplaires (impression, rareté, foil de chacun)
+const copiesValue = computed(() =>
+  priceOn.value && entries.value.length
+    ? summarize(
+        prices.value,
+        entries.value.map((e) => ({
+          cardId: e.cardId,
+          printingId: e.printingId,
+          rarity: e.rarity,
+          foil: e.foil,
+          quantity: e.quantity,
+        })),
+        currency.value
+      )
+    : null
+)
+// prix d'une impression de la liste : la carte (Magic…) ou le code (YGO),
+// dans la devise affichée sinon l'autre
+function printingPrice(p: CardPrinting): string | null {
+  if (!priceOn.value) return null
+  const order = [currency.value, ...CURRENCIES.filter((c) => c !== currency.value)]
+  for (const cur of order) {
+    if (p.cardId) {
+      const row = priceRowFor(prices.value, { cardId: p.cardId }, cur)
+      const v = row?.normal ?? row?.foil
+      if (v != null) return formatPrice(v, cur)
+      continue
+    }
+    for (const id of variantIds.value) {
+      const row = (prices.value.get(priceKey(id, p.setCode)) ?? []).find((r) => r.currency === cur)
+      if (row?.normal != null) return formatPrice(row.normal, cur)
+    }
+  }
+  return null
+}
+async function refreshPrices() {
+  if (!priceOn.value) return
+  prices.value = await pricesOf(
+    props.game,
+    variantIds.value.map((cardId) => ({ cardId }))
+  )
+}
+watch([pricesVersion, () => settings.global.priceCurrency], () => refreshPrices())
+
+// ── clarifications de règles ──
+const rulings = ref<CardRuling[]>([])
+const showRulings = ref(false)
+const rulingsSource = computed(() => rulingsCredit(props.game))
+function toggleRulings() {
+  showRulings.value = !showRulings.value
+}
+async function loadRulings(cardId: string) {
+  rulings.value = []
+  showRulings.value = false
+  const list = await cardRulings(props.game, cardId)
+  if (props.cardId === cardId || activeArtId.value === cardId) rulings.value = list
+}
+
 const conditionItems = computed(() =>
   gameDef(props.game).conditions.map((c) => ({ label: c.label, value: c.id }))
 )
@@ -583,6 +735,8 @@ const editForm = reactive({
 // l'impression change la carte affichée, ajoutée et comptée
 const printingIsCard = computed(() => !!detail.value?.printings.some((p) => p.cardId))
 const firstEditionOn = computed(() => !!gameDef(props.game).firstEdition)
+// case « foil » : libellé du jeu (Pokémon : « Reverse holo »)
+const foilLabel = computed(() => gameDef(props.game).foilLabel ?? 'Foil')
 
 function pickPrinting(id: string) {
   const p = detail.value?.printings.find((x) => x.id === id)
@@ -693,7 +847,9 @@ async function refreshOwned() {
       .filter((e) => e.cardId === activeArtId.value)
       .reduce((sum, e) => sum + e.quantity, 0)
   })
-  await Promise.all([ownedNow, refreshUnrangedForCard(), refreshLocations()])
+  await Promise.all([ownedNow, refreshUnrangedForCard(), refreshLocations(), refreshPrices()])
+  // prix manquant ou ancien : relu en arrière-plan (sources carte par carte)
+  if (activeArtId.value) void refreshCardPrices(props.game, [activeArtId.value])
 }
 
 async function refreshContainers() {
@@ -715,6 +871,7 @@ watch(
     editingId.value = null
     try {
       detail.value = await getCardDetail(props.game, id)
+      void loadRulings(id) // peut être lu en ligne (Magic) : sans attendre
       // les exemplaires sont relus par le watcher d'activeArtId (une seule
       // fois : avant, ils l'étaient deux fois) ; même carte rouverte → ici.
       // Les rangements ne sont lus qu'à l'ouverture du choix de rangement.

@@ -31,7 +31,7 @@ const { mapRiftbound, imageHint, collectorFromRiotId, banRows } = await import(
   '~/services/riftboundData/import'
 )
 const rbSync = await import('~/services/riftboundData/sync')
-const { searchCards, countCards } = await import('~/services/search')
+const { searchCards, countCards, searchOptions } = await import('~/services/search')
 const { getCardDetail } = await import('~/services/card/detail')
 const { readableText } = await import('~/services/card/riftbound')
 const decks = await import('~/services/decks')
@@ -296,11 +296,22 @@ describe('recherche', () => {
     ])
     const cheap = await searchCards('riftbound', { filters: { types: ['Unit'], energy: { op: '<=', value: 2 }, domains: ['Fury'] } })
     expect(cheap.length).toBeGreaterThan(0)
-    expect(names(await searchCards('riftbound', { filters: { set: 'sfd' } }))).toEqual(['Draven, Vanquisher'])
-    const legal = names(await searchCards('riftbound', { filters: { format: 'standard' }, limit: 500 }))
+    expect(names(await searchCards('riftbound', { common: { set: 'sfd' } }))).toEqual(['Draven, Vanquisher'])
+    const legal = names(await searchCards('riftbound', { common: { format: 'standard' }, limit: 500 }))
     expect(legal).not.toContain('Brynhir Thundersong')
     expect(legal).not.toContain('Draven, Vanquisher')
     expect(await countCards('riftbound', { filters: { colorless: true, types: ['Battlefield'] } })).toBe(4)
+  })
+
+  it('filtres communs : rareté, options (extensions récentes d’abord, raretés, formats)', async () => {
+    const epic = await searchCards('riftbound', { common: { rarity: 'Epic' }, limit: 500 })
+    expect(epic.length).toBeGreaterThan(0)
+    const o = await searchOptions('riftbound')
+    expect(o.sets.length).toBeGreaterThan(1)
+    expect(o.rarities[0]).toBe('Common')
+    expect(o.formats.map((f) => f.id)).toEqual(['standard', '2v2'])
+    const oldest = names(await searchCards('riftbound', { sort: 'oldest', limit: 500 }))
+    expect(oldest.length).toBe(await countCards('riftbound', {}))
   })
 })
 
