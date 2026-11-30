@@ -140,6 +140,12 @@ pub fn run() {
             sql: include_str!("../migrations/ygo/005_card_prices.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 6,
+            description: "release dates",
+            sql: include_str!("../migrations/ygo/006_release_dates.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let mtg_migrations = vec![

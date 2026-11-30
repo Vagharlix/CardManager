@@ -62,7 +62,7 @@ interface YgoApiCard {
     ban_ocg?: string
     ban_goat?: string
   }
-  misc_info?: { konami_id?: number }[]
+  misc_info?: { konami_id?: number; tcg_date?: string; ocg_date?: string }[]
   card_prices?: { cardmarket_price?: string; tcgplayer_price?: string }[]
 }
 
@@ -293,8 +293,16 @@ export function cardHash(c: YgoApiCard, alias: string | null): string {
       c.banlist_info?.ban_tcg ?? null,
       c.banlist_info?.ban_ocg ?? null,
       (c.card_sets ?? []).map((s) => [s.set_name, s.set_code, s.set_rarity, s.set_rarity_code]),
+      releasedAt(c),
     ])
   )
+}
+
+// date de 1re sortie (TCG, sinon OCG) : « 2002-03-08 »
+export function releasedAt(c: YgoApiCard): string | null {
+  const m = c.misc_info?.[0]
+  const d = m?.tcg_date || m?.ocg_date
+  return d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null
 }
 
 export interface YgoUpdatePlan {
@@ -425,6 +433,7 @@ export async function writeYgoUpdate(
         'banlist_tcg',
         'banlist_ocg',
         'banlist_md',
+        'released_at',
       ],
       plan.changed.map((c) => {
         const passcode = String(c.id)
@@ -445,6 +454,7 @@ export async function writeYgoUpdate(
           c.banlist_info?.ban_tcg ?? null,
           c.banlist_info?.ban_ocg ?? null,
           null,
+          releasedAt(c),
         ]
       })
     )

@@ -1,10 +1,20 @@
 import { useDatabase } from '~/composables/useDatabase'
-import type { CardSearchEngine, CardSearchResult, NumericFilter, SearchParams } from './types'
+import { mtgDeckEngine } from '~/services/deck/mtg'
+import { NUMERIC_OPS, ftsMatch, orderClause, resolvedSort } from './common'
+import type {
+  CardSearchEngine,
+  CardSearchResult,
+  NumericFilter,
+  SearchOptions,
+  SearchParams,
+} from './types'
 
 // ============================================================
 // RECHERCHE MAGIC — une ligne par carte logique (mtg_oracle), montrée
-// avec son impression par défaut. Texte via FTS5 (nom ou texte de règles),
-// filtres sur couleurs, types, valeur de mana, légalité dans un format.
+// avec son impression par défaut (avec un filtre d'extension ou de rareté :
+// une impression de cette extension / de cette rareté). Texte via FTS5 (nom
+// ou texte de règles), filtres sur couleurs, types, valeur de mana ;
+// filtres communs : extension, rareté, légale dans un format ; tri.
 // ============================================================
 
 export interface MtgFilters {
@@ -12,7 +22,6 @@ export interface MtgFilters {
   colorless?: boolean
   types?: string[] // 'Creature', 'Instant'… (OU)
   cmc?: NumericFilter
-  format?: string // légale dans ce format
 }
 
 export const MTG_TYPES = [
@@ -27,18 +36,16 @@ export const MTG_TYPES = [
   'Legendary',
 ]
 
-const NUMERIC_OPS = new Set(['=', '<', '>', '<=', '>='])
+export const MTG_RARITIES = ['common', 'uncommon', 'rare', 'mythic', 'special', 'bonus']
 
-// texte libre → requête FTS5 sûre : chaque mot entre guillemets, en préfixe
-// (« light bol » trouve Lightning Bolt ; apostrophes, virgules ignorées)
+// texte libre → requête FTS5 sûre (cf. search/common)
 export function ftsQuery(text: string, column: 'name' | 'oracle_text'): string | null {
-  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu)
-  if (!words?.length) return null
-  return words.map((w) => `${column} : "${w}"*`).join(' AND ')
+  return ftsMatch(text, column)
 }
 
 function buildQuery(p: SearchParams) {
   const f = (p.filters ?? {}) as MtgFilters
+  const common = p.common ?? {}
   const conditions: string[] = []
   const params: unknown[] = []
   let ftsJoin = ''
@@ -62,26 +69,67 @@ function buildQuery(p: SearchParams) {
     conditions.push(`o.cmc ${f.cmc.op} ?`)
     params.push(f.cmc.value)
   }
-  if (f.format) {
+  // impressions qui correspondent aux filtres d'extension / de rareté
+  const printConds: string[] = []
+  const printParams: unknown[] = []
+  if (common.set) {
+    printConds.push(`p.set_code = ?`)
+    printParams.push(common.set.toLowerCase())
+  }
+  if (common.rarity) {
+    printConds.push(`p.rarity = ?`)
+    printParams.push(common.rarity.toLowerCase())
+  }
+  if (printConds.length) {
+    conditions.push(`EXISTS (SELECT 1 FROM mtg_prints p WHERE p.oracle_id = o.oracle_id AND ${printConds.join(' AND ')})`)
+    params.push(...printParams)
+  }
+  if (common.format) {
     conditions.push(`NOT EXISTS (SELECT 1 FROM card_legality l
       WHERE l.card_id = o.oracle_id AND l.format = ? AND l.status IN ('banned', 'not_legal'))`)
-    params.push(f.format)
+    params.push(common.format)
   }
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
-  return { ftsJoin, where, params, ranked: !!match, exact: (p.query ?? '').trim() }
+  return {
+    ftsJoin,
+    where,
+    params,
+    ranked: !!match,
+    exact: (p.query ?? '').trim(),
+    printConds,
+    printParams,
+  }
 }
+
+// 1re sortie de la carte logique
+const FIRST_RELEASE = `(SELECT MIN(r.released_at) FROM mtg_prints r WHERE r.oracle_id = o.oracle_id)`
 
 async function search(p: SearchParams): Promise<CardSearchResult[]> {
   const db = (await useDatabase()).cards('mtg')
-  const { ftsJoin, where, params, ranked, exact } = buildQuery(p)
+  const { ftsJoin, where, params, ranked, exact, printConds, printParams } = buildQuery(p)
   // nom exact d'abord (« Lightning Bolt » avant « Lightning Bolt // … »)
-  const order = ranked
-    ? `(o.name = ? COLLATE NOCASE) DESC, mtg_oracle_fts.rank, o.name COLLATE NOCASE`
-    : `o.name COLLATE NOCASE`
+  const sort = resolvedSort(p, ranked)
+  const order = orderClause(sort, {
+    name: 'o.name',
+    released: FIRST_RELEASE,
+    rank: ranked ? 'mtg_oracle_fts.rank' : undefined,
+    exactFirst: ranked ? '(o.name = ? COLLATE NOCASE) DESC' : undefined,
+  })
+  // impression montrée : par défaut, ou la plus récente qui correspond aux filtres
+  const shown = printConds.length
+    ? `COALESCE((SELECT p.card_id FROM mtg_prints p WHERE p.oracle_id = o.oracle_id AND ${printConds.join(' AND ')}
+         ORDER BY (p.card_id = o.default_print) DESC, p.released_at DESC LIMIT 1), o.default_print)`
+    : 'o.default_print'
   const rows = await db.select<{ id: string; name: string }[]>(
-    `SELECT o.default_print AS id, o.name FROM mtg_oracle o ${ftsJoin} ${where}
+    `SELECT ${shown} AS id, o.name FROM mtg_oracle o ${ftsJoin} ${where}
      ORDER BY ${order} LIMIT ? OFFSET ?`,
-    [...params, ...(ranked ? [exact] : []), p.limit ?? 48, p.offset ?? 0]
+    [
+      ...(printConds.length ? printParams : []),
+      ...params,
+      ...(sort === 'relevance' && ranked ? [exact] : []),
+      p.limit ?? 48,
+      p.offset ?? 0,
+    ]
   )
   return rows.map((r) => ({ game: 'mtg', id: r.id, name: r.name, imageUrl: '' }))
 }
@@ -96,4 +144,22 @@ async function count(p: SearchParams): Promise<number> {
   return rows[0]?.n ?? 0
 }
 
-export const mtgSearchEngine: CardSearchEngine = { search, count }
+async function options(): Promise<SearchOptions> {
+  const db = (await useDatabase()).cards('mtg')
+  const sets = await db.select<{ code: string; name: string }[]>(
+    `SELECT set_code AS code, MIN(set_name) AS name FROM mtg_prints
+     GROUP BY set_code ORDER BY MAX(released_at) DESC, set_code`
+  )
+  const present = new Set(
+    (await db.select<{ rarity: string }[]>(`SELECT DISTINCT rarity FROM mtg_prints WHERE rarity IS NOT NULL`)).map(
+      (r) => r.rarity
+    )
+  )
+  return {
+    sets: sets.map((s) => ({ code: s.code, name: `${s.name} (${s.code.toUpperCase()})` })),
+    rarities: MTG_RARITIES.filter((r) => present.has(r)),
+    formats: mtgDeckEngine.rules.formats.filter((f) => f.id !== 'casual'),
+  }
+}
+
+export const mtgSearchEngine: CardSearchEngine = { search, count, options }

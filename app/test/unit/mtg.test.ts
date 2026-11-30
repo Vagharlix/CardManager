@@ -23,6 +23,7 @@ const share = await import('~/services/share')
 const { identifyCard, canScan } = await import('~/services/scan')
 const { extractCollectorRefs, collectorNumbers } = await import('~/services/scan/mtg')
 const { ftsQuery } = await import('~/services/search/mtg')
+const { searchOptions } = await import('~/services/search')
 
 const SAMPLE = readFileSync(new URL('./fixtures/scryfall-sample.jsonl', import.meta.url), 'utf8')
   .split('\n')
@@ -84,11 +85,35 @@ describe('recherche', () => {
       'Fire // Ice', // carte coupée : valeur de mana = somme des deux moitiés
       'Jace, the Mind Sculptor',
     ])
-    const legacy = names(await searchCards('mtg', { filters: { format: 'legacy' }, limit: 100 }))
+    const legacy = names(await searchCards('mtg', { common: { format: 'legacy' }, limit: 100 }))
     expect(legacy).not.toContain('Black Lotus') // bannie
     expect(legacy).not.toContain('Goblin') // jeton : pas légal
     expect(legacy).toContain('Brainstorm')
     expect(await countCards('mtg', { filters: { colorless: true, types: ['Land'] } })).toBe(2) // Forest, Snow-Covered Island
+  })
+
+  it('filtres communs : extension et rareté montrent l’impression qui correspond ; tri ; options', async () => {
+    const sameSet = SAMPLE.find((c) => c.name === 'Lightning Bolt' && c.set === 'ptc')!.id
+    const inPtc = await searchCards('mtg', { common: { set: 'PTC' } })
+    expect(names(inPtc)).toEqual(['Lightning Bolt'])
+    expect(inPtc[0]!.id).toBe(sameSet)
+    const mythic = await searchCards('mtg', { common: { rarity: 'mythic' }, limit: 100 })
+    expect(names(mythic)).toContain('Delver of Secrets // Insectile Aberration')
+    expect(mythic.find((r) => r.name.startsWith('Delver'))!.id).toBe(
+      SAMPLE.find((c) => c.name.startsWith('Delver') && c.set === 'v17')!.id
+    )
+    // plus anciennes d'abord : 1re sortie de la carte (Dark Ritual, 1993, avant Ponder, 2008)
+    const oldest = names(await searchCards('mtg', { sort: 'oldest', limit: 200 }))
+    expect(oldest.indexOf('Dark Ritual')).toBeLessThan(oldest.indexOf('Ponder'))
+    const newest = names(await searchCards('mtg', { sort: 'newest', limit: 200 }))
+    expect(newest.indexOf('Ponder')).toBeLessThan(newest.indexOf('Dark Ritual'))
+    const o = await searchOptions('mtg')
+    expect(o.sets.map((s) => s.code)).toContain('ptc')
+    expect(o.sets[0]!.code).toBe(
+      [...SAMPLE].sort((a, b) => (b.released_at ?? '').localeCompare(a.released_at ?? ''))[0]!.set
+    )
+    expect(o.rarities).toEqual(['common', 'uncommon', 'rare', 'mythic', 'special'])
+    expect(o.formats.map((f) => f.id)).not.toContain('casual')
   })
 
   it('requête plein texte sûre', () => {

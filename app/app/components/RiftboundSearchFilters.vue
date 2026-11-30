@@ -62,51 +62,17 @@
         </div>
       </template>
 
-      <template #set-body>
-        <div class="space-y-3 pb-2">
-          <div>
-            <p class="text-sm text-muted mb-1">Set</p>
-            <USelect
-              id="rb-set-filter"
-              v-model="local.set"
-              :items="setItems"
-              placeholder="Any set"
-              size="sm"
-              class="w-full"
-            >
-              <template #item="{ item }">
-                <span :data-select-value="item.value">{{ item.label }}</span>
-              </template>
-            </USelect>
-          </div>
-          <div>
-            <p class="text-sm text-muted mb-1">Legal in</p>
-            <USelect
-              id="rb-format-filter"
-              v-model="local.format"
-              :items="formatItems"
-              placeholder="Any format"
-              size="sm"
-              class="w-full"
-            >
-              <template #item="{ item }">
-                <span :data-select-value="item.value">{{ item.label }}</span>
-              </template>
-            </USelect>
-          </div>
-        </div>
-      </template>
     </UAccordion>
   </div>
 </template>
 
 <script setup lang="ts">
-import { RB_SUPERTYPES, riftboundSets, type RiftboundFilters } from '~/services/search/riftbound'
+import { RB_SUPERTYPES, type RiftboundFilters } from '~/services/search/riftbound'
 import { RB_DOMAINS, RB_TYPES } from '~/services/riftboundData/import'
-import { riftboundDeckEngine } from '~/services/deck/riftbound'
 
 // ============================================================
-// Filtres de recherche Riftbound (panneau branché par utils/gameUi.ts).
+// Filtres de recherche Riftbound (panneau branché par utils/gameUi.ts) ;
+// extension, rareté, format et tri : panneau commun (CommonSearchFilters).
 // ============================================================
 
 const props = defineProps<{ modelValue: RiftboundFilters }>()
@@ -119,19 +85,8 @@ const DOMAIN_ITEMS = [...RB_DOMAINS, 'Colorless']
 const sections = [
   { label: 'Domains', value: 'domains', slot: 'domains' },
   { label: 'Type & stats', value: 'type', slot: 'type' },
-  { label: 'Set & legality', value: 'set', slot: 'set' },
 ]
 const supertypeItems = RB_SUPERTYPES.map((s) => ({ label: s, value: s }))
-const formatItems = riftboundDeckEngine.rules.formats
-  .filter((f) => f.id !== 'casual')
-  .map((f) => ({ label: f.label, value: f.id }))
-const setItems = ref<{ label: string; value: string }[]>([])
-onMounted(async () => {
-  setItems.value = (await riftboundSets().catch(() => [])).map((s) => ({
-    label: `${s.name} (${s.code.toUpperCase()})`,
-    value: s.code,
-  }))
-})
 
 function selected(d: string): boolean {
   return d === 'Colorless' ? !!local.colorless : !!local.domains?.includes(d)

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createTestDatabases, type TestDatabases } from './helpers/testDb'
-import { ygoCard } from './helpers/ygoCards'
+import { printing, rarities, ygoCard } from './helpers/ygoCards'
 
 // ============================================================
 // recherche YGO — texte (FTS5), filtres, pagination ; search() et
@@ -13,7 +13,9 @@ vi.mock('~/composables/useDatabase', () => ({
   resetDatabaseInstance: () => {},
 }))
 
-const { searchCards, countCards, getYgoFilterOptions } = await import('~/services/search')
+const { searchCards, countCards, getYgoFilterOptions, searchOptions } = await import(
+  '~/services/search'
+)
 
 let dbs: TestDatabases
 
@@ -192,5 +194,68 @@ describe('options de filtres', () => {
     expect(o.monsterTypes).toEqual(expect.arrayContaining(['Normal', 'Effect', 'Xyz', 'Link']))
     expect(o.monsterTypes).not.toContain('Synchro') // absent des données
     expect(o.spellTrapTypes).toContain('Normal')
+  })
+})
+
+describe('commun à tous les jeux', () => {
+  const date = (id: string, d: string) =>
+    dbs.ygo.raw.prepare(`UPDATE ygo_details SET released_at = ? WHERE card_id = ?`).run(d, id)
+
+  it('une ligne par carte logique : l’artwork alternatif n’est pas un résultat de plus', async () => {
+    ygoCard(dbs, { id: '36996508', name: 'Dark Magician', type: 'Normal Monster', alias: '46986414' })
+    expect(await names({ query: 'dark magician' })).toEqual(['Dark Magician', 'Dark Magician Girl'])
+    expect(await countCards('ygo', { query: 'dark magician' })).toBe(2)
+    // l'artwork alternatif compte pour les filtres d'impression de la carte
+    printing(dbs, 'MVP1-EN001', '36996508', 'The Dark Side of Dimensions', 'Ultra Rare')
+    expect(await names({ common: { set: 'The Dark Side of Dimensions' } })).toEqual(['Dark Magician'])
+  })
+
+  it('texte jamais refusé par FTS (guillemets, tirets, opérateurs), nom exact en tête', async () => {
+    for (const q of ['"dark', 'blue-eyes', 'dark AND', 'NEAR(', '*', ':)'])
+      await expect(searchCards('ygo', { query: q })).resolves.toBeInstanceOf(Array)
+    expect(await names({ query: 'blue-eyes' })).toEqual(['Blue-Eyes White Dragon'])
+    expect((await names({ query: 'Dark Magician' }))[0]).toBe('Dark Magician')
+  })
+
+  it('extension, rareté (toutes celles du code), format (banlist)', async () => {
+    printing(dbs, 'LOB-EN005', '46986414', 'Legend of Blue Eyes White Dragon', 'Ultra Rare')
+    printing(dbs, 'LOB-EN001', '89631139', 'Legend of Blue Eyes White Dragon', 'Ultra Rare')
+    printing(dbs, 'SDY-006', '46986414', 'Starter Deck: Yugi', 'Common')
+    rarities(dbs, 'LOB-EN001', 'Ultra Rare', 'Secret Rare')
+    expect((await names({ common: { set: 'Legend of Blue Eyes White Dragon' } })).sort()).toEqual([
+      'Blue-Eyes White Dragon',
+      'Dark Magician',
+    ])
+    expect(await names({ common: { rarity: 'Secret Rare' } })).toEqual(['Blue-Eyes White Dragon'])
+    expect(await names({ common: { rarity: 'Common' } })).toEqual(['Dark Magician'])
+    // légale en TCG : sans les interdites (Pot of Greed), limitées comprises
+    const tcg = await names({ common: { format: 'tcg' }, limit: 100 })
+    expect(tcg).not.toContain('Pot of Greed')
+    expect(tcg).toContain('Mirror Force')
+    expect(await countCards('ygo', { common: { format: 'tcg' } })).toBe(tcg.length)
+  })
+
+  it('tri : plus récentes / plus anciennes (sans date à la fin), nom', async () => {
+    date('46986414', '2002-03-08')
+    date('89631139', '2002-03-01')
+    date('1861629', '2017-11-16')
+    expect((await names({ sort: 'newest', limit: 3 }))).toEqual([
+      'Decode Talker',
+      'Dark Magician',
+      'Blue-Eyes White Dragon',
+    ])
+    expect((await names({ sort: 'oldest', limit: 2 }))).toEqual(['Blue-Eyes White Dragon', 'Dark Magician'])
+    const byName = await names({ query: 'dark', sort: 'name' })
+    expect(byName).toEqual(['Dark Magician', 'Dark Magician Girl'])
+  })
+
+  it('options : extensions, raretés (ordre de rareté), formats du moteur de deck', async () => {
+    printing(dbs, 'LOB-EN005', '46986414', 'Legend of Blue Eyes White Dragon', 'Ultra Rare')
+    printing(dbs, 'SDY-006', '46986414', 'Starter Deck: Yugi', 'Common')
+    rarities(dbs, 'LOB-EN005', 'Ultra Rare', 'Secret Rare')
+    const o = await searchOptions('ygo')
+    expect(o.sets.map((s) => s.name)).toEqual(['Legend of Blue Eyes White Dragon', 'Starter Deck: Yugi'])
+    expect(o.rarities).toEqual(['Common', 'Ultra Rare', 'Secret Rare'])
+    expect(o.formats.map((f) => f.id)).toEqual(['tcg', 'ocg'])
   })
 })
