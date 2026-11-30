@@ -1,3 +1,4 @@
+import { invoke } from '@tauri-apps/api/core'
 import Database from '@tauri-apps/plugin-sql'
 import { activateUserWrites, noteUserWrite, UNCOUNTED } from '~/utils/userWrites'
 import { DB_NAMES, cardDbName } from '~/utils/db-names'
@@ -29,15 +30,23 @@ export interface DatabaseInstances {
   cards(game: string): Database
 }
 
-// Une requête à la fois par base. tauri-plugin-sql ouvre une connexion de
-// plus dès que deux requêtes partent en même temps (jusqu'à 10) et prête
-// les connexions libres à tour de rôle (file FIFO de sqlx) : les commandes
-// d'une transaction (BEGIN … COMMIT, synchro, sauvegarde, imports de cartes)
-// tombaient alors sur des connexions différentes → « cannot start a
-// transaction within a transaction », « database is locked », « cannot
-// commit - no transaction is active ». En sérialisant, le pool garde une
-// seule connexion. SQLite n'écrit de toute façon qu'une chose à la fois ;
-// le coût est négligeable devant l'aller-retour WebView → Rust.
+// Une seule connexion par base, une requête à la fois.
+// tauri-plugin-sql ouvre chaque base avec un pool de jusqu'à 10 connexions
+// qu'il prête à tour de rôle (file FIFO de sqlx) : les commandes d'une
+// transaction (BEGIN … COMMIT : synchro, sauvegarde, imports de cartes)
+// tombaient sur des connexions différentes → « cannot start a transaction
+// within a transaction », « database is locked » (code 5), « cannot commit
+// - no transaction is active ». Deux remèdes, tous deux nécessaires :
+//  - Rust (src-tauri/src/db_pool.rs) : juste après le `load`, le pool de la
+//    base est remplacé par un pool d'UNE connexion (singleConnection). Envoyer
+//    les requêtes l'une après l'autre ne suffisait pas : sqlx rend la
+//    connexion au pool un peu après la réponse, et une requête arrivée avant
+//    en ouvrait une autre (bug réel, v1.0.0 : installation de Lorcana /
+//    Pokémon sur téléphone ; E2E db-connection) ;
+//  - ici : une requête à la fois, dans l'ordre d'appel (sans délai
+//    d'attente, contrairement au pool). SQLite n'écrit de toute façon
+//    qu'une chose à la fois ; le coût est négligeable devant l'aller-retour
+//    WebView → Rust.
 // Une requête lancée par ailleurs pendant une transaction passe sur la même
 // connexion, donc dans la transaction (lectures : voient l'état en cours).
 //
@@ -68,6 +77,15 @@ function serialized(db: Database, onWrite?: () => void): Database {
   return wrap(true)
 }
 
+// cf. src-tauri/src/db_pool.rs (sans effet si c'est déjà fait). Échec :
+// signalé, la base reste utilisable avec le pool du plugin.
+async function singleConnection(db: Database): Promise<void> {
+  try {
+    await invoke('db_single_connection', { db: db.path })
+  } catch (e) {
+    console.error(`db_single_connection ${db.path}:`, e)
+  }
+}
 
 let instance: DatabaseInstances | null = null
 let initPromise: Promise<DatabaseInstances> | null = null
@@ -78,6 +96,8 @@ async function initDatabases(): Promise<DatabaseInstances> {
     Database.load(DB_NAMES.user),
     ...games.map((g) => Database.load(cardDbName(g.cardDb))),
   ])
+  // avant la première requête (migrations faites par le load)
+  await Promise.all([rawUser, ...rawCards].map(singleConnection))
   const user = serialized(rawUser, noteUserWrite)
   activateUserWrites()
   const cardDbs = rawCards.map((db) => serialized(db)) // écritures non comptées

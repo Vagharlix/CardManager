@@ -151,6 +151,44 @@ export default defineNuxtPlugin(() => {
     return { stats, again }
   }
 
+  // une connexion par base (src-tauri/src/db_pool.rs) : des requêtes
+  // envoyées l'une après l'autre sur une base de cartes pendant que d'autres
+  // bases travaillent (comme les pages pendant une installation) restent sur
+  // la même connexion — une table TEMP n'existe que dans celle qui l'a créée —
+  // et une transaction écrite requête par requête tient jusqu'au bout (sinon
+  // « database is locked » au bout de 5 s, comme sur le téléphone en v1.0.0)
+  ;(window as any).__dbConnectionProbe = async (n = 3000) => {
+    const dbs = await useDatabase()
+    const db = dbs.cards('lorcana')
+    let stop = false
+    const noise = [dbs.user, dbs.cards('ygo'), dbs.cards('mtg')].map(async (other) => {
+      while (!stop) await other.select('SELECT count(*) FROM sqlite_master').catch(() => {})
+    })
+    try {
+      await db.execute('CREATE TEMP TABLE IF NOT EXISTS conn_probe (x)')
+      let switches = 0
+      for (let i = 0; i < n; i++)
+        await db.execute('INSERT INTO temp.conn_probe (x) VALUES (?)', [i]).catch(() => switches++)
+      await db.execute('DROP TABLE IF EXISTS temp.conn_probe').catch(() => {})
+
+      await db.execute('CREATE TABLE IF NOT EXISTS tx_probe (x)')
+      let error: string | null = null
+      await db.execute('BEGIN TRANSACTION')
+      try {
+        for (let i = 0; i < n / 3; i++) await db.execute('INSERT INTO tx_probe (x) VALUES (?)', [i])
+      } catch (e) {
+        error = String(e)
+      }
+      await db.execute('ROLLBACK').catch(() => {})
+      const left = await db.select<{ n: number }[]>('SELECT count(*) AS n FROM tx_probe')
+      await db.execute('DROP TABLE IF EXISTS tx_probe').catch(() => {})
+      return { switches, error, left: left[0]?.n ?? -1 }
+    } finally {
+      stop = true
+      await Promise.all(noise)
+    }
+  }
+
   // expose to the WebView global so WebdriverIO can call it via execute()
   ;(window as unknown as { __resetTestDb: () => Promise<void> }).__resetTestDb = resetTestDb
 })
