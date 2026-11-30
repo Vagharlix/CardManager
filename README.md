@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="src-tauri/icons/128x128@2x.png" width="128" alt="Card Manager logo: a fan of three cards on a periwinkle disc">
+  <img src="src-tauri/icons/128x128@2x.png" width="128" alt="Card Manager logo: a fan of three cards on a violet disc">
 </p>
 
 <h1 align="center">Card Manager</h1>
 
 <p align="center">
-  <b>Your trading card collection on your computer and phone: Yu-Gi-Oh!, Magic: The Gathering, Riftbound, Disney Lorcana and Pokémon.</b><br>
+  <b>Your trading card collection on your computer and phone: Yu-Gi-Oh!, Magic: The Gathering, Riftbound, Disney Lorcana and Pokemon.</b><br>
   Know where every card is stored, build decks that follow each game's rules, scan cards with your phone, see what your collection is worth and share it with friends. No account needed.
 </p>
 
@@ -50,10 +50,10 @@ To update, install the new version over the old one: your collection stays.
   <img src="docs/assets/games-mtg.jpg" width="160" alt="Magic: The Gathering cards in the search">
   <img src="docs/assets/games-riftbound.jpg" width="160" alt="Riftbound cards in the search">
   <img src="docs/assets/games-lorcana.jpg" width="160" alt="Disney Lorcana cards in the search">
-  <img src="docs/assets/games-pokemon.jpg" width="160" alt="Pokémon cards in the search">
+  <img src="docs/assets/games-pokemon.jpg" width="160" alt="Pokemon cards in the search">
 </p>
 
-Yu-Gi-Oh!, Magic: The Gathering, Riftbound, Disney Lorcana and the Pokémon TCG. Each game has its own card database, search filters, deck rules and scanner; everything else works the same way for all of them. Pick the games you play in *Settings → Games*, the others stay out of the way.
+Yu-Gi-Oh!, Magic: The Gathering, Riftbound, Disney Lorcana and the Pokemon TCG. Each game has its own card database, search filters, deck rules and scanner; everything else works the same way for all of them. Pick the games you play in *Settings → Games*, the others stay out of the way.
 
 Card data is downloaded once from free public sources and kept up to date in the background.
 
@@ -75,7 +75,7 @@ Binders with real pages and pockets, deck boxes and bulk boxes. Every copy knows
   <img src="docs/assets/deck.jpg" width="900" alt="A 40-card Yu-Gi-Oh! deck with a warning for a card forbidden in the TCG format">
 </p>
 
-Each game's deck rules are checked while you build: deck size and zones, copies per card, banlists and formats, Magic Commander and color identity, Riftbound legends and champions, the two inks of Disney Lorcana, ACE SPEC and Radiant cards in Pokémon. When the deck is ready, *Store* moves the copies you own into a deck box and tells you what is missing.
+Each game's deck rules are checked while you build: deck size and zones, copies per card, banlists and formats, Magic Commander and color identity, Riftbound legends and champions, the two inks of Disney Lorcana, ACE SPEC and Radiant cards in Pokemon. When the deck is ready, *Store* moves the copies you own into a deck box and tells you what is missing.
 
 ### Scan your cards
 
@@ -185,7 +185,7 @@ Everything is stored on your device. To use it on another one, either turn on th
 <details>
 <summary><b>Where do the cards and prices come from?</b></summary>
 
-From free public databases: YGOPRODeck (Yu-Gi-Oh!), Scryfall (Magic), RiftHunt (Riftbound), Lorcast (Disney Lorcana) and TCGdex (Pokémon). Prices are those of Cardmarket and TCGplayer, as provided by these sources.
+From free public databases: YGOPRODeck (Yu-Gi-Oh!), Scryfall (Magic), RiftHunt (Riftbound), Lorcast (Disney Lorcana) and TCGdex (Pokemon). Prices are those of Cardmarket and TCGplayer, as provided by these sources.
 </details>
 
 <details>
@@ -220,4 +220,4 @@ The logo is AI-generated. If you are an artist and want to contribute to open so
 
 ---
 
-<sub>For personal use. Card Manager is an unofficial fan project, not affiliated with, sponsored or endorsed by Konami, Wizards of the Coast, Riot Games, Disney, Ravensburger, Nintendo, Creatures, GAME FREAK or The Pokémon Company. Yu-Gi-Oh! is a trademark of Konami. Magic: The Gathering is a trademark of Wizards of the Coast LLC. Riftbound is a trademark of Riot Games. Disney Lorcana is a trademark of Disney and Ravensburger. Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Card images belong to their owners.</sub>
+<sub>For personal use. Card Manager is an unofficial fan project, not affiliated with, sponsored or endorsed by Konami, Wizards of the Coast, Riot Games, Disney, Ravensburger, Nintendo, Creatures, GAME FREAK or The Pokemon Company. Yu-Gi-Oh! is a trademark of Konami. Magic: The Gathering is a trademark of Wizards of the Coast LLC. Riftbound is a trademark of Riot Games. Disney Lorcana is a trademark of Disney and Ravensburger. Pokemon is a trademark of Nintendo, Creatures and GAME FREAK. Card images belong to their owners.</sub>

@@ -2,9 +2,9 @@
      du centre sont visibles (2/3), dessin agrandi comme celui de Card Studio. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <g transform="translate(512 512) scale(0.7833) translate(-512 -512)">
-    <circle cx="512" cy="512" r="392" fill="#7d8cf0"/>
-    <g transform="rotate(-17 443 532)"><rect x="249" y="259" width="388" height="546" rx="32" fill="#dfe3fb" stroke="#7d8cf0" stroke-width="22" paint-order="stroke"/></g>
-    <g transform="rotate(15 589 530)"><rect x="395" y="257" width="388" height="546" rx="32" fill="#dfe3fb" stroke="#7d8cf0" stroke-width="22" paint-order="stroke"/></g>
-    <g transform="rotate(-9 513 502)"><rect x="319" y="229" width="388" height="546" rx="32" fill="#ffffff" stroke="#7d8cf0" stroke-width="22" paint-order="stroke"/><rect x="373" y="287" width="280" height="214" rx="16" fill="#7d8cf0"/><rect x="379" y="555" width="276" height="32" rx="16" fill="#c7cdf7"/><rect x="385" y="627" width="192" height="32" rx="16" fill="#c7cdf7"/></g>
+    <circle cx="512" cy="512" r="392" fill="#9a78f0"/>
+    <g transform="rotate(-17 443 532)"><rect x="249" y="259" width="388" height="546" rx="32" fill="#e6defb" stroke="#9a78f0" stroke-width="22" paint-order="stroke"/></g>
+    <g transform="rotate(15 589 530)"><rect x="395" y="257" width="388" height="546" rx="32" fill="#e6defb" stroke="#9a78f0" stroke-width="22" paint-order="stroke"/></g>
+    <g transform="rotate(-9 513 502)"><rect x="319" y="229" width="388" height="546" rx="32" fill="#ffffff" stroke="#9a78f0" stroke-width="22" paint-order="stroke"/><rect x="373" y="287" width="280" height="214" rx="16" fill="#9a78f0"/><rect x="379" y="555" width="276" height="32" rx="16" fill="#d4c5f9"/><rect x="385" y="627" width="192" height="32" rx="16" fill="#d4c5f9"/></g>
   </g>
 </svg>
