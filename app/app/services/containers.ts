@@ -1,4 +1,5 @@
 import { useDatabase } from '~/composables/useDatabase'
+import { valuesByGroup } from '~/services/prices'
 import { cardMetaOf } from '~/services/card/meta'
 
 // ============================================================
@@ -408,12 +409,15 @@ export interface UnrangedEntry {
   collectionId: string
   cardId: string
   unranged: number
+  printingId?: string | null
+  rarity?: string | null
+  foil?: boolean
 }
 
 export async function listUnranged(game: string): Promise<UnrangedEntry[]> {
   const { user } = await useDatabase()
   const rows = await user.select<any[]>(
-    `SELECT c.id AS collection_id, c.card_id,
+    `SELECT c.id AS collection_id, c.card_id, c.printing_id, c.rarity, c.foil,
             (c.quantity - COALESCE(assigned.qty, 0)) AS unranged
      FROM collection c
      LEFT JOIN (${ASSIGNED_SUBQUERY}) assigned ON assigned.collection_id = c.id
@@ -425,6 +429,9 @@ export async function listUnranged(game: string): Promise<UnrangedEntry[]> {
     collectionId: r.collection_id,
     cardId: r.card_id,
     unranged: r.unranged,
+    printingId: r.printing_id ?? null,
+    rarity: r.rarity ?? null,
+    foil: !!r.foil,
   }))
 }
 
@@ -455,6 +462,19 @@ export async function listUnrangedCards(game: string): Promise<ContainerCard[]> 
     const currentMax = qtyByCard.get(g.displayId) ?? 0
     if (qty > currentMax) g.displayId = cardId
   }
+
+  const values = await valuesByGroup(
+    game,
+    entries.map((e) => ({
+      group: metaById.get(e.cardId)?.root ?? e.cardId,
+      cardId: e.cardId,
+      printingId: e.printingId,
+      rarity: e.rarity,
+      foil: e.foil,
+      quantity: e.unranged,
+    }))
+  )
+  for (const g of groups.values()) g.value = values.byGroup.get(g.rootId) ?? null
 
   return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name))
 }
@@ -638,6 +658,7 @@ export interface ContainerCard {
   displayId: string // passcode for the thumbnail
   name: string
   totalQty: number
+  value?: number | null // valeur des exemplaires de la vue (null = aucun prix)
 }
 
 // a single occupied slot in a binder (positional)
@@ -650,6 +671,7 @@ export interface BinderSlotCard {
   page: number
   row: number
   col: number
+  value?: number | null // prix de l'exemplaire (null = inconnu)
 }
 
 // all occupied slots of a binder, with card name (for the grid view)
@@ -660,9 +682,20 @@ export async function listBinderSlots(
   const { user } = await useDatabase()
 
   const slots = await user.select<
-    { id: string; collection_id: string; card_id: string; page: number; row: number; col: number }[]
+    {
+      id: string
+      collection_id: string
+      card_id: string
+      page: number
+      row: number
+      col: number
+      printing_id: string | null
+      rarity: string | null
+      foil: number
+    }[]
   >(
-    `SELECT bs.id, bs.collection_id, c.card_id, bs.page, bs.row, bs.col
+    `SELECT bs.id, bs.collection_id, c.card_id, bs.page, bs.row, bs.col,
+            c.printing_id, c.rarity, c.foil
      FROM binder_slots bs
      JOIN collection c ON c.id = bs.collection_id AND c.deleted_at IS NULL
      WHERE bs.container_id = ? AND c.game = ?
@@ -676,6 +709,18 @@ export async function listBinderSlots(
     slots.map((s) => s.card_id)
   )
 
+  const values = await valuesByGroup(
+    game,
+    slots.map((s) => ({
+      group: s.id,
+      cardId: s.card_id,
+      printingId: s.printing_id,
+      rarity: s.rarity,
+      foil: !!s.foil,
+      quantity: 1,
+    }))
+  )
+
   return slots.map((s) => ({
     slotId: s.id,
     collectionId: s.collection_id,
@@ -685,6 +730,7 @@ export async function listBinderSlots(
     page: s.page,
     row: s.row,
     col: s.col,
+    value: values.byGroup.get(s.id) ?? null,
   }))
 }
 
@@ -770,8 +816,18 @@ export async function listContainerCards(
   // resolve each collection_id → its card_id + quantity in this container
   const collIds = assignments.map((a) => a.collection_id)
   const ph = collIds.map(() => '?').join(', ')
-  const collRows = await user.select<{ id: string; card_id: string; game: string }[]>(
-    `SELECT id, card_id, game FROM collection WHERE id IN (${ph}) AND deleted_at IS NULL`,
+  const collRows = await user.select<
+    {
+      id: string
+      card_id: string
+      game: string
+      printing_id: string | null
+      rarity: string | null
+      foil: number
+    }[]
+  >(
+    `SELECT id, card_id, game, printing_id, rarity, foil FROM collection
+     WHERE id IN (${ph}) AND deleted_at IS NULL`,
     collIds
   )
   const collById = new Map(collRows.map((c) => [c.id, c]))
@@ -803,6 +859,23 @@ export async function listContainerCards(
     const currentMax = qtyByCard.get(g.displayId) ?? 0
     if (qty > currentMax) g.displayId = cardId
   }
+
+  const priced = assignments.flatMap((a) => {
+    const coll = collById.get(a.collection_id)
+    if (!coll || coll.game !== game) return []
+    return [
+      {
+        group: metaById.get(coll.card_id)?.root ?? coll.card_id,
+        cardId: coll.card_id,
+        printingId: coll.printing_id,
+        rarity: coll.rarity,
+        foil: !!coll.foil,
+        quantity: a.qty,
+      },
+    ]
+  })
+  const values = await valuesByGroup(game, priced)
+  for (const g of groups.values()) g.value = values.byGroup.get(g.rootId) ?? null
 
   return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name))
 }

@@ -43,6 +43,7 @@ import {
 import { gameDefOrNull } from '~/services/game'
 import { getGlobalSettings } from '~/services/settings'
 import { pruneImageCache } from '~/services/imageCache'
+import { refreshPrices } from '~/services/prices'
 import { FOREGROUND_DELAY_MS } from '~/composables/useDeviceSync'
 
 const { isMobile } = useResponsive()
@@ -75,6 +76,9 @@ async function runSync() {
   const current = game.value
   try {
     await syncCardData(current, { auto: true })
+    // prix : relus quand ils ont l'âge prévu par la source (silencieux : en
+    // cas d'échec, les prix gardés restent affichés)
+    void refreshPrices(current).catch(() => {})
   } catch (e) {
     // en arrière-plan : on le signale ; « Retry » tout de suite, sinon au
     // prochain lancement (ou Réglages → Check for updates)

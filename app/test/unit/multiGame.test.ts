@@ -310,6 +310,7 @@ const MTG_FILES = new Set([
   'services/scan/mtg.ts',
   'services/mtgData/import.ts',
   'services/mtgData/sync.ts',
+  'services/mtgData/rulings.ts',
   'components/MtgSearchFilters.vue',
   'utils/gameUi.ts',
   'plugins/test-reset.client.ts', // helpers E2E (import d'un échantillon)

@@ -87,9 +87,14 @@ pub fn prune(dir: &Path, limit: u64) -> io::Result<u64> {
 /// chiffres, `-` et `_` seulement, 1 à 64 caractères. Empêche de sortir du
 /// dossier du cache (`..`, `/`, `\\`).
 pub fn is_safe_name(s: &str) -> bool {
+    // le point est permis à l'intérieur (ids Pokémon « sv03.5-025 »), jamais
+    // en tête, en fin ni doublé : pas de « .. », pas de fichier caché
     !s.is_empty()
         && s.len() <= 64
-        && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+        && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.')
+        && !s.starts_with('.')
+        && !s.ends_with('.')
+        && !s.contains("..")
 }
 
 /// Marque un fichier comme récemment utilisé (best-effort).
@@ -177,7 +182,10 @@ mod tests {
         assert!(!is_safe_name("../etc"));
         assert!(!is_safe_name("a/b"));
         assert!(!is_safe_name("a\\b"));
-        assert!(!is_safe_name("a.jpg"));
+        assert!(is_safe_name("sv03.5-025"));
+        assert!(!is_safe_name(".hidden"));
+        assert!(!is_safe_name("a."));
+        assert!(!is_safe_name("a..b"));
         assert!(!is_safe_name(&"x".repeat(65)));
     }
 
@@ -257,7 +265,11 @@ mod tests {
         assert_eq!(parse_image_path("/ygo/small/1/2"), None);
         assert_eq!(parse_image_path("/ygo/small/..%2F..%2Fetc"), None);
         assert_eq!(parse_image_path("/ygo/..%2Fsmall/1"), None);
-        assert_eq!(parse_image_path("/ygo/small/a.jpg"), None);
+        assert_eq!(
+            parse_image_path("/pokemon%2Fsmall%2Fsv03.5-025"),
+            ok("pokemon", "small", "sv03.5-025")
+        );
+        assert_eq!(parse_image_path("/ygo/small/.hidden"), None);
         assert_eq!(parse_image_path("/ygo/small/%zz"), None);
         assert_eq!(parse_image_path("/ygo/small/%2"), None);
         assert_eq!(parse_image_path(""), None);

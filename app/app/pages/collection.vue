@@ -67,7 +67,7 @@
           />
           <div class="min-w-0">
             <p class="font-semibold truncate">{{ currentTitle }}</p>
-            <p class="text-xs text-muted">{{ countLabel }}</p>
+            <p class="text-xs text-muted" :data-view-value="viewValue.toFixed(2)">{{ countLabel }}</p>
           </div>
         </div>
 
@@ -78,7 +78,7 @@
         >
           <div v-if="!isMobile">
             <h2 class="font-medium">{{ currentTitle }}</h2>
-            <p class="text-xs text-muted">{{ countLabel }}</p>
+            <p class="text-xs text-muted" :data-view-value="viewValue.toFixed(2)">{{ countLabel }}</p>
           </div>
           <div class="flex-1" />
 
@@ -235,6 +235,7 @@
                 :name="c.name"
                 :total-qty="c.totalQty"
                 :trade-qty="c.tradeQty"
+                :value="priceLabel(c.value)"
                 :select-mode="selectMode"
                 :selected="selectedCards.has(c.displayId)"
                 :removable="!isVirtual"
@@ -263,6 +264,7 @@
                 :name="c.name"
                 :total-qty="c.totalQty"
                 :trade-qty="c.tradeQty"
+                :value="priceLabel(c.value)"
                 :select-mode="false"
                 :selected="false"
                 :removable="!isVirtual"
@@ -347,6 +349,7 @@ import {
   type BinderSlotCard,
 } from '~/services/containers'
 import { listCollectionCards, collectionTotal, type CollectionSort } from '~/services/collection'
+import { displayCurrency, formatPrice, pricesVersion } from '~/services/prices'
 import { canScan } from '~/services/scan'
 
 // jeu affiché (la page est remontée quand il change, cf. app.vue)
@@ -397,6 +400,7 @@ const sortItems = [
   { label: 'Name', value: 'name' },
   { label: 'Quantity', value: 'quantity' },
   { label: 'Recently added', value: 'recent' },
+  { label: 'Value', value: 'value' },
 ]
 const binderSlots = shallowRef<BinderSlotCard[]>([])
 
@@ -442,11 +446,21 @@ const binderLayout = computed(() => ({
 
 const totalQty = computed(() => cards.value.reduce((s, c) => s + c.totalQty, 0))
 
-const countLabel = computed(() =>
-  isBinder.value
+// valeur de la vue (prix connus), dans la devise choisie (ou celle du jeu)
+const settings = useSettings()
+const currency = computed(() => displayCurrency(GAME, settings.global.priceCurrency))
+function priceLabel(v: number | null | undefined): string | null {
+  return v ? formatPrice(v, currency.value) : null
+}
+const viewValue = computed(() =>
+  (isBinder.value ? binderSlots.value : cards.value).reduce((s, c) => s + (c.value ?? 0), 0)
+)
+const countLabel = computed(() => {
+  const base = isBinder.value
     ? `${binderSlots.value.length} cards placed`
     : `${cards.value.length} distinct cards · ${totalQty.value} in total`
-)
+  return viewValue.value > 0 ? `${base} · ${priceLabel(viewValue.value)}` : base
+})
 const subtitle = computed(() => `${collectionCount.value} cards in total`)
 
 const currentTitle = computed(() => {
@@ -679,6 +693,9 @@ watchDebounced(
   },
   { debounce: 250 }
 )
+
+// prix mis à jour en arrière-plan (ou autre devise) : valeurs relues
+watch([pricesVersion, () => settings.global.priceCurrency], () => loadContent())
 
 onMounted(reload)
 </script>

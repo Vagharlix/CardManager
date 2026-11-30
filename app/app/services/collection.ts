@@ -2,6 +2,7 @@ import { useDatabase } from '~/composables/useDatabase'
 import { getDefaultCondition, getDefaultLanguage } from '~/services/settings'
 import { ASSIGNED_SUBQUERY } from '~/services/containers'
 import { cardMetaOf } from '~/services/card/meta'
+import { valuesByGroup } from '~/services/prices'
 
 // ============================================================
 // COLLECTION SERVICE
@@ -273,9 +274,10 @@ export interface CollectionCard {
   tradeQty: number
   unrangedQty: number
   addedAt: string // ajout le plus récent (ISO)
+  value: number | null // valeur de tous les exemplaires (null = aucun prix connu)
 }
 
-export type CollectionSort = 'name' | 'quantity' | 'recent'
+export type CollectionSort = 'name' | 'quantity' | 'recent' | 'value'
 
 export interface CollectionQuery {
   search?: string
@@ -290,9 +292,19 @@ export async function listCollectionCards(
   const { user } = await useDatabase()
 
   const entries = await user.select<
-    { card_id: string; quantity: number; trade_qty: number; assigned: number; created_at: string }[]
+    {
+      card_id: string
+      quantity: number
+      trade_qty: number
+      assigned: number
+      created_at: string
+      printing_id: string | null
+      rarity: string | null
+      foil: number
+    }[]
   >(
-    `SELECT c.card_id, c.quantity, c.trade_qty, COALESCE(a.qty, 0) AS assigned, c.created_at
+    `SELECT c.card_id, c.quantity, c.trade_qty, COALESCE(a.qty, 0) AS assigned, c.created_at,
+            c.printing_id, c.rarity, c.foil
      FROM collection c
      LEFT JOIN (${ASSIGNED_SUBQUERY}) a ON a.collection_id = c.id
      WHERE c.deleted_at IS NULL AND c.game = ?`,
@@ -322,6 +334,7 @@ export async function listCollectionCards(
         tradeQty: 0,
         unrangedQty: 0,
         addedAt: e.created_at,
+        value: null,
         qtyByPasscode: new Map(),
       }
       groups.set(root, g)
@@ -332,6 +345,20 @@ export async function listCollectionCards(
     if (e.created_at > g.addedAt) g.addedAt = e.created_at
     g.qtyByPasscode.set(e.card_id, (g.qtyByPasscode.get(e.card_id) ?? 0) + e.quantity)
   }
+
+  // valeur de chaque carte logique (prix de l'impression, de la rareté, foil)
+  const values = await valuesByGroup(
+    game,
+    entries.map((e) => ({
+      group: metaById.get(e.card_id)?.root ?? e.card_id,
+      cardId: e.card_id,
+      printingId: e.printing_id,
+      rarity: e.rarity,
+      foil: !!e.foil,
+      quantity: e.quantity,
+    }))
+  )
+  for (const g of groups.values()) g.value = values.byGroup.get(g.rootId) ?? null
 
   const search = q.search?.trim().toLowerCase()
   const cards: CollectionCard[] = []
@@ -350,6 +377,8 @@ export async function listCollectionCards(
 
   const byName = (a: CollectionCard, b: CollectionCard) => a.name.localeCompare(b.name)
   if (q.sort === 'quantity') cards.sort((a, b) => b.totalQty - a.totalQty || byName(a, b))
+  else if (q.sort === 'value')
+    cards.sort((a, b) => (b.value ?? -1) - (a.value ?? -1) || byName(a, b))
   else if (q.sort === 'recent')
     cards.sort((a, b) => b.addedAt.localeCompare(a.addedAt) || byName(a, b))
   else cards.sort(byName)

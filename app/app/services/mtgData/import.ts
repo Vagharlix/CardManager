@@ -1,3 +1,5 @@
+import { priceNumber, type PriceWrite } from '~/services/prices'
+
 // ============================================================
 // IMPORT MAGIC — objets Scryfall (fichier « default_cards ») → lignes de
 // cards-mtg.db (cf. migrations/mtg/001). Pur : aucune base, aucun réseau.
@@ -41,6 +43,7 @@ export const SCRYFALL_KEYS = [
   'reserved',
   'promo',
   'variation',
+  'prices',
 ]
 
 interface ScryfallFace {
@@ -80,6 +83,16 @@ export interface ScryfallCard extends ScryfallFace {
   reserved?: boolean
   promo?: boolean
   variation?: boolean
+  prices?: ScryfallPrices
+}
+
+export interface ScryfallPrices {
+  usd?: string | null
+  usd_foil?: string | null
+  usd_etched?: string | null
+  eur?: string | null
+  eur_foil?: string | null
+  eur_etched?: string | null
 }
 
 export interface PrintRow {
@@ -324,6 +337,23 @@ export function oracleColumns(o: OracleRow, defaultPrint: string): unknown[] {
     o.reserved ? 1 : 0,
     o.deckLimit,
   ]
+}
+
+// prix d'une impression (contrat commun card_prices) : TCGplayer en dollars,
+// Cardmarket en euros ; « etched » compté comme foil s'il n'y a pas de foil
+export function mtgPriceRows(c: ScryfallCard): PriceWrite[] {
+  const p = c.prices
+  if (!p || !c.id) return []
+  const rows: PriceWrite[] = []
+  const usd = priceNumber(p.usd)
+  const usdFoil = priceNumber(p.usd_foil) ?? priceNumber(p.usd_etched)
+  const eur = priceNumber(p.eur)
+  const eurFoil = priceNumber(p.eur_foil) ?? priceNumber(p.eur_etched)
+  if (usd != null || usdFoil != null)
+    rows.push({ cardId: c.id, currency: 'usd', normal: usd, foil: usdFoil, source: 'tcgplayer' })
+  if (eur != null || eurFoil != null)
+    rows.push({ cardId: c.id, currency: 'eur', normal: eur, foil: eurFoil, source: 'cardmarket' })
+  return rows
 }
 
 export function legalityRows(o: OracleRow): unknown[][] {

@@ -7,11 +7,13 @@ import {
   isSyncing,
 } from '~/services/cardDataProgress'
 import type { CardDataReport } from '~/services/game/modules'
+import { markPricesRefreshed, writePrices, type PriceWrite } from '~/services/prices'
 import {
   SCRYFALL_KEYS,
   betterPrint,
   legalityRows,
   mapCard,
+  mtgPriceRows,
   oracleColumns,
   printColumns,
   type OracleRow,
@@ -162,7 +164,7 @@ export async function importMtg(
   await db.execute('PRAGMA foreign_keys = OFF')
   await db.execute('BEGIN TRANSACTION')
   try {
-    for (const t of ['card_legality', 'card_meta', 'mtg_prints', 'mtg_oracle', 'cards'])
+    for (const t of ['card_legality', 'card_meta', 'mtg_prints', 'mtg_oracle', 'cards', 'card_prices'])
       await db.execute(`DELETE FROM ${t}`)
 
     for (;;) {
@@ -170,12 +172,14 @@ export async function importMtg(
       const cards: unknown[][] = []
       const printRows: unknown[][] = []
       const metaRows: unknown[][] = []
+      const priceRows: PriceWrite[] = []
       for (const raw of batch.items) {
         const m = mapCard(raw)
         if (!m) {
           skipped++
           continue
         }
+        priceRows.push(...mtgPriceRows(raw))
         const cols = printColumns(m.print)
         cards.push(cols.card)
         printRows.push(cols.print)
@@ -187,6 +191,7 @@ export async function importMtg(
       await insertRows(db, 'cards', CARD_COLS, cards, 500)
       await insertRows(db, 'mtg_prints', PRINT_COLS, printRows, 500)
       await insertRows(db, 'card_meta', META_COLS, metaRows, 500)
+      await writePrices(db, priceRows)
       prints += printRows.length
       const pct = batch.total ? Math.min(1, batch.read / batch.total) : 0
       setProgress(5 + Math.round(pct * 80), `Importing cards… ${prints.toLocaleString('en')}`)
@@ -220,6 +225,7 @@ export async function importMtg(
     ])
       await db.execute(`INSERT OR REPLACE INTO sync_meta (key, value) VALUES (?, ?)`, [key, value])
     await db.execute(`DELETE FROM sync_meta WHERE key = 'needs_full'`)
+    await markPricesRefreshed(db, now)
     await db.execute('COMMIT')
   } catch (err) {
     await db.execute('ROLLBACK').catch(() => {})
@@ -378,10 +384,14 @@ export async function updateMtgIncremental(
   // 1. impressions récentes (lues avant la transaction : réseau)
   setProgress(5, 'Looking for new cards…')
   const prints = new Map<string, { print: PrintRow; oracle: OracleRow }>()
+  const recentPrices = new Map<string, PriceWrite[]>()
   for await (const page of sources.recentPrints(since)) {
     for (const raw of page) {
       const m = mapCard(raw)
-      if (m) prints.set(m.print.id, m)
+      if (m) {
+        prints.set(m.print.id, m)
+        recentPrices.set(m.print.id, mtgPriceRows(raw))
+      }
     }
     setProgress(15, `Looking for new cards… ${prints.size.toLocaleString('en')}`)
   }
@@ -440,6 +450,7 @@ export async function updateMtgIncremental(
     const seen = [...oracles.values()].filter((o) => knownOracles.has(o.oracleId))
     await upsertOracles(db, seen)
     await replaceLegalities(db, [...oracles.values()])
+    await writePrices(db, [...recentPrices.values()].flat())
 
     // 2. règles et légalités de toutes les cartes (fichier oracle_cards)
     if (sources.oracleBatches) {
@@ -525,6 +536,44 @@ async function* scryfallRecentPrints(since: string): AsyncIterable<ScryfallCard[
     url = page.has_more ? page.next_page : undefined
     if (url) await sleep(SEARCH_DELAY_MS)
   }
+}
+
+// ── prix (GameModule.prices) ────────────────────────────────
+// Le fichier complet donne les prix de toutes les impressions (tous les
+// FULL_DAYS jours) ; entre-temps, ceux des cartes possédées (ou de la fiche
+// ouverte) sont relus par lots de 75 (POST /cards/collection).
+
+const COLLECTION_URL = 'https://api.scryfall.com/cards/collection'
+const COLLECTION_CHUNK = 75
+
+interface CollectionPage {
+  data?: ScryfallCard[]
+}
+
+export async function fetchMtgPrices(
+  ids: string[],
+  post: (url: string, body: string) => Promise<string> = (url, body) =>
+    invoke<string>('card_data_post', { url, body })
+): Promise<PriceWrite[]> {
+  const rows: PriceWrite[] = []
+  const unique = [...new Set(ids)]
+  for (let i = 0; i < unique.length; i += COLLECTION_CHUNK) {
+    if (i) await sleep(SEARCH_DELAY_MS)
+    const part = unique.slice(i, i + COLLECTION_CHUNK)
+    const page = JSON.parse(
+      await post(COLLECTION_URL, JSON.stringify({ identifiers: part.map((id) => ({ id })) }))
+    ) as CollectionPage
+    for (const c of page.data ?? []) rows.push(...mtgPriceRows(c))
+  }
+  return rows
+}
+
+export async function refreshMtgPrices(opts: { owned?: string[]; cardIds?: string[] }) {
+  const ids = opts.cardIds ?? opts.owned ?? []
+  if (!ids.length) return 0
+  const rows = await fetchMtgPrices(ids)
+  const db = (await useDatabase()).cards('mtg')
+  return writePrices(db, rows)
 }
 
 async function bulkStream(metaUrl: string): Promise<{

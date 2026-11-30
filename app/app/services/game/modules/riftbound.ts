@@ -4,7 +4,12 @@ import { riftboundDeckEngine } from '~/services/deck/riftbound'
 import { riftboundSearchEngine } from '~/services/search/riftbound'
 import { getRiftboundDetail } from '~/services/card/riftbound'
 import { identifyRiftbound } from '~/services/scan/riftbound'
-import { localRiftboundVersion, syncRiftbound } from '~/services/riftboundData/sync'
+import {
+  localRiftboundVersion,
+  refreshRiftboundPrices,
+  riftboundRulings,
+  syncRiftbound,
+} from '~/services/riftboundData/sync'
 
 // ============================================================
 // MODULE Riftbound (Riot Games).
@@ -23,4 +28,12 @@ export const riftboundModule: GameModule = {
   // bas gauche : « SFD • 227/221 »
   scanZones: [{ x: 0, y: 0.88, w: 0.6, h: 0.12 }],
   cardData: { localVersion: localRiftboundVersion, sync: (o) => syncRiftbound(o) },
+  // RiftHunt : TCGplayer ($) et Cardmarket (€), normal / foil, tout le
+  // catalogue en un fichier, au plus une fois par jour
+  prices: { currencies: ['eur', 'usd'], maxAgeDays: 1, refresh: () => refreshRiftboundPrices() },
+  rulings: {
+    credit: 'Riftbound FAQ (riftboundfaq.com), CC BY-SA 4.0',
+    creditUrl: 'https://www.riftboundfaq.com',
+    rulings: riftboundRulings,
+  },
 }

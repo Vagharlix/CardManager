@@ -134,6 +134,12 @@ pub fn run() {
             sql: include_str!("../migrations/ygo/004_card_hashes.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 5,
+            description: "card prices",
+            sql: include_str!("../migrations/ygo/005_card_prices.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     let mtg_migrations = vec![
@@ -149,14 +155,28 @@ pub fn run() {
             sql: include_str!("../migrations/mtg/002_incremental.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 3,
+            description: "prices and rulings",
+            sql: include_str!("../migrations/mtg/003_prices_rulings.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
-    let riftbound_migrations = vec![Migration {
-        version: 1,
-        description: "initial riftbound schema",
-        sql: include_str!("../migrations/riftbound/001_initial.sql"),
-        kind: MigrationKind::Up,
-    }];
+    let riftbound_migrations = vec![
+        Migration {
+            version: 1,
+            description: "initial riftbound schema",
+            sql: include_str!("../migrations/riftbound/001_initial.sql"),
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 2,
+            description: "prices and rulings",
+            sql: include_str!("../migrations/riftbound/002_prices_rulings.sql"),
+            kind: MigrationKind::Up,
+        },
+    ];
 
     let builder = tauri::Builder::default();
 
@@ -200,6 +220,7 @@ pub fn run() {
             image_cache::image_sources_set,
             image_cache::image_sources_count,
             card_data::card_data_get,
+            card_data::card_data_post,
             card_data::jsonl_open,
             card_data::jsonl_next,
             card_data::jsonl_close
