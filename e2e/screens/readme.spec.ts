@@ -218,6 +218,10 @@ describe('captures du README', () => {
         timeoutMsg: `case ${i} non remplie`,
       })
     }
+    // capturé tout de suite : ranger le deck reprendra ses cartes dans le classeur
+    await size([1280, 1180])
+    await shot('binder')
+    await size(DESKTOP)
   })
 
   it('Yu-Gi-Oh! : deck rangé dans sa deck box', async () => {
@@ -286,11 +290,6 @@ describe('captures du README', () => {
     }
 
     await openCollection()
-    await size([1280, 1180])
-    await click('.container-item[data-container-name="Main binder"]')
-    await waitFor('.binder-slot[data-slot-filled="true"]')
-    await shot('binder')
-    await size(DESKTOP)
     await click('[data-container-id="__all__"]')
     await browser.pause(800)
     await shot('hero')

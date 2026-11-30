@@ -72,7 +72,7 @@ Binders with real pages and pockets, deck boxes and bulk boxes. Every copy knows
 ### Decks that follow the rules
 
 <p align="center">
-  <img src="docs/assets/deck.jpg" width="900" alt="A Yu-Gi-Oh! deck with its main deck, extra deck and side deck, and a warning for a forbidden card">
+  <img src="docs/assets/deck.jpg" width="900" alt="A 40-card Yu-Gi-Oh! deck with a warning for a card forbidden in the TCG format">
 </p>
 
 Each game's deck rules are checked while you build: deck size and zones, copies per card, banlists and formats, Magic Commander and color identity, Riftbound legends and champions, the two inks of Disney Lorcana, ACE SPEC and Radiant cards in Pokémon. When the deck is ready, *Store* moves the copies you own into a deck box and tells you what is missing.
@@ -84,10 +84,10 @@ On Android, point the camera at a card: the set code or collector number is read
 ### Prices and collection value
 
 <p align="center">
-  <img src="docs/assets/mtg-card.jpg" width="900" alt="A Magic card with its Cardmarket and TCGplayer prices and its printings, over a collection showing its value">
+  <img src="docs/assets/mtg-card.jpg" width="900" alt="Black Lotus with its price and its printing, over a Magic collection showing its value">
 </p>
 
-Cardmarket (euro) and TCGplayer (dollar) prices for every game, normal and foil, refreshed automatically. See what each card, each binder and the whole collection is worth.
+Prices for every game from Cardmarket and TCGplayer, in euros or dollars, normal and foil, refreshed automatically. See what each card, each binder and the whole collection is worth.
 
 ### Share with friends
 
