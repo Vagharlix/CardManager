@@ -1,0 +1,228 @@
+{
+  "packages": [
+    {
+      "name": "@iconify-json/lucide",
+      "version": "1.2.153",
+      "license": "ISC",
+      "url": "https://icon-sets.iconify.design/lucide/",
+      "kind": "npm"
+    },
+    {
+      "name": "@nuxt/fonts",
+      "version": "0.14.0",
+      "license": "MIT",
+      "url": "https://github.com/nuxt/fonts",
+      "kind": "npm"
+    },
+    {
+      "name": "@nuxt/icon",
+      "version": "2.2.2",
+      "license": "MIT",
+      "url": "https://github.com/nuxt/icon",
+      "kind": "npm"
+    },
+    {
+      "name": "@nuxt/ui",
+      "version": "4.8.1",
+      "license": "MIT",
+      "url": "https://github.com/nuxt/ui",
+      "kind": "npm"
+    },
+    {
+      "name": "@nuxtjs/color-mode",
+      "version": "4.0.0",
+      "license": "MIT",
+      "url": "https://github.com/nuxt-modules/color-mode",
+      "kind": "npm"
+    },
+    {
+      "name": "@tanstack/vue-virtual",
+      "version": "3.13.52",
+      "license": "MIT",
+      "url": "https://github.com/TanStack/virtual",
+      "kind": "npm"
+    },
+    {
+      "name": "@tauri-apps/api",
+      "version": "2.11.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://github.com/tauri-apps/tauri",
+      "kind": "npm"
+    },
+    {
+      "name": "@tauri-apps/plugin-barcode-scanner",
+      "version": "2.4.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "npm"
+    },
+    {
+      "name": "@tauri-apps/plugin-dialog",
+      "version": "2.6.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "npm"
+    },
+    {
+      "name": "@tauri-apps/plugin-fs",
+      "version": "2.5.2",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "npm"
+    },
+    {
+      "name": "@tauri-apps/plugin-opener",
+      "version": "2.5.4",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "npm"
+    },
+    {
+      "name": "@tauri-apps/plugin-sql",
+      "version": "2.4.0",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "npm"
+    },
+    {
+      "name": "@vueuse/core",
+      "version": "14.3.0",
+      "license": "MIT",
+      "url": "https://github.com/vueuse/vueuse",
+      "kind": "npm"
+    },
+    {
+      "name": "@vueuse/nuxt",
+      "version": "14.3.0",
+      "license": "MIT",
+      "url": "https://github.com/vueuse/vueuse",
+      "kind": "npm"
+    },
+    {
+      "name": "jsqr",
+      "version": "1.4.0",
+      "license": "Apache-2.0",
+      "url": "https://github.com/cozmo/jsQR",
+      "kind": "npm"
+    },
+    {
+      "name": "nuxt",
+      "version": "4.4.7",
+      "license": "MIT",
+      "url": "https://github.com/nuxt/nuxt",
+      "kind": "npm"
+    },
+    {
+      "name": "pako",
+      "version": "3.0.3",
+      "license": "(MIT AND Zlib)",
+      "url": "https://github.com/nodeca/pako",
+      "kind": "npm"
+    },
+    {
+      "name": "qrcode",
+      "version": "1.5.4",
+      "license": "MIT",
+      "url": "https://github.com/soldair/node-qrcode",
+      "kind": "npm"
+    },
+    {
+      "name": "tailwindcss",
+      "version": "4.3.0",
+      "license": "MIT",
+      "url": "https://github.com/tailwindlabs/tailwindcss",
+      "kind": "npm"
+    },
+    {
+      "name": "vue",
+      "version": "3.5.34",
+      "license": "MIT",
+      "url": "https://github.com/vuejs/core",
+      "kind": "npm"
+    },
+    {
+      "name": "vue-router",
+      "version": "5.0.6",
+      "license": "MIT",
+      "url": "https://github.com/vuejs/router",
+      "kind": "npm"
+    },
+    {
+      "name": "flate2",
+      "version": "1.1.9",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/rust-lang/flate2-rs",
+      "kind": "crate"
+    },
+    {
+      "name": "reqwest",
+      "version": "0.12.28",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/seanmonstar/reqwest",
+      "kind": "crate"
+    },
+    {
+      "name": "serde",
+      "version": "1.0.228",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/serde-rs/serde",
+      "kind": "crate"
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.149",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/serde-rs/json",
+      "kind": "crate"
+    },
+    {
+      "name": "tauri",
+      "version": "2.11.1",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://github.com/tauri-apps/tauri",
+      "kind": "crate"
+    },
+    {
+      "name": "tauri-plugin-barcode-scanner",
+      "version": "2.4.6",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "crate"
+    },
+    {
+      "name": "tauri-plugin-dialog",
+      "version": "2.6.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "crate"
+    },
+    {
+      "name": "tauri-plugin-fs",
+      "version": "2.5.2",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "crate"
+    },
+    {
+      "name": "tauri-plugin-opener",
+      "version": "2.5.4",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "crate"
+    },
+    {
+      "name": "tauri-plugin-sql",
+      "version": "2.4.0",
+      "license": "Apache-2.0 OR MIT",
+      "url": "https://github.com/tauri-apps/plugins-workspace",
+      "kind": "crate"
+    },
+    {
+      "name": "tokio",
+      "version": "1.52.2",
+      "license": "MIT",
+      "url": "https://github.com/tokio-rs/tokio",
+      "kind": "crate"
+    }
+  ]
+}

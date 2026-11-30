@@ -6,6 +6,8 @@
       <NuxtPage :page-key="pageKey" />
     </NuxtLayout>
     <GameLaunchModal />
+    <!-- 1er lancement d'une nouvelle version : ses changements -->
+    <WhatsNewOnUpdate />
     <!-- mise à jour d'une base de cartes, même la 1re installation : en
          arrière-plan, l'appli reste utilisable (même chose pour tous les jeux) -->
     <Transition name="fade">

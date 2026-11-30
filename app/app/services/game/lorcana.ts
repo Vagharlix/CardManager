@@ -25,4 +25,6 @@ export const lorcanaGame: GameDefinition = {
     { id: 'zh', label: 'Chinese (Simplified)' },
   ],
   defaultLanguage: DEFAULT_LANGUAGE,
+  credits:
+    'Card data and images from Lorcast. Disney Lorcana is a trademark of Disney and Ravensburger.',
 }

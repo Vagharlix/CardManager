@@ -125,6 +125,27 @@ export async function setImageCacheLimitMb(mb: number): Promise<void> {
   await setSetting('image_cache_limit_mb', String(Math.max(0, Math.round(mb))))
 }
 
+// ── version vue (fenêtre « What's new ») : propre à l'appareil, jamais
+// synchronisée (cf. SYNCED_SETTING) ni sauvegardée ──
+export async function getLastSeenVersion(): Promise<string | null> {
+  return (await loadAll())['last_seen_version'] ?? null
+}
+
+export async function setLastSeenVersion(version: string): Promise<void> {
+  await setSetting('last_seen_version', version)
+}
+
+// l'appli a-t-elle déjà servi sur cet appareil (cartes, decks, rangements) ?
+export async function hasUserData(): Promise<boolean> {
+  const { user } = await useDatabase()
+  const rows = await user.select<{ n: number }[]>(
+    `SELECT (SELECT COUNT(*) FROM collection WHERE deleted_at IS NULL)
+          + (SELECT COUNT(*) FROM decks WHERE deleted_at IS NULL)
+          + (SELECT COUNT(*) FROM containers WHERE deleted_at IS NULL) AS n`
+  )
+  return (rows[0]?.n ?? 0) > 0
+}
+
 // ============================================================
 // PER-GAME SETTINGS
 // Stored namespaced ('{game}.{key}'). Reading returns the user's

@@ -69,6 +69,8 @@ export default defineNuxtConfig({
     host: process.env.TAURI_DEV_HOST || 'localhost',
   },
   vite: {
+    // date de construction (Réglages → About)
+    define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
     clearScreen: false,
     envPrefix: ['VITE_', 'TAURI_'],
     server: {

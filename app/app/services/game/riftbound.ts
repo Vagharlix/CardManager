@@ -24,4 +24,6 @@ export const riftboundGame: GameDefinition = {
   defaultCondition: DEFAULT_CONDITION,
   languages: [...TCG_LANGUAGES, { id: 'zh', label: 'Chinese (Simplified)' }],
   defaultLanguage: DEFAULT_LANGUAGE,
+  credits:
+    'Card data and images from RiftHunt; rulings from the Riftbound FAQ (riftboundfaq.com), CC BY-SA 4.0. Riftbound is a trademark of Riot Games.',
 }

@@ -406,6 +406,12 @@
           <USwitch :model-value="global.showGamePicker" @update:model-value="onShowGamePicker" />
         </div>
       </section>
+
+      <!-- ── À propos ── -->
+      <section v-if="show('about')" :class="sectionClass" data-section-body="about">
+        <h2 :class="titleClass">About</h2>
+        <AboutPanel />
+      </section>
     </div>
   </AppPage>
 </template>
@@ -468,6 +474,7 @@ const sections = [
   { id: 'sync', label: 'Card database' },
   { id: 'storage', label: 'Storage' },
   { id: 'games', label: 'Games' },
+  { id: 'about', label: 'About' },
 ]
 const active = ref('devices')
 

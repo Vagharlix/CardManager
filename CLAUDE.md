@@ -12,7 +12,7 @@
 - **Dépôt** : branche d'intégration `dev`, commits conventionnels. Claude travaille sur des branches `claude/*`, committe et pousse lui-même, ouvre une PR vers `dev` ; **Félix relit et merge**. Jamais de push direct sur `dev`.
 - **Langue** : répondre à Félix **en français**. **L'interface de l'appli est en anglais** (décision du 9 nov. 2026) : tout nouveau texte visible (libellés, notifications, messages d'erreur montrés à l'utilisateur) s'écrit en anglais. Vocabulaire : rangement = *storage*, non rangées = *unsorted*, ranger = *store*, à l'échange = *for trade*, exemplaire = *copy*, classeur = *binder*, boîte = *bulk box*, 1re édition = *1st edition*. Les commentaires de code et la doc restent en français.
 - **OS dev** : CachyOS (Arch). Bases dans `~/.config/com.card-manager.app/`.
-- **CI** : GitHub Actions, `checks` (typecheck + Vitest + tests Rust std-only, ~1 min) et `e2e` (21 parcours WebdriverIO, ~10 min) sur push `dev` + PR ; `release` = **versions numérotées** (tag `vX.Y.Z`, Linux / Windows / macOS / Android), cf. §5 « Release ». Version actuelle : **1.0.0**.
+- **CI** : GitHub Actions, `checks` (typecheck + Vitest + tests Rust std-only, ~1 min) et `e2e` (22 parcours WebdriverIO, ~10 min) sur push `dev` + PR ; `release` = **versions numérotées** (tag `vX.Y.Z`, Linux / Windows / macOS / Android), cf. §5 « Release ». Version actuelle : **1.0.0**.
 
 ---
 
@@ -142,6 +142,10 @@ card-manager/
 │       ├── services/cardDataQueue.ts   # file des écritures lourdes dans les bases de cartes (mises à jour, prix)
 │       ├── services/scan/language.ts   # langue devinée d'après le texte (scan)
 │       ├── utils/avif.ts               # le moteur décode-t-il l'AVIF ? (images Lorcana)
+│       ├── services/appInfo.ts         # version, journal de la version (.github/release-notes.md), mises à jour (releases GitHub), « What's new »
+│       ├── utils/changelog.ts          # lecture du journal (sections ### Added / Changed / Fixed, puces) ; components/ChangelogView.vue
+│       ├── components/AboutPanel.vue, WhatsNewModal.vue, WhatsNewOnUpdate.vue  # Réglages → About ; fenêtre au 1er lancement d'une version
+│       ├── data/licenses.json          # licences des dépendances (généré par scripts/licenses.mjs)
 │       ├── utils/hash.ts               # empreinte cyrb53 (mises à jour incrémentales des bases de cartes)
 │       ├── services/cardData.ts        # mise à jour de la base de cartes d'un jeu (routeur) + cardDataProgress.ts
 │       ├── composables/useCurrentGame.ts, components/GamePicker.vue, GameLaunchModal.vue, utils/gameUi.ts
@@ -168,6 +172,7 @@ card-manager/
 │   ├── perf/perf.spec.ts     # OUTIL de mesure (2000 cartes), hors suite : --spec ./perf/perf.spec.ts
 │   └── fixtures/             # cards-ygo.test.db (committée), build-fixture.sh, passcodes.txt
 ├── scripts/android-keystore.sh   # génère la clé de signature APK + affiche les secrets GitHub (cf. §5 Release)
+├── scripts/licenses.mjs      # liste des licences des dépendances → app/app/data/licenses.json (Réglages → About)
 └── .github/workflows/checks.yml, e2e.yml, release.yml
 ```
 
@@ -238,6 +243,9 @@ Principe : tout ce qui n'est pas une règle propre à un jeu est **commun** (une
 - **Langue au scan** : `identifyCard` devine la langue d'après le texte (`guessLanguage` : mots courants, écritures ja / ko / zh) quand le moteur du jeu n'en lit pas, parmi les langues du jeu, seulement si le texte penche nettement.
 - **Jeux proposés** : réglage `enabled_games` (synchronisé ; vide = tous) → `useCurrentGame().games` (sélecteur, fenêtre « Which game? », favori) ; Réglages → Games `[data-enabled-game]` (au moins un). Un jeu masqué garde ses données.
 - `GameDefinition.foilLabel` (Pokémon « Reverse holo ») : libellé de la case foil.
+- **Réglages → About** (`AboutPanel.vue`, section `about`) : icône de l'appli, version (`#about-version[data-version][data-channel]` : « Stable 1.0.0 (30/11/2026 08:45) » ; version lue dans `src-tauri/tauri.conf.json` à la construction, date = `__BUILD_TIME__` défini dans `nuxt.config`), **Check for updates** (`#about-check-updates` : dernière release GitHub par l'API publique, pré-versions comprises si la version installée en est une ; plus récente → fenêtre avec ses notes + « Download » vers la page de la release ; sinon « No new updates available »), **What's new** (`#about-whats-new`), **Open source licenses** (`#about-licenses`, `[data-license-item]`, `[data-card-data-credits]` : sources des données et marques), **Privacy policy** (`#about-privacy`), lien GitHub seul (`#about-github[data-href]`). Pas de site, pas de Discord, pas de « coming soon », pas de « help translate » (choix de Félix).
+- **« What's new » au 1er lancement d'une nouvelle version** (`WhatsNewOnUpdate.vue` dans `app.vue`, `shouldShowWhatsNew`) : version vue gardée dans le réglage `last_seen_version` (propre à l'appareil : ni synchronisé ni sauvegardé) ; pas à la 1re installation ; une installation sans version vue mais avec des données = mise à jour depuis une version d'avant cet écran → affichée ; attend la fermeture de « Which game? » ; jamais en E2E. Contenu = `.github/release-notes.md` embarqué à la construction (`?raw`), rendu par `ChangelogView` (`#whats-new`, `[data-changelog][data-changelog-version]`, `[data-changelog-section=added|changed|fixed]`, `[data-changelog-item]`), sans HTML brut ; liens http(s) ouverts dans le navigateur (`utils/external.ts`, plugin opener).
+- **Licences** : `node scripts/licenses.mjs` après l'ajout d'une dépendance (npm `dependencies` d'`app/package.json` + crates de `src-tauri/Cargo.toml`, hors plugins locaux) ; `about.test.ts` échoue si une dépendance manque.
 - **Imports circulaires** : `services/prices` → `game/modules` → modules → importeurs. Les importeurs purs importent `services/priceRows` (feuille), les réglages `utils/currency` (feuille) ; jamais d'utilisation **au chargement** d'une valeur importée d'un module du cycle (bug réel : `new Set(LOR_INKS)` vide au chargement, cf. §8).
 
 ### Disney Lorcana (v1.0) — 4e jeu
@@ -413,7 +421,7 @@ Principe : tout ce qui n'est pas une règle propre à un jeu est **commun** (une
   - `window.__seedOwned(cardId, qty)` — INSERT direct d'une ligne `collection` pour un `card_id` exact ; lit `PRAGMA table_info(collection)` pour s'adapter aux colonnes (condition/language/printing_id/timestamps si présents ; NOT NULL sans défaut → valeur de secours).
 - `app/app/app.vue` : `runSync()` retourne tôt si `VITE_TEST_MODE`.
 
-### E2E — 21 parcours (local + CI), dans `e2e/specs/`
+### E2E — 22 parcours (local + CI), dans `e2e/specs/`
 1. `smoke` — header, nav.
 2. `collection-add` — `/search` → Dark Magician → `#card-detail` → `#btn-quick-add` → `data-owned-count >= 1`.
 3. `container-crud` — créer deckbox → vérifier → renommer → supprimer.
@@ -433,6 +441,7 @@ Principe : tout ce qui n'est pas une règle propre à un jeu est **commun** (une
 17. `container-games` — rangement créé dans YGO (jeu coché par défaut) + un sans jeu → bascule MTG : le premier masqué en « This game », visible avec badge en « All games », puis associé aussi à MTG via « Edit ».
 18. `search-select` — `#search-select-btn` → cocher / décocher (pas de fiche ouverte) → `#search-add-selected` → 2 copies rangées dans une deckbox → `.card-thumb[data-owned]` + contenu de la deckbox.
 20. `lorcana` — `#game-picker` → `window.__seedLorcana(échantillon Lorcast)` → recherche (`[data-lor-filters]`, `[data-common-filters]`) → fiche : impression Enchanted + ajout, prix en dollars (`#card-detail-price[data-price-currency=usd]`) → deck : 4 par nom complet (5e refusée), règle `main`, 3e encre → `inks` + carte en cause `[data-warned]` → retour YGO.
+22. `about` — Réglages → About : `#about-version[data-version]` = version de `tauri.conf.json`, `#about-github[data-href]`, What's new (`#whats-new [data-changelog-section]`), licences (`[data-license-item]`, `[data-card-data-credits]`), confidentialité (`#privacy-policy`).
 21. `pokemon` — `#game-picker` → `window.__seedPokemon(échantillon TCGdex)` (TCG Pocket écarté) → recherche (`[data-pk-filters]`, rééditions identiques = une ligne) → fiche : autre impression + ajout → deck : 4 Pikachu ex (5e refusée), 10 Énergies de base, 2 ACE SPEC → `ace-spec` → retour YGO.
 19. `riftbound` — `#game-picker` → `window.__seedRiftbound(échantillon RiftHunt)` → recherche (`[data-rb-filters]`) → fiche `#card-printing-select` + ajout → deck : 6 zones `[data-board]`, légende placée seule, champion choisi par `[data-menu-action=move-to-champion]`, 12 runes acceptées (13e refusée), 1 champ de bataille, règles `[data-deck-issue]` (identity, main, battlefields) → retour YGO.
 
@@ -486,6 +495,7 @@ Principe : tout ce qui n'est pas une règle propre à un jeu est **commun** (une
 - Code mort supprimé (`listCollection`, `listCollectionGrouped`, `assignToContainer`, `unassignDeckboxCard`, `unassignBulkBoxCard`, `clearBinderSlot`, `getSetting`) ; restes de templates (`public/` racine, README Nuxt) ; `.gitignore` réparé (commentaires en fin de ligne = motifs invalides : `*.db-shm`/`*.db-wal` n'étaient pas ignorés).
 
 ### Releases (`.github/workflows/release.yml`) — versions numérotées, comme CardStudio et Mango
+- **Notes de version** (`.github/release-notes.md`) : **en anglais**, au format des changelogs (demande de Félix, modèle : release v2.5.5 de Chimahon) : sections `### Added`, `### Changed`, `### Fixed` (seulement celles qui s'appliquent, dans cet ordre), une ligne par changement, sans point final, formulations courtes du point de vue de l'utilisateur (Added : « Discord Rich Presence for novels » ; Changed : « X now does Y » ; Fixed : le défaut, « OPDS catalog search failing on Android »), pas de détail technique, **pas de titre** (le nom de la release le donne). Le même texte sert à la release GitHub **et** à l'appli (fenêtre « What's new », Réglages → About) ; `release-install.md` (installation) n'est ajouté que sur GitHub, après « --- ».
 - **Quand** : push sur `dev` qui modifie `.github/release-notes.md` (version = `src-tauri/tauri.conf.json`, rien si le tag existe déjà → **monter la version avec les notes**) ; push d'un tag `vX.Y.Z` ; ou onglet Actions → « Run workflow » (cases Linux / Windows / macOS / Android + tag ; `-beta.N` = pré-release ; sans tag = construction seule, fichiers en artefacts). PR qui touche le workflow : tout est construit, rien publié.
 - **Fichiers** : `Card-Manager-vX.Y.Z-linux-x86_64` (exécutable seul, Félix l'utilise), `-linux-amd64.deb`, `-linux-x86_64.rpm`, `-linux-x86_64.AppImage`, `-windows-x64-setup.exe` (+ `.msi` hors pré-release : WiX refuse « -beta »), `-macos-arm64.dmg` (non signée), `-android-arm64.apk`. Notes = `.github/release-notes.md` + `.github/release-install.md` (installation par système).
 - **Version** : `tauri.conf.json` (0.2.0 = première version numérotée ; les anciens builds `dev-latest` étaient 0.1.N, l'APK 0.2.0 se met à jour par-dessus). versionCode Android dérivé de la version.

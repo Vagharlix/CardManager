@@ -27,6 +27,8 @@ export const pokemonGame: GameDefinition = {
     { id: 'th', label: 'Thai' },
   ],
   defaultLanguage: DEFAULT_LANGUAGE,
+  credits:
+    'Card data and images from TCGdex. Pokémon is a trademark of Nintendo, Creatures and GAME FREAK.',
   // la case « foil » d'un exemplaire = version reverse (holo inversée)
   foilLabel: 'Reverse holo',
 }

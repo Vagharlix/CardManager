@@ -36,6 +36,8 @@ export interface GameDefinition {
   // libellé de la case « foil » d'un exemplaire (Pokémon : « Reverse holo ») ;
   // défaut « Foil »
   foilLabel?: string
+  // provenance des données et marque (Réglages → About → Open source licenses)
+  credits?: string
   // proportions d'une carte, largeur / hauteur (portrait). Défaut :
   // CARD_ASPECT_STANDARD (63 × 88 mm : Magic, Riftbound, Pokémon, Lorcana…) ;
   // YGO : 59 × 86 mm. Vignettes, fiche, classeurs, cadre de scan.
