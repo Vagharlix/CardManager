@@ -13,15 +13,15 @@ name: Release
 # Sur une PR qui touche ce workflow : tout est construit, rien n'est publié.
 #
 # Fichiers :
-#   Pomegranate-<v>-linux-x86_64             exécutable seul (Arch, CachyOS…,
+#   Card-Manager-<v>-linux-x86_64             exécutable seul (Arch, CachyOS…,
 #                                             nécessite webkit2gtk-4.1)
-#   Pomegranate-<v>-linux-amd64.deb          Debian, Ubuntu, Mint…
-#   Pomegranate-<v>-linux-x86_64.rpm         Fedora, openSUSE…
-#   Pomegranate-<v>-linux-x86_64.AppImage    le reste (embarque ses bibliothèques,
+#   Card-Manager-<v>-linux-amd64.deb          Debian, Ubuntu, Mint…
+#   Card-Manager-<v>-linux-x86_64.rpm         Fedora, openSUSE…
+#   Card-Manager-<v>-linux-x86_64.AppImage    le reste (embarque ses bibliothèques,
 #                                             peut casser sur un système récent)
-#   Pomegranate-<v>-windows-x64-setup.exe / .msi
-#   Pomegranate-<v>-macos-arm64.dmg          Mac Apple Silicon (non signée)
-#   Pomegranate-<v>-android-arm64.apk        signé avec la clé du dépôt
+#   Card-Manager-<v>-windows-x64-setup.exe / .msi
+#   Card-Manager-<v>-macos-arm64.dmg          Mac Apple Silicon (non signée)
+#   Card-Manager-<v>-android-arm64.apk        signé avec la clé du dépôt
 on:
   workflow_dispatch:
     inputs:
@@ -152,7 +152,7 @@ jobs:
         shell: bash
     env:
       VERSION: ${{ needs.plan.outputs.version }}
-      FILE: Pomegranate-${{ needs.plan.outputs.tag || format('v{0}', needs.plan.outputs.version) }}
+      FILE: Card-Manager-${{ needs.plan.outputs.tag || format('v{0}', needs.plan.outputs.version) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -205,7 +205,6 @@ jobs:
           mkdir -p dist
           case "$RUNNER_OS" in
             Linux)
-              # exécutable : nom du paquet Cargo (card-manager), pas le nom affiché
               cp src-tauri/target/release/card-manager "dist/$FILE-linux-x86_64"
               cp src-tauri/target/release/bundle/deb/*.deb "dist/$FILE-linux-amd64.deb"
               cp src-tauri/target/release/bundle/rpm/*.rpm "dist/$FILE-linux-x86_64.rpm"
@@ -225,7 +224,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pomegranate-${{ matrix.name }}
+          name: card-manager-${{ matrix.name }}
           path: dist/*
           if-no-files-found: error
           compression-level: 0
@@ -239,7 +238,7 @@ jobs:
     timeout-minutes: 60
     env:
       VERSION: ${{ needs.plan.outputs.version }}
-      FILE: Pomegranate-${{ needs.plan.outputs.tag || format('v{0}', needs.plan.outputs.version) }}
+      FILE: Card-Manager-${{ needs.plan.outputs.tag || format('v{0}', needs.plan.outputs.version) }}
       PUBLISH: ${{ needs.plan.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
@@ -333,7 +332,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pomegranate-Android
+          name: card-manager-Android
           path: dist/*.apk
           if-no-files-found: error
           compression-level: 0
@@ -372,7 +371,7 @@ jobs:
         with:
           tag_name: ${{ needs.plan.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: Pomegranate ${{ needs.plan.outputs.tag }}
+          name: Card Manager ${{ needs.plan.outputs.tag }}
           prerelease: ${{ needs.plan.outputs.prerelease == 'true' }}
           files: dist/*
           body_path: notes.md

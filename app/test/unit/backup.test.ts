@@ -89,8 +89,8 @@ describe('export / import', () => {
   })
 
   it('fichier invalide ou d’une version plus récente : refusé', () => {
-    expect(() => backup.parseBackup('pas du json')).toThrow(/not a Pomegranate backup/)
-    expect(() => backup.parseBackup('{"kind":"autre","tables":{}}')).toThrow(/not a Pomegranate/)
+    expect(() => backup.parseBackup('pas du json')).toThrow(/not a card-manager backup/)
+    expect(() => backup.parseBackup('{"kind":"autre","tables":{}}')).toThrow(/not a card-manager/)
     const newer = JSON.stringify({
       kind: backup.BACKUP_KIND,
       schema: USER_SCHEMA_VERSION + 1,
@@ -130,7 +130,7 @@ describe('CSV', () => {
 
   it('noms de fichiers datés', () => {
     const d = new Date('2026-11-09T10:00:00Z')
-    expect(backup.backupFileName('json', d)).toBe('pomegranate-backup-2026-11-09.json')
-    expect(backup.backupFileName('csv', d)).toBe('pomegranate-collection-2026-11-09.csv')
+    expect(backup.backupFileName('json', d)).toBe('card-manager-backup-2026-11-09.json')
+    expect(backup.backupFileName('csv', d)).toBe('card-manager-collection-2026-11-09.csv')
   })
 })

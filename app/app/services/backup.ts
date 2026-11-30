@@ -16,8 +16,6 @@ import { deviceId } from '~/services/userSync'
 //  - restauration de l'état d'avant la dernière synchro / le dernier import.
 // ============================================================
 
-// identifiant du format, à l'ancien nom de l'appli : ne pas le changer (les
-// sauvegardes déjà faites le portent)
 export const BACKUP_KIND = 'card-manager-backup'
 
 export interface BackupFile extends Snapshot {
@@ -63,11 +61,11 @@ export function parseBackup(text: string): BackupFile {
   try {
     data = JSON.parse(text)
   } catch {
-    throw new BackupError('INVALID', 'This file is not a Pomegranate backup')
+    throw new BackupError('INVALID', 'This file is not a card-manager backup')
   }
   const f = data as Partial<BackupFile>
   if (!f || f.kind !== BACKUP_KIND || typeof f.tables !== 'object' || !f.tables)
-    throw new BackupError('INVALID', 'This file is not a Pomegranate backup')
+    throw new BackupError('INVALID', 'This file is not a card-manager backup')
   if ((f.schema ?? 0) > USER_SCHEMA_VERSION)
     throw new BackupError(
       'NEWER',
@@ -183,5 +181,5 @@ export async function exportCollectionCsv(): Promise<string> {
 
 export function backupFileName(kind: 'json' | 'csv', date = new Date()): string {
   const d = date.toISOString().slice(0, 10)
-  return kind === 'json' ? `pomegranate-backup-${d}.json` : `pomegranate-collection-${d}.csv`
+  return kind === 'json' ? `card-manager-backup-${d}.json` : `card-manager-collection-${d}.csv`
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Pomegranate",
+  "productName": "card-manager",
   "version": "1.0.0",
   "identifier": "com.card-manager.app",
   "build": {
@@ -13,7 +13,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Pomegranate",
+        "title": "card-manager",
         "width": 1000,
         "height": 700
       }
@@ -31,15 +31,6 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ],
-    "linux": {
-      "deb": {
-        "conflicts": ["card-manager"],
-        "replaces": ["card-manager"]
-      },
-      "rpm": {
-        "obsoletes": ["card-manager"]
-      }
-    }
+    ]
   }
 }

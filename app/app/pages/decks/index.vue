@@ -177,7 +177,7 @@ async function confirmCreate() {
   try {
     const id = await createDeck(GAME, createName.value)
     createOpen.value = false
-    toast.add({ title: 'Deck créé', icon: 'i-lucide-check', color: 'success' })
+    toast.add({ title: 'Deck created', icon: 'i-lucide-check', color: 'success' })
     router.push(`/decks/${id}`)
   } catch {
     toast.add({ title: 'Could not create the deck', color: 'error' })
@@ -205,7 +205,7 @@ async function confirmRename() {
   try {
     await renameDeck(d.id, renameValue.value)
     renameOpen.value = false
-    toast.add({ title: 'Deck renommé', icon: 'i-lucide-check', color: 'success' })
+    toast.add({ title: 'Deck renamed', icon: 'i-lucide-check', color: 'success' })
     await load()
   } catch {
     toast.add({ title: 'Could not rename', color: 'error' })
@@ -232,7 +232,7 @@ async function confirmDelete() {
   try {
     await deleteDeck(d.id)
     deleteOpen.value = false
-    toast.add({ title: 'Deck supprimé', icon: 'i-lucide-check', color: 'success' })
+    toast.add({ title: 'Deck deleted', icon: 'i-lucide-check', color: 'success' })
     await load()
   } catch {
     toast.add({ title: 'Could not delete', color: 'error' })

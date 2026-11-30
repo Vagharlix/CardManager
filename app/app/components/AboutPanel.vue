@@ -4,7 +4,7 @@
   <div id="about" class="space-y-2">
     <div class="flex flex-col items-center gap-2 pt-2 pb-5">
       <img :src="appIcon" alt="" class="size-20 rounded-2xl" />
-      <p class="font-semibold text-highlighted">Pomegranate</p>
+      <p class="font-semibold text-highlighted">Card Manager</p>
     </div>
     <USeparator />
 
@@ -64,7 +64,7 @@
     <UModal
       v-model:open="licensesOpen"
       title="Open source licenses"
-      description="Pomegranate is built with these open source projects."
+      description="Card Manager is built with these open source projects."
       :ui="{ content: 'sm:max-w-xl' }"
     >
       <template #body>
@@ -91,7 +91,7 @@
             </p>
             <p class="text-muted">
               Prices come from Cardmarket and TCGplayer. Text recognition on Android uses Google ML Kit
-              (on the device). Pomegranate is an unofficial fan project, not endorsed by the
+              (on the device). Card Manager is an unofficial fan project, not endorsed by the
               publishers of these games.
             </p>
           </div>
@@ -205,7 +205,7 @@ const PRIVACY = [
   },
   {
     title: 'Updates.',
-    text: 'Check for updates asks GitHub for the latest release of Pomegranate.',
+    text: 'Check for updates asks GitHub for the latest release of Card Manager.',
   },
 ]
 </script>

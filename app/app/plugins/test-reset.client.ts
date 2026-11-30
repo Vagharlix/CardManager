@@ -36,7 +36,8 @@ export default defineNuxtPlugin(() => {
     await user.execute('PRAGMA foreign_keys = ON')
   }
 
-  ;(window as any).__seedOwned = async (cardId: string, qty = 1) => {
+  // game : jeu de la carte (YGO par défaut, comme les specs d'origine)
+  ;(window as any).__seedOwned = async (cardId: string, qty = 1, game = 'ygo') => {
     const { user } = await useDatabase()
 
     const cols = await user.select<{ name: string; notnull: number; dflt_value: unknown }[]>(
@@ -52,7 +53,7 @@ export default defineNuxtPlugin(() => {
     const values: Record<string, unknown> = {
       id,
       card_id: cardId,
-      game: 'ygo',
+      game,
       quantity: qty,
     }
     if (colNames.includes('condition')) values.condition = 'NM'
@@ -125,6 +126,17 @@ export default defineNuxtPlugin(() => {
   ;(window as any).__seedPokemon = async (sample: { sets: unknown[]; cards: unknown[] }) => {
     const { seedPokemon } = await import('~/services/pokemonData/sync')
     return seedPokemon(sample.sets as never, sample.cards as never)
+  }
+
+  // prix donnés par le spec (captures du README : vrais prix récupérés à part),
+  // écrits comme par une source de prix, puis les écrans relisent leurs valeurs
+  ;(window as any).__seedPrices = async (game: string, rows: unknown[]) => {
+    const { writePrices, markPricesRefreshed, pricesVersion } = await import('~/services/prices')
+    const db = (await useDatabase()).cards(game)
+    const n = await writePrices(db as never, rows as never)
+    await markPricesRefreshed(db as never)
+    pricesVersion.value++
+    return n
   }
 
   // transaction après des requêtes simultanées (comme au démarrage de l'appli) :
