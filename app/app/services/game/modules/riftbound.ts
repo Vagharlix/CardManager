@@ -25,8 +25,8 @@ export const riftboundModule: GameModule = {
   search: riftboundSearchEngine,
   detail: getRiftboundDetail,
   scan: identifyRiftbound,
-  // bas gauche : « SFD • 227/221 »
-  scanZones: [{ x: 0, y: 0.88, w: 0.6, h: 0.12 }],
+  // bas gauche : « SFD • 227/221 » (le même en chinois)
+  scanZones: [{ x: 0, y: 0.86, w: 0.62, h: 0.14 }],
   cardData: { localVersion: localRiftboundVersion, sync: (o) => syncRiftbound(o) },
   // RiftHunt : TCGplayer ($) et Cardmarket (€), normal / foil, tout le
   // catalogue en un fichier, au plus une fois par jour

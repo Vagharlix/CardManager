@@ -1,5 +1,5 @@
 import { useDatabase } from '~/composables/useDatabase'
-import { nameCandidates, nameSimilarity, type OcrLine } from './text'
+import { latinNameCandidates as nameCandidates, nameSimilarity, type OcrLine } from './text'
 import { NAME_THRESHOLD, type Identified } from './types'
 import { rbPrintCode } from '~/services/card/riftbound'
 

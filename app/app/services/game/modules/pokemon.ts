@@ -20,8 +20,13 @@ export const pokemonModule: GameModule = {
   search: pokemonSearchEngine,
   detail: getPokemonDetail,
   scan: identifyPokemon,
-  // bas gauche : « MEW EN 025/165 G »
-  scanZones: [{ x: 0, y: 0.9, w: 0.5, h: 0.1 }],
+  // bas gauche : « G MEW EN 025/165 » (cartes récentes, japonaises
+  // comprises : « J M4 030/083 C ») ; bas droite : anciennes cartes
+  // (« 4/102 »). Larges et hautes : la carte n'occupe pas toujours tout le cadre
+  scanZones: [
+    { x: 0, y: 0.86, w: 0.62, h: 0.14 },
+    { x: 0.38, y: 0.86, w: 0.62, h: 0.14 },
+  ],
   cardData: { localVersion: localPokemonVersion, sync: (o) => syncPokemon(o) },
   // TCGdex : Cardmarket (€) et TCGplayer ($), carte par carte (cartes
   // possédées chaque semaine, fiche ouverte à la demande)

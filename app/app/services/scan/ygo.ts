@@ -3,7 +3,7 @@ import {
   detectFirstEdition,
   extractPasscodes,
   extractSetCodes,
-  nameCandidates,
+  latinNameCandidates,
   nameSimilarity,
   parseSetCode,
   type OcrLine,
@@ -85,7 +85,7 @@ async function byPasscode(lines: OcrLine[]): Promise<Found | null> {
 async function byName(lines: OcrLine[]): Promise<Found | null> {
   const ygo = (await useDatabase()).cards('ygo')
   let best: Found | null = null
-  for (const text of nameCandidates(lines)) {
+  for (const text of latinNameCandidates(lines)) {
     const words = text
       .normalize('NFD')
       .replace(/[̀-ͯ]/g, '')

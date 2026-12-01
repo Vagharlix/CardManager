@@ -21,8 +21,8 @@ export const lorcanaModule: GameModule = {
   search: lorcanaSearchEngine,
   detail: getLorcanaDetail,
   scan: identifyLorcana,
-  // bas gauche : « 205/204 • EN • 1 »
-  scanZones: [{ x: 0, y: 0.9, w: 0.55, h: 0.1 }],
+  // bas gauche : « 205/204 • EN • 1 » (« 206/204•JA•6 » en japonais)
+  scanZones: [{ x: 0, y: 0.88, w: 0.65, h: 0.12 }],
   cardData: { localVersion: localLorcanaVersion, sync: (o) => syncLorcana(o) },
   // Lorcast : TCGplayer ($), normal / foil, avec le catalogue
   prices: { currencies: ['usd'], maxAgeDays: 7, refresh: () => refreshLorcanaPrices() },

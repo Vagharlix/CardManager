@@ -22,7 +22,8 @@ export const pokemonGame: GameDefinition = {
   defaultCondition: DEFAULT_CONDITION,
   languages: [
     ...TCG_LANGUAGES,
-    { id: 'zh', label: 'Chinese' },
+    { id: 'zh', label: 'Chinese (Simplified)' },
+    { id: 'zh-tw', label: 'Chinese (Traditional)' },
     { id: 'id', label: 'Indonesian' },
     { id: 'th', label: 'Thai' },
   ],

@@ -63,9 +63,17 @@ describe('codes d’impression', () => {
     expect(parseSetCode(raw)).toMatchObject({ region, language })
   })
 
-  it('région sans langue gérée → null (langue par défaut à l’ajout)', () => {
-    expect(regionLanguage('TC')).toBeNull()
-    expect(parseSetCode('LOB-TC005')?.language).toBeNull()
+  it('région sans langue gérée → null (langue devinée, sinon par défaut à l’ajout)', () => {
+    expect(regionLanguage('XY')).toBeNull()
+    expect(parseSetCode('LOB-XY005')?.language).toBeNull()
+  })
+
+  it('OCG chinois : SC → simplifié, TC → traditionnel ; JP, KR, AE', () => {
+    expect(parseSetCode('CL02-SC001')).toMatchObject({ set: 'CL02', number: '001', region: 'SC', language: 'zh' })
+    expect(parseSetCode('DUNE-TC045')?.language).toBe('zh-tw')
+    expect(parseSetCode('PHRA-JP001')?.language).toBe('ja')
+    expect(parseSetCode('PHRA-KR001')?.language).toBe('ko')
+    expect(parseSetCode('MP25-AE050')?.language).toBe('en')
   })
 
   it.each(['hello', '123-456', 'ATK/2500 DEF/2100', '4007'])('ignore « %s »', (raw) => {

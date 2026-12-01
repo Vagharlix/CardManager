@@ -71,8 +71,8 @@
       :style="{ top: 'calc(var(--safe-top) + 4.5rem)' }"
     >
       <p>
-        camera: {{ camera.active() ? 'on' : 'off' }} · frames: {{ debug.frames }} · OCR:
-        {{ debug.lastMs }} ms · {{ debug.size }}
+        camera: {{ camera.active() ? 'on' : 'off' }} · frames: {{ debug.frames }} · OCR
+        {{ debug.script }}: {{ debug.lastMs }} ms · {{ debug.size }}
       </p>
       <p>result: {{ debug.result || '—' }}</p>
       <p v-if="debug.error" class="text-error">error: {{ debug.error }}</p>
@@ -122,10 +122,12 @@
           :item="item"
           :first-edition-on="firstEditionOn"
           :language-label="item.language ? languageLabel(item.language) : undefined"
+          :languages="languages"
           large
           @undo="undo(item.entryId)"
           @rarity="(r) => setRarity(item, r)"
           @first-edition="(v) => setFirstEdition(item, v)"
+          @language="(l) => setLanguage(item, l)"
         />
       </div>
     </section>
@@ -172,9 +174,11 @@
             :item="item"
             :first-edition-on="firstEditionOn"
             :language-label="item.language ? languageLabel(item.language) : undefined"
+            :languages="languages"
             @undo="undo(item.entryId)"
             @rarity="(r) => setRarity(item, r)"
             @first-edition="(v) => setFirstEdition(item, v)"
+            @language="(l) => setLanguage(item, l)"
           />
         </div>
       </div>
@@ -187,6 +191,7 @@ import { enhanceForOcr } from '~/utils/imageEnhance'
 import { invoke } from '@tauri-apps/api/core'
 import { addCard, removeCard, updateCard } from '~/services/collection'
 import { printingRarities } from '~/services/card/detail'
+import { getDefaultLanguage } from '~/services/settings'
 import type { ScanSessionEntry } from '~/components/ScanSessionItem.vue'
 import { gameDef } from '~/services/game'
 import {
@@ -198,12 +203,15 @@ import {
   type OcrLine,
   type ScanZone,
 } from '~/services/scan'
+import { ScriptRotation, scriptsFor, type OcrScript } from '~/services/scan/scripts'
 
 // ============================================================
 // Scan de cartes (Android) : caméra → ML Kit (plugin card-scanner)
 // → identification (code d'impression, sinon nom) → stabilisation
 // sur 2 images → ajout à la collection. Une carte n'est ré-ajoutée
 // qu'après avoir quitté l'image (plusieurs exemplaires à la suite).
+// Écritures : latin, et celles des langues du jeu (japonais, coréen,
+// chinois), à tour de rôle tant que rien n'est reconnu (cf. scan/scripts).
 // ============================================================
 
 definePageMeta({ fullscreen: true }) // mobile : ni onglets ni marge du haut
@@ -251,12 +259,14 @@ async function add(card: Identified) {
     const rarities = card.printingId ? await printingRarities(GAME, card.printingId) : []
     const rarity = rarities.length === 1 ? rarities[0]! : null
     const firstEdition = card.firstEdition || recentFirstEdition.includes(card.cardId)
+    // langue lue sur la carte (ou devinée d'après son texte), sinon la langue
+    // par défaut du jeu ; modifiable dans la liste de session
+    const language = card.language ?? (await getDefaultLanguage(GAME))
     const entryId = await addCard({
       game: GAME,
       cardId: card.cardId,
       printingId: card.printingId,
-      // langue lue dans le code d'impression, sinon la langue par défaut du jeu
-      language: card.language ?? undefined,
+      language,
       rarity,
       firstEdition,
     })
@@ -266,7 +276,7 @@ async function add(card: Identified) {
       printingId: card.printingId,
       printingLabel: card.printingLabel,
       name: card.name,
-      language: card.language,
+      language,
       firstEdition,
       rarity,
       rarities,
@@ -287,6 +297,13 @@ async function setFirstEdition(item: ScanSessionEntry, value: boolean) {
   item.firstEdition = value
 }
 
+// langue lue (ou devinée) à corriger : la carte d'une langue qui n'imprime
+// pas son code (Pokémon, Riftbound) ou dont l'écriture n'est pas lisible
+async function setLanguage(item: ScanSessionEntry, language: string) {
+  await updateCard(item.entryId, { language })
+  item.language = language
+}
+
 async function addPending() {
   if (!pending.value) return
   const card = pending.value
@@ -300,8 +317,13 @@ async function undo(entryId: string) {
 }
 
 // pipeline commun aux images réelles et au hook de test ; readZones : relit de
-// près les zones du jeu (numéro de collection) si l'impression n'est pas trouvée
-async function processLines(lines: OcrLine[], readZones?: () => Promise<OcrLine[]>) {
+// près les zones du jeu (numéro de collection) si l'impression n'est pas
+// trouvée ; script : écriture lue sur cette image
+async function processLines(
+  lines: OcrLine[],
+  readZones?: () => Promise<OcrLine[]>,
+  script?: OcrScript
+) {
   let found = await identifyCard(GAME, lines)
   if (readZones && !found?.printingId && zones.length) {
     const zoneLines = await readZones()
@@ -311,6 +333,7 @@ async function processLines(lines: OcrLine[], readZones?: () => Promise<OcrLine[
       if (again && (again.printingId || !found)) found = again
     }
   }
+  if (script) rotation.result(script, !!found)
   current.value = found
   rememberFirstEdition(found)
   debug.lines = lines.slice(0, 12).map((l) => l.text)
@@ -368,6 +391,7 @@ function toggleDebug() {
 }
 const debug = reactive({
   frames: 0,
+  script: '' as string,
   lastMs: 0,
   size: '',
   lines: [] as string[],
@@ -399,7 +423,11 @@ function jpegBase64(source: HTMLCanvasElement, quality: number): Promise<string>
   })
 }
 
-// zones du jeu relues de près, l'une après l'autre (une par image)
+// écriture de chaque image (cf. scan/scripts)
+const rotation = new ScriptRotation(scriptsFor(languages.map((l) => l.id)))
+
+// zones du jeu relues de près, l'une après l'autre (une par image) ; toujours
+// en latin (numéros, codes d'impression)
 const zones = scanZones(GAME)
 let zoneIndex = 0
 const zoneCanvas = document.createElement('canvas')
@@ -417,7 +445,10 @@ async function readZones(): Promise<OcrLine[]> {
     // image illisible (ne devrait pas arriver) : relue telle quelle
   }
   const image = await jpegBase64(zoneCanvas, 0.92)
-  const res = await invoke<{ lines: OcrLine[] }>('plugin:card-scanner|recognize', { image })
+  const res = await invoke<{ lines: OcrLine[] }>('plugin:card-scanner|recognize', {
+    image,
+    script: 'latin',
+  })
   return res.lines
 }
 
@@ -429,14 +460,19 @@ async function tick() {
     const ctx = camera.grab(canvas, 1600, frameCrop())
     if (ctx) {
       const image = await jpegBase64(canvas, 0.9)
+      const script = rotation.next()
       const t0 = performance.now()
-      const res = await invoke<{ lines: OcrLine[] }>('plugin:card-scanner|recognize', { image })
+      const res = await invoke<{ lines: OcrLine[] }>('plugin:card-scanner|recognize', {
+        image,
+        script,
+      })
       debug.lastMs = Math.round(performance.now() - t0)
+      debug.script = script
       debug.frames++
       debug.size = `${canvas.width}×${canvas.height}`
       debug.error = ''
       ocrError.value = ''
-      await processLines(res.lines, readZones)
+      await processLines(res.lines, readZones, script)
     }
   } catch (e) {
     debug.error = e instanceof Error ? e.message : String(e)

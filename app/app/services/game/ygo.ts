@@ -17,7 +17,12 @@ export const ygoGame: GameDefinition = {
   cardDb: 'cards-ygo',
   conditions: TCG_CONDITIONS,
   defaultCondition: DEFAULT_CONDITION,
-  languages: TCG_LANGUAGES,
+  // OCG : japonais, coréen, chinois simplifié (SC) et traditionnel (TC)
+  languages: [
+    ...TCG_LANGUAGES,
+    { id: 'zh', label: 'Chinese (Simplified)' },
+    { id: 'zh-tw', label: 'Chinese (Traditional)' },
+  ],
   defaultLanguage: DEFAULT_LANGUAGE,
   credits:
     'Card data and images from YGOPRODeck. Yu-Gi-Oh! is a trademark of Konami.',

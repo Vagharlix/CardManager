@@ -534,7 +534,7 @@ describe('scan', () => {
     ).toMatchObject({ cardId: base('Jinx, Rebel'), via: 'name' })
     // relecture de près du bas de carte (zone du jeu) : la ligne que l'OCR de
     // la carte entière n'avait pas lue (capture de Félix : 8 lignes, pas de numéro)
-    expect(scanZones('riftbound')).toEqual([{ x: 0, y: 0.88, w: 0.6, h: 0.12 }])
+    expect(scanZones('riftbound')).toEqual([{ x: 0, y: 0.86, w: 0.62, h: 0.14 }])
     const whole = [
       { text: '3', y: 10, h: 20 },
       { text: 'CHAMPION UNIT • JINX • ZAUN', y: 40, h: 12 },
