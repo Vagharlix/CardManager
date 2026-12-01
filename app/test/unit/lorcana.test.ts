@@ -368,4 +368,26 @@ describe('scan', () => {
     expect(byName).toMatchObject({ name: 'Cinderella - Gentle and Kind', via: 'name' })
     expect(await identifyCard('lorcana', [{ text: 'Nothing here', y: 1 }])).toBeNull()
   })
+
+  it('cartes japonaises et chinoises : « 205/204•JA•1 », « JA-1 » (nom illisible en latin)', async () => {
+    const hades = card('Hades', 'King of Olympus', '1', '205').id
+    expect(
+      await identifyCard('lorcana', [
+        { text: 'ハデス', y: 1 },
+        { text: '205/204•JA•1', y: 90 },
+      ])
+    ).toMatchObject({ cardId: hades, language: 'ja' })
+    expect(await identifyCard('lorcana', [{ text: '205/204 JA-1', y: 90 }])).toMatchObject({
+      cardId: hades,
+      language: 'ja',
+    })
+    expect(await identifyCard('lorcana', [{ text: '205/204 • ZH • 1', y: 90 }])).toMatchObject({
+      cardId: hades,
+      language: 'zh',
+    })
+    expect(await identifyCard('lorcana', [{ text: '205/204 • IT • 1', y: 90 }])).toMatchObject({
+      cardId: hades,
+      language: 'it',
+    })
+  })
 })

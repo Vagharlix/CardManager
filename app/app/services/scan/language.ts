@@ -37,14 +37,20 @@ const STOPWORDS: Record<string, string[]> = {
 const SIMPLIFIED = new Set([...'对这张时为将个点伤击场选从弃与后发动战斗们宝梦进级态换损数当会让种类并无则头币边双'])
 const TRADITIONAL = new Set([...'對這張時為將個點傷擊場選從棄與後發動戰鬥們寶夢進級態換損數當會讓種類並無則頭幣邊雙'])
 
-export function chineseVariant(text: string): 'zh' | 'zh-tw' {
+// null : aucun de ces caractères (un nom de carte seul, souvent)
+export function chineseVariantOf(text: string): 'zh' | 'zh-tw' | null {
   let simp = 0
   let trad = 0
   for (const ch of text) {
     if (SIMPLIFIED.has(ch)) simp++
     else if (TRADITIONAL.has(ch)) trad++
   }
+  if (!simp && !trad) return null
   return trad > simp ? 'zh-tw' : 'zh'
+}
+
+export function chineseVariant(text: string): 'zh' | 'zh-tw' {
+  return chineseVariantOf(text) ?? 'zh'
 }
 
 const SETS = Object.fromEntries(Object.entries(STOPWORDS).map(([l, w]) => [l, new Set(w)]))

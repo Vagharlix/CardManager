@@ -122,10 +122,16 @@ export default defineNuxtPlugin(() => {
   }
 
   // base Pokémon : écrit un échantillon TCGdex (extensions + cartes) avec le
-  // vrai importeur, sans réseau
-  ;(window as any).__seedPokemon = async (sample: { sets: unknown[]; cards: unknown[] }) => {
-    const { seedPokemon } = await import('~/services/pokemonData/sync')
-    return seedPokemon(sample.sets as never, sample.cards as never)
+  // vrai importeur, sans réseau ; asia : catalogue asiatique (échantillon par
+  // langue), sinon retiré
+  ;(window as any).__seedPokemon = async (sample: {
+    sets: unknown[]
+    cards: unknown[]
+    asia?: unknown[]
+  }) => {
+    const { seedPokemon, removeAsian } = await import('~/services/pokemonData/sync')
+    if (!sample.asia) await removeAsian((await useDatabase()).cards('pokemon') as never)
+    return seedPokemon(sample.sets as never, sample.cards as never, sample.asia as never)
   }
 
   // prix donnés par le spec (captures du README : vrais prix récupérés à part),

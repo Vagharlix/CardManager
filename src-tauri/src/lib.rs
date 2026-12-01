@@ -192,12 +192,20 @@ pub fn run() {
         kind: MigrationKind::Up,
     }];
 
-    let pokemon_migrations = vec![Migration {
-        version: 1,
-        description: "initial pokemon schema",
-        sql: include_str!("../migrations/pokemon/001_initial.sql"),
-        kind: MigrationKind::Up,
-    }];
+    let pokemon_migrations = vec![
+        Migration {
+            version: 1,
+            description: "initial pokemon schema",
+            sql: include_str!("../migrations/pokemon/001_initial.sql"),
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 2,
+            description: "editions (international, asian) and translated names",
+            sql: include_str!("../migrations/pokemon/002_editions.sql"),
+            kind: MigrationKind::Up,
+        },
+    ];
 
     let builder = tauri::Builder::default();
 

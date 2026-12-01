@@ -31,6 +31,18 @@ export function scanZones(game: string): ScanZone[] {
   return gameModuleOrNull(game)?.scanZones ?? []
 }
 
+// rien de reconnu : édition du jeu à installer pour reconnaître cette carte
+// (Pokémon : cartes asiatiques), avec son libellé
+export async function scanEditionHint(
+  game: string,
+  lines: OcrLine[]
+): Promise<{ edition: string; label: string; description: string } | null> {
+  const mod = gameModuleOrNull(game)
+  const hint = mod?.scanHint ? await mod.scanHint(lines).catch(() => null) : null
+  const def = hint && mod?.cardData?.editions?.find((e) => e.id === hint.edition)
+  return def ? { edition: def.id, label: def.label, description: def.description } : null
+}
+
 // lignes d'une 2e lecture (zone agrandie) ajoutées sous celles de la carte
 // entière : elles ne passent jamais pour le nom (lu en haut de la carte)
 export function withZoneLines(lines: OcrLine[], zoneLines: OcrLine[]): OcrLine[] {

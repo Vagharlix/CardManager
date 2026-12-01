@@ -314,6 +314,25 @@
         <p v-if="isSyncing" class="text-xs text-muted" data-sync-status>
           {{ syncStatus }} · {{ syncProgress }}%
         </p>
+        <!-- éditions facultatives (Pokémon : cartes asiatiques) -->
+        <div
+          v-for="e in editions"
+          :key="e.id"
+          class="flex items-start justify-between gap-3"
+          :data-card-edition="e.id"
+          :data-enabled="enabledEditions.includes(e.id) || undefined"
+        >
+          <div class="space-y-0.5 min-w-0">
+            <p class="text-sm font-medium">{{ e.label }}</p>
+            <p class="text-xs text-muted">{{ e.description }}</p>
+          </div>
+          <USwitch
+            :id="`card-edition-${e.id}`"
+            :model-value="enabledEditions.includes(e.id)"
+            :disabled="isSyncing"
+            @update:model-value="(v: boolean) => toggleEdition(e.id, v)"
+          />
+        </div>
         <p class="text-xs text-muted">
           Updates only download and write what changed, in the background. “Download everything
           again” rebuilds the whole card database (needs a connection, a few minutes). Your
@@ -430,8 +449,10 @@ import {
   isSyncing,
   syncStatus,
   syncProgress,
+  cardEditions,
+  setEditionEnabled,
 } from '~/services/cardData'
-import { getShareOwnerName, setShareOwnerName } from '~/services/settings'
+import { getGameEditions, getShareOwnerName, setShareOwnerName } from '~/services/settings'
 import { gameModuleOrNull } from '~/services/game/modules'
 import {
   CURRENCIES,
@@ -638,10 +659,20 @@ async function refreshVersion() {
   }
 }
 
+// éditions facultatives de la base du jeu affiché
+const editions = cardEditions(GAME)
+const enabledEditions = ref<string[]>([])
+async function toggleEdition(id: string, on: boolean) {
+  enabledEditions.value = on
+    ? [...new Set([...enabledEditions.value, id])]
+    : enabledEditions.value.filter((e) => e !== id)
+  await runSync(false, () => setEditionEnabled(GAME, id, on))
+}
+
 // mise à jour en arrière-plan (indicateur d'app.vue) : bilan en notification
-async function runSync(force: boolean) {
+async function runSync(force: boolean, start?: () => ReturnType<typeof syncCardData>) {
   try {
-    const r = await syncCardData(GAME, { force })
+    const r = await (start ? start() : syncCardData(GAME, { force }))
     if (!r) return // une mise à jour était déjà en cours
     const changes = r.changed + r.removed
     toast.add({
@@ -832,5 +863,6 @@ onMounted(async () => {
   refreshCacheSize()
   refreshVersion()
   refreshPricesAt()
+  enabledEditions.value = await getGameEditions(GAME)
 })
 </script>

@@ -556,5 +556,14 @@ describe('scan', () => {
       via: 'name',
     })
     expect(await identifyCard('riftbound', [{ text: 'Totally Unknown Card', y: 5 }])).toBeNull()
+    // carte chinoise (même extension, même numéro) : langue d'après l'écriture,
+    // lue par le modèle chinois de l'OCR
+    expect(
+      await identifyCard('riftbound', [
+        { text: '金克丝，爆破鬼才', y: 5 },
+        { text: '对一个单位造成伤害。', y: 400 },
+        { text: 'OGN • 030/298', y: 900 },
+      ])
+    ).toMatchObject({ cardId: byRiotId('ogn-030-298'), language: 'zh' })
   })
 })

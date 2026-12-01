@@ -43,6 +43,20 @@ export interface CardDataSource {
   // seules les cartes nouvelles / modifiées sont écrites (null = rien fait,
   // une mise à jour était déjà en cours)
   sync(options?: { force?: boolean; auto?: boolean }): Promise<CardDataReport | null>
+  // éditions facultatives (Pokémon : cartes asiatiques), activées dans les
+  // réglages du jeu (settings : '<jeu>.editions') ou proposées par le scan
+  editions?: CardEdition[]
+}
+
+export interface CardEdition {
+  id: string // 'asia'
+  label: string // « Asian cards »
+  description: string // ce qu'elle contient, taille approximative
+}
+
+// proposition du scan : une carte d'une édition non installée a été lue
+export interface ScanHint {
+  edition: string
 }
 
 // bilan d'une mise à jour (affiché dans les réglages)
@@ -91,6 +105,8 @@ export interface GameModule {
   scan?: (lines: OcrLine[]) => Promise<Identified | null>
   // zones relues de près (agrandies) quand le scan n'a pas trouvé l'impression
   scanZones?: ScanZone[]
+  // rien de reconnu : une édition non installée en serait-elle la cause ?
+  scanHint?: (lines: OcrLine[]) => Promise<ScanHint | null>
   // absent = base de cartes fournie autrement (tests)
   cardData?: CardDataSource
   // absent = pas de prix pour ce jeu

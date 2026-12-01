@@ -333,4 +333,27 @@ describe('scan', () => {
     expect(ids('Delver of Secrets // Insectile Aberration')).toContain(delver!.cardId)
     expect(await identifyCard('mtg', [{ text: 'Totally Unknown Card', y: 5 }])).toBeNull()
   })
+
+  it('toutes les langues : le bas de carte (en latin) donne l’impression et la langue', async () => {
+    const jace = id('Jace, the Mind Sculptor')
+    // japonais : nom lu par le modèle japonais, inconnu de la base (anglaise)
+    expect(
+      await identifyCard('mtg', [
+        { text: '精神を刻む者、ジェイス', y: 5 },
+        { text: '031/145 M', y: 900 },
+        { text: 'WWK • JA', y: 920 },
+      ])
+    ).toMatchObject({ cardId: jace, language: 'ja', via: 'setcode' })
+    const bottom = (lang: string) => [
+      { text: '031/145 M', y: 900 },
+      { text: `WWK • ${lang}`, y: 920 },
+    ]
+    expect(await identifyCard('mtg', bottom('KO'))).toMatchObject({ cardId: jace, language: 'ko' })
+    expect(await identifyCard('mtg', bottom('RU'))).toMatchObject({ cardId: jace, language: 'ru' })
+    expect(await identifyCard('mtg', bottom('CS'))).toMatchObject({ cardId: jace, language: 'zh' })
+    expect(await identifyCard('mtg', bottom('CT'))).toMatchObject({ cardId: jace, language: 'zh-tw' })
+    expect(await identifyCard('mtg', bottom('PT'))).toMatchObject({ cardId: jace, language: 'pt' })
+    // nom japonais seul : jamais pris pour un nom anglais mal lu
+    expect(await identifyCard('mtg', [{ text: '精神を刻む者、ジェイス', y: 5 }])).toBeNull()
+  })
 })

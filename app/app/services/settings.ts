@@ -152,7 +152,7 @@ export async function hasUserData(): Promise<boolean> {
 // override if set, else the game's default from the registry.
 // ============================================================
 
-export type GameSettingKey = 'default_condition' | 'default_language'
+export type GameSettingKey = 'default_condition' | 'default_language' | 'editions'
 
 function gameKey(game: string, key: GameSettingKey): string {
   return `${game}.${key}`
@@ -179,6 +179,17 @@ export async function getDefaultCondition(game: string): Promise<string> {
 
 export async function getDefaultLanguage(game: string): Promise<string> {
   return (await getGameOverride(game, 'default_language')) ?? fallbackLanguage(game)
+}
+
+// éditions facultatives de la base de cartes d'un jeu (Pokémon : 'asia', les
+// cartes asiatiques), « asia » ; synchronisé entre appareils : une collection
+// qui en contient les montre partout
+export async function getGameEditions(game: string): Promise<string[]> {
+  return decodeEnabledGames((await getGameOverride(game, 'editions')) ?? '')
+}
+
+export async function setGameEditions(game: string, editions: string[]): Promise<void> {
+  await setGameSetting(game, 'editions', [...new Set(editions)].join(','))
 }
 
 export interface GameSettings {

@@ -277,6 +277,39 @@ describe('identification (YGO)', () => {
     })
   })
 
+  it('OCG (japonais, coréen) et chinois : code d’impression → carte et langue de la région', async () => {
+    // nom japonais (lu par le modèle japonais de l'OCR) : jamais pris pour un nom anglais
+    expect(
+      await identifyCard('ygo', [
+        { text: 'ブラック・マジシャン', y: 5 },
+        { text: 'LOB-JP005', y: 500 },
+      ])
+    ).toMatchObject({ cardId: DM, printingId: 'LOB-EN005', language: 'ja' })
+    expect(await identifyCard('ygo', [{ text: 'LOB-KR005' }])).toMatchObject({ cardId: DM, language: 'ko' })
+    expect(await identifyCard('ygo', [{ text: 'LOB-SC005' }])).toMatchObject({ cardId: DM, language: 'zh' })
+    expect(await identifyCard('ygo', [{ text: 'LOB-TC005' }])).toMatchObject({ cardId: DM, language: 'zh-tw' })
+    expect(await identifyCard('ygo', [{ text: 'LOB-AE005' }])).toMatchObject({ cardId: DM, language: 'en' })
+  })
+
+  it('sans code : le passcode (le même dans toutes les langues), langue d’après l’écriture', async () => {
+    expect(
+      await identifyCard('ygo', [
+        { text: 'ブラック・マジシャン', y: 5 },
+        { text: '魔法使い族／通常', y: 300 },
+        { text: '46986414', y: 900 },
+      ])
+    ).toMatchObject({ cardId: DM, via: 'passcode', language: 'ja' })
+    expect(
+      await identifyCard('ygo', [
+        { text: '블랙 매지션', y: 5 },
+        { text: '마법사족 / 일반', y: 300 },
+        { text: '46986414', y: 900 },
+      ])
+    ).toMatchObject({ cardId: DM, language: 'ko' })
+    // nom japonais seul : rien (les noms connus sont anglais), pas une carte au hasard
+    expect(await identifyCard('ygo', [{ text: 'ブラック・マジシャン', y: 5 }])).toBeNull()
+  })
+
   it('1re édition lue sur la carte, quelle que soit la façon de l’identifier', async () => {
     const r = await identifyCard('ygo', [{ text: 'LOB-EN005' }, { text: '1st Edition' }])
     expect(r).toMatchObject({ cardId: DM, firstEdition: true })

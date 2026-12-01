@@ -11,6 +11,13 @@ import { priceNumber, type PriceWrite } from '~/services/priceRows'
 //    carte (cf. sync.ts).
 // Le jeu numérique TCG Pocket (série « tcgp ») est écarté.
 // Une carte = une impression ; carte logique = empreinte de la carte en jeu.
+// Deux catalogues (cf. migration pokemon 002) :
+//  - international : les cartes anglaises, et le nom de chacune en français,
+//    allemand, italien, espagnol, portugais (mêmes extensions, mêmes numéros) ;
+//  - asiatique (facultatif) : japonais, chinois, thaï, indonésien, coréen —
+//    d'autres extensions, numérotées autrement. Une impression par id
+//    TCGdex, préfixé « asia- », données de la 1re langue qui l'a (le
+//    japonais est le plus complet), nom dans chaque langue.
 // ============================================================
 
 export interface TcgdexSet {
@@ -56,6 +63,23 @@ export interface TcgdexCard {
 }
 
 export const PK_POCKET_SERIE = 'tcgp'
+
+// catalogue international : langues dont on ne prend que les noms
+export const PK_INTL_LANGS = ['fr', 'de', 'it', 'es', 'pt'] as const
+// catalogue asiatique : langues de TCGdex, dans l'ordre où l'on prend les
+// données d'une carte présente dans plusieurs
+export const PK_ASIAN_LANGS = ['ja', 'zh-tw', 'th', 'id', 'zh-cn', 'ko'] as const
+export const ASIA_PREFIX = 'asia-'
+// édition facultative (réglage '<jeu>.editions') : les cartes asiatiques.
+// Ici (module pur) et pas dans sync.ts : le module du jeu la lit au
+// chargement, et sync.ts est dans le cycle prices → modules (cf. CLAUDE.md §8)
+export const ASIA_EDITION = 'asia'
+export const asiaId = (id: string) => `${ASIA_PREFIX}${id}`
+export const isAsianId = (id: string) => id.startsWith(ASIA_PREFIX)
+// langue d'un exemplaire (langues de l'appli) d'après la langue d'un catalogue
+export function pkCopyLanguage(catalogLang: string): string {
+  return catalogLang === 'zh-cn' ? 'zh' : catalogLang
+}
 export const PK_CATEGORIES = ['Pokemon', 'Trainer', 'Energy'] as const
 export const PK_TYPES = [
   'Grass',
@@ -164,6 +188,9 @@ export interface CardRow {
 export interface PrintRow {
   id: string
   root: string
+  lang: string // 'en' (catalogue international) ou langue asiatique d'où viennent les données
+  tcgdexId: string // id TCGdex (sans « asia- »)
+  setCode: string | null // code d'extension imprimé (« SV4a ») : impressions asiatiques
   setId: string
   setName: string
   localId: string
@@ -182,11 +209,19 @@ export interface LegalityRow {
   status: string
 }
 
+// nom d'une impression dans une autre langue (« Bulbizarre », « エモンガ »)
+export interface NameRow {
+  cardId: string
+  lang: string
+  name: string
+}
+
 export interface PokemonData {
-  sets: TcgdexSet[]
+  sets: (TcgdexSet & { lang?: string })[]
   prints: PrintRow[]
   cards: Map<string, CardRow & { defaultPrint: string }>
   legality: LegalityRow[]
+  names: NameRow[]
 }
 
 const pairs = (list: TcgdexCard['weaknesses']) =>
@@ -234,7 +269,13 @@ function printKey(p: PrintRow): string {
   ].join('|')
 }
 
-export function mapPokemon(allSets: TcgdexSet[], cards: Iterable<TcgdexCard>): PokemonData {
+// names : nom de chaque carte (par id) dans les autres langues du catalogue
+// international ; seuls ceux qui diffèrent du nom anglais sont gardés
+export function mapPokemon(
+  allSets: TcgdexSet[],
+  cards: Iterable<TcgdexCard>,
+  names?: Map<string, Map<string, string>>
+): PokemonData {
   const pocket = new Set(allSets.filter((s) => s.serie?.id === PK_POCKET_SERIE).map((s) => s.id))
   const sets = allSets.filter((s) => !pocket.has(s.id))
   const setById = new Map(sets.map((s) => [s.id, s]))
@@ -252,6 +293,9 @@ export function mapPokemon(allSets: TcgdexSet[], cards: Iterable<TcgdexCard>): P
     const p: PrintRow = {
       id: c.id,
       root: row.root,
+      lang: 'en',
+      tcgdexId: c.id,
+      setCode: null,
       setId: c.set.id,
       setName: c.set.name ?? set.name,
       localId: String(c.localId),
@@ -283,7 +327,94 @@ export function mapPokemon(allSets: TcgdexSet[], cards: Iterable<TcgdexCard>): P
   }
   const out = new Map<string, CardRow & { defaultPrint: string }>()
   for (const [root, { best: _, ...row }] of logical) out.set(root, row)
-  return { sets, prints, cards: out, legality }
+  const nameRows: NameRow[] = []
+  for (const [lang, byId] of names ?? []) {
+    for (const p of prints) {
+      const local = byId.get(p.id)?.trim()
+      const english = out.get(p.root)?.name
+      if (local && local.toLowerCase() !== english?.toLowerCase()) nameRows.push({ cardId: p.id, lang, name: local })
+    }
+  }
+  return { sets, prints, cards: out, legality, names: nameRows }
+}
+
+export interface AsianCatalog {
+  lang: string // 'ja', 'zh-tw'…
+  sets: TcgdexSet[]
+  cards: Iterable<TcgdexCard>
+}
+
+// catalogue asiatique : `catalogs` dans l'ordre de PK_ASIAN_LANGS (la 1re
+// langue qui a une carte en donne les données ; l'image d'une autre langue
+// quand elle n'en a pas). Cartes logiques à part (« pka_ » : les noms et
+// textes ne sont pas les mêmes qu'en anglais), jamais légales en Standard /
+// Expanded (tournois internationaux).
+export function mapPokemonAsia(catalogs: AsianCatalog[]): PokemonData {
+  const setById = new Map<string, TcgdexSet & { lang: string }>()
+  for (const cat of catalogs)
+    for (const s of cat.sets)
+      if (s?.id && s.serie?.id !== PK_POCKET_SERIE && !setById.has(s.id))
+        setById.set(s.id, { ...s, lang: cat.lang })
+  const prints = new Map<string, PrintRow>()
+  const logical = new Map<string, CardRow & { defaultPrint: string; best: PrintRow }>()
+  const names = new Map<string, NameRow>()
+  for (const cat of catalogs) {
+    for (const c of cat.cards) {
+      if (!c?.id || !c.name || !c.set?.id) continue
+      const set = setById.get(c.set.id)
+      if (!set) continue
+      const id = asiaId(c.id)
+      names.set(`${id}|${cat.lang}`, { cardId: id, lang: cat.lang, name: c.name.trim() })
+      const known = prints.get(id)
+      if (known) {
+        // carte déjà vue dans une langue prioritaire : son image, si elle n'en a pas
+        if (!known.imageHint) known.imageHint = imageHint(c.image)
+        continue
+      }
+      const row = { ...cardRow(c), root: `pka_${rootOf(c).slice(3)}` }
+      const p: PrintRow = {
+        id,
+        root: row.root,
+        lang: cat.lang,
+        tcgdexId: c.id,
+        setCode: c.set.id,
+        setId: asiaId(c.set.id),
+        setName: set.name ?? c.set.name,
+        localId: String(c.localId),
+        setOfficial: set.cardCount?.official ?? c.set.cardCount?.official ?? null,
+        rarity: c.rarity && c.rarity !== 'None' ? c.rarity : null,
+        regulationMark: c.regulationMark && c.regulationMark !== 'None' ? c.regulationMark.toUpperCase() : null,
+        illustrator: c.illustrator ?? null,
+        releasedAt: set.releaseDate?.slice(0, 10) ?? null,
+        variants: Object.entries(c.variants ?? {})
+          .filter(([, on]) => on)
+          .map(([k]) => k)
+          .join(','),
+        imageHint: imageHint(c.image),
+      }
+      prints.set(id, p)
+      const best = logical.get(row.root)
+      if (!best || printKey(p) < printKey(best.best)) logical.set(row.root, { ...row, defaultPrint: p.id, best: p })
+    }
+  }
+  // impression par défaut recalculée : une image a pu arriver d'une autre langue
+  for (const p of prints.values()) {
+    const l = logical.get(p.root)!
+    if (printKey(p) < printKey(l.best)) logical.set(p.root, { ...l, defaultPrint: p.id, best: p })
+  }
+  const out = new Map<string, CardRow & { defaultPrint: string }>()
+  const legality: LegalityRow[] = []
+  for (const [root, { best: _, ...row }] of logical) {
+    out.set(root, row)
+    for (const format of PK_FORMATS) legality.push({ root, format, status: 'not_legal' })
+  }
+  return {
+    sets: [...setById.values()].map((s) => ({ ...s, id: asiaId(s.id) })),
+    prints: [...prints.values()],
+    cards: out,
+    legality,
+    names: [...names.values()],
+  }
 }
 
 export function printHash(p: PrintRow, c: CardRow | undefined, isDefault: boolean): string {
@@ -332,6 +463,9 @@ export const CARD_COLS = ['id', 'name', 'image_url', 'image_url_small', 'image_u
 export const PRINT_COLS = [
   'card_id',
   'root',
+  'lang',
+  'tcgdex_id',
+  'set_code',
   'set_id',
   'set_name',
   'local_id',
@@ -372,6 +506,9 @@ export function printColumns(p: PrintRow): unknown[] {
   return [
     p.id,
     p.root,
+    p.lang,
+    p.tcgdexId,
+    p.setCode,
     p.setId,
     p.setName,
     p.localId,

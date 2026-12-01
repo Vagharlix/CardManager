@@ -97,6 +97,12 @@
         :title="camera.error.value || ocrError"
         class="mb-2 shrink-0"
       />
+      <ScanEditionHint
+        v-if="editionHint"
+        :hint="editionHint"
+        @download="downloadEdition"
+        @dismiss="dismissEdition"
+      />
       <div class="flex items-center gap-2 mb-2 shrink-0">
         <h2 class="flex-1 text-lg font-bold" :data-scan-count="session.length">
           Added: {{ session.length }}
@@ -145,6 +151,12 @@
       <p class="text-sm" :data-scan-current="current?.cardId ?? ''">
         {{ current ? current.name : '' }}
       </p>
+      <ScanEditionHint
+        v-if="editionHint"
+        :hint="editionHint"
+        @download="downloadEdition"
+        @dismiss="dismissEdition"
+      />
       <div class="flex items-center gap-3 shrink-0">
         <label class="flex items-center gap-2 text-sm flex-1">
           <USwitch id="scan-auto-add" v-model="autoAdd" size="sm" />
@@ -192,10 +204,12 @@ import { invoke } from '@tauri-apps/api/core'
 import { addCard, removeCard, updateCard } from '~/services/collection'
 import { printingRarities } from '~/services/card/detail'
 import { getDefaultLanguage } from '~/services/settings'
+import { setEditionEnabled } from '~/services/cardData'
 import type { ScanSessionEntry } from '~/components/ScanSessionItem.vue'
 import { gameDef } from '~/services/game'
 import {
   identifyCard,
+  scanEditionHint,
   scanZones,
   withZoneLines,
   ScanStabilizer,
@@ -297,6 +311,35 @@ async function setFirstEdition(item: ScanSessionEntry, value: boolean) {
   item.firstEdition = value
 }
 
+// édition du jeu à télécharger pour reconnaître la carte lue (proposée une
+// fois par session de scan)
+const editionHint = ref<{ edition: string; label: string; description: string } | null>(null)
+let editionAsked = false
+function dismissEdition() {
+  editionHint.value = null
+  editionAsked = true
+}
+async function downloadEdition() {
+  const hint = editionHint.value
+  dismissEdition()
+  if (!hint) return
+  toast.add({
+    title: `Downloading ${hint.label.toLowerCase()}…`,
+    description: 'These cards are recognized as soon as the download is done.',
+    icon: 'i-lucide-download',
+  })
+  try {
+    await setEditionEnabled(GAME, hint.edition, true)
+    toast.add({ title: `${hint.label} downloaded`, icon: 'i-lucide-check', color: 'success' })
+  } catch (e) {
+    toast.add({
+      title: 'Download failed',
+      description: e instanceof Error ? e.message : String(e),
+      color: 'error',
+    })
+  }
+}
+
 // langue lue (ou devinée) à corriger : la carte d'une langue qui n'imprime
 // pas son code (Pokémon, Riftbound) ou dont l'écriture n'est pas lisible
 async function setLanguage(item: ScanSessionEntry, language: string) {
@@ -334,6 +377,8 @@ async function processLines(
     }
   }
   if (script) rotation.result(script, !!found)
+  // rien de reconnu : carte d'une édition non installée (Pokémon asiatique) ?
+  if (!found && !editionHint.value && !editionAsked) editionHint.value = await scanEditionHint(GAME, lines)
   current.value = found
   rememberFirstEdition(found)
   debug.lines = lines.slice(0, 12).map((l) => l.text)

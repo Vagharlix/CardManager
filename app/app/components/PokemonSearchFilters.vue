@@ -15,6 +15,20 @@
     <UAccordion :items="sections" type="multiple" :default-value="['kind', 'types']">
       <template #kind-body>
         <div class="space-y-3 pb-2">
+          <!-- cartes asiatiques installées : internationales / asiatiques -->
+          <div v-if="hasAsian" class="flex flex-wrap gap-1.5" id="pk-edition-filter">
+            <UButton
+              v-for="e in EDITION_ITEMS"
+              :key="e.value"
+              :data-pk-edition="e.value"
+              :label="e.label"
+              size="xs"
+              class="rounded-full"
+              color="neutral"
+              :variant="local.edition === e.value ? 'solid' : 'outline'"
+              @click="toggleEdition(e.value)"
+            />
+          </div>
           <div class="flex flex-wrap gap-1.5">
             <UButton
               v-for="c in CATEGORY_ITEMS"
@@ -101,6 +115,7 @@
 import {
   PK_STAGES,
   PK_TRAINER_TYPES,
+  pokemonHasAsianCards,
   pokemonRegulationMarks,
   type PokemonFilters,
 } from '~/services/search/pokemon'
@@ -133,6 +148,14 @@ const stageItems = [
   ...PK_STAGES.map((s) => ({ label: STAGE_LABELS[s] ?? s, value: s })),
 ]
 const trainerItems = [{ label: 'Any', value: ANY }, ...PK_TRAINER_TYPES.map((t) => ({ label: t, value: t }))]
+const EDITION_ITEMS = [
+  { label: 'International', value: 'intl' as const },
+  { label: 'Asian', value: 'asia' as const },
+]
+const hasAsian = ref(false)
+function toggleEdition(e: 'intl' | 'asia') {
+  local.edition = local.edition === e ? undefined : e
+}
 const marks = ref<string[]>([])
 const regulationItems = computed(() => [
   { label: 'Any', value: ANY },
@@ -140,6 +163,7 @@ const regulationItems = computed(() => [
 ])
 onMounted(async () => {
   marks.value = await pokemonRegulationMarks().catch(() => [])
+  hasAsian.value = await pokemonHasAsianCards().catch(() => false)
 })
 
 function toggleCategory(c: string) {
