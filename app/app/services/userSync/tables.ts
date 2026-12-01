@@ -24,7 +24,7 @@ export interface SyncTable {
 // Réglages partagés entre appareils ; les autres (limite du cache d'images…)
 // dépendent de l'appareil.
 const SYNCED_SETTING =
-  /^(share_owner_name|favorite_game|show_game_picker|price_currency|enabled_games|[a-z0-9_]+\.default_(condition|language))$/
+  /^(share_owner_name|favorite_game|show_game_picker|price_currency|enabled_games|[a-z0-9_]+\.default_(condition|language)|[a-z0-9_]+\.editions)$/
 
 const inContainer = (column: string) => ({ column, table: 'containers' })
 

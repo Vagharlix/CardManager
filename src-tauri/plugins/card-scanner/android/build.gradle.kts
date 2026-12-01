@@ -21,7 +21,12 @@ android {
 }
 
 dependencies {
-    // modèle latin embarqué dans l'APK : fonctionne hors ligne, sans Play Services
+    // modèles embarqués dans l'APK : fonctionnent hors ligne, sans Play
+    // Services. Latin (numéros, codes, cartes occidentales) ; japonais,
+    // coréen et chinois (~4 Mo chacun) : ils lisent aussi le latin
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     implementation(project(":tauri-android"))
 }

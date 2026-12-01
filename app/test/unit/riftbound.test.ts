@@ -534,7 +534,7 @@ describe('scan', () => {
     ).toMatchObject({ cardId: base('Jinx, Rebel'), via: 'name' })
     // relecture de près du bas de carte (zone du jeu) : la ligne que l'OCR de
     // la carte entière n'avait pas lue (capture de Félix : 8 lignes, pas de numéro)
-    expect(scanZones('riftbound')).toEqual([{ x: 0, y: 0.88, w: 0.6, h: 0.12 }])
+    expect(scanZones('riftbound')).toEqual([{ x: 0, y: 0.86, w: 0.62, h: 0.14 }])
     const whole = [
       { text: '3', y: 10, h: 20 },
       { text: 'CHAMPION UNIT • JINX • ZAUN', y: 40, h: 12 },
@@ -556,5 +556,14 @@ describe('scan', () => {
       via: 'name',
     })
     expect(await identifyCard('riftbound', [{ text: 'Totally Unknown Card', y: 5 }])).toBeNull()
+    // carte chinoise (même extension, même numéro) : langue d'après l'écriture,
+    // lue par le modèle chinois de l'OCR
+    expect(
+      await identifyCard('riftbound', [
+        { text: '金克丝，爆破鬼才', y: 5 },
+        { text: '对一个单位造成伤害。', y: 400 },
+        { text: 'OGN • 030/298', y: 900 },
+      ])
+    ).toMatchObject({ cardId: byRiotId('ogn-030-298'), language: 'zh' })
   })
 })

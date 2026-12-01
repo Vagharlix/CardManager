@@ -20,8 +20,8 @@ export const mtgModule: GameModule = {
   search: mtgSearchEngine,
   detail: getMtgDetail,
   scan: identifyMtg,
-  // bas gauche : « 0280 U » / « BLB • EN »
-  scanZones: [{ x: 0, y: 0.88, w: 0.6, h: 0.12 }],
+  // bas gauche : « 0280 U » / « BLB • EN » (toutes les langues : « BLB • JA »)
+  scanZones: [{ x: 0, y: 0.86, w: 0.62, h: 0.14 }],
   cardData: { localVersion: localMtgVersion, sync: syncMtg },
   // Scryfall : TCGplayer ($) et Cardmarket (€), normal / foil, par impression
   prices: { currencies: ['eur', 'usd'], maxAgeDays: 7, perCard: true, refresh: refreshMtgPrices },

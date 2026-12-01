@@ -63,9 +63,17 @@ describe('codes d’impression', () => {
     expect(parseSetCode(raw)).toMatchObject({ region, language })
   })
 
-  it('région sans langue gérée → null (langue par défaut à l’ajout)', () => {
-    expect(regionLanguage('TC')).toBeNull()
-    expect(parseSetCode('LOB-TC005')?.language).toBeNull()
+  it('région sans langue gérée → null (langue devinée, sinon par défaut à l’ajout)', () => {
+    expect(regionLanguage('XY')).toBeNull()
+    expect(parseSetCode('LOB-XY005')?.language).toBeNull()
+  })
+
+  it('OCG chinois : SC → simplifié, TC → traditionnel ; JP, KR, AE', () => {
+    expect(parseSetCode('CL02-SC001')).toMatchObject({ set: 'CL02', number: '001', region: 'SC', language: 'zh' })
+    expect(parseSetCode('DUNE-TC045')?.language).toBe('zh-tw')
+    expect(parseSetCode('PHRA-JP001')?.language).toBe('ja')
+    expect(parseSetCode('PHRA-KR001')?.language).toBe('ko')
+    expect(parseSetCode('MP25-AE050')?.language).toBe('en')
   })
 
   it.each(['hello', '123-456', 'ATK/2500 DEF/2100', '4007'])('ignore « %s »', (raw) => {
@@ -267,6 +275,39 @@ describe('identification (YGO)', () => {
       score: 1,
       language: null,
     })
+  })
+
+  it('OCG (japonais, coréen) et chinois : code d’impression → carte et langue de la région', async () => {
+    // nom japonais (lu par le modèle japonais de l'OCR) : jamais pris pour un nom anglais
+    expect(
+      await identifyCard('ygo', [
+        { text: 'ブラック・マジシャン', y: 5 },
+        { text: 'LOB-JP005', y: 500 },
+      ])
+    ).toMatchObject({ cardId: DM, printingId: 'LOB-EN005', language: 'ja' })
+    expect(await identifyCard('ygo', [{ text: 'LOB-KR005' }])).toMatchObject({ cardId: DM, language: 'ko' })
+    expect(await identifyCard('ygo', [{ text: 'LOB-SC005' }])).toMatchObject({ cardId: DM, language: 'zh' })
+    expect(await identifyCard('ygo', [{ text: 'LOB-TC005' }])).toMatchObject({ cardId: DM, language: 'zh-tw' })
+    expect(await identifyCard('ygo', [{ text: 'LOB-AE005' }])).toMatchObject({ cardId: DM, language: 'en' })
+  })
+
+  it('sans code : le passcode (le même dans toutes les langues), langue d’après l’écriture', async () => {
+    expect(
+      await identifyCard('ygo', [
+        { text: 'ブラック・マジシャン', y: 5 },
+        { text: '魔法使い族／通常', y: 300 },
+        { text: '46986414', y: 900 },
+      ])
+    ).toMatchObject({ cardId: DM, via: 'passcode', language: 'ja' })
+    expect(
+      await identifyCard('ygo', [
+        { text: '블랙 매지션', y: 5 },
+        { text: '마법사족 / 일반', y: 300 },
+        { text: '46986414', y: 900 },
+      ])
+    ).toMatchObject({ cardId: DM, language: 'ko' })
+    // nom japonais seul : rien (les noms connus sont anglais), pas une carte au hasard
+    expect(await identifyCard('ygo', [{ text: 'ブラック・マジシャン', y: 5 }])).toBeNull()
   })
 
   it('1re édition lue sur la carte, quelle que soit la façon de l’identifier', async () => {

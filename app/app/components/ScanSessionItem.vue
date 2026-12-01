@@ -15,7 +15,9 @@
         <p class="text-sm truncate" :class="large && 'font-semibold'">{{ item.name }}</p>
         <p class="text-xs text-muted">
           {{ item.printingLabel ?? item.printingId ?? 'printing not detected'
-          }}<template v-if="item.language"> · {{ languageLabel }}</template>
+          }}<template v-if="item.language && !(languages && languages.length > 1)">
+            · {{ languageLabel }}</template
+          >
         </p>
       </div>
       <UButton
@@ -64,6 +66,22 @@
         variant="outline"
         size="sm"
       />
+      <!-- langue : lue sur la carte ou devinée d'après son texte ; à corriger
+           si besoin (cartes sans code de langue, écriture illisible) -->
+      <USelect
+        v-if="languages && languages.length > 1"
+        :model-value="item.language ?? undefined"
+        :items="languageItems"
+        placeholder="Language?"
+        size="xs"
+        class="min-w-28"
+        data-scan-language-select
+        @update:model-value="onLanguage"
+      >
+        <template #item="{ item: opt }">
+          <span :data-select-value="(opt as any).value">{{ (opt as any).label }}</span>
+        </template>
+      </USelect>
     </div>
   </div>
 </template>
@@ -86,6 +104,8 @@ export interface ScanSessionEntry {
 const props = defineProps<{
   item: ScanSessionEntry
   languageLabel?: string
+  // langues du jeu (choix de la langue de l'exemplaire)
+  languages?: readonly { id: string; label: string }[]
   large?: boolean
   firstEditionOn?: boolean // le jeu a une mention « 1re édition »
 }>()
@@ -94,7 +114,16 @@ const emit = defineEmits<{
   undo: []
   rarity: [value: string]
   'first-edition': [value: boolean]
+  language: [value: string]
 }>()
+
+const languageItems = computed(() =>
+  (props.languages ?? []).map((l) => ({ label: l.label, value: l.id }))
+)
+
+function onLanguage(v: unknown) {
+  if (typeof v === 'string') emit('language', v)
+}
 
 const rarityItems = computed(() => props.item.rarities.map((r) => ({ label: r, value: r })))
 

@@ -75,7 +75,8 @@ describe('Pokémon', () => {
       }
     }, SAMPLE as never)
     if ((res as any)?.error) throw new Error(`seedPokemon: ${(res as any).error}`)
-    expect((res as any).changed).toBe(SAMPLE.cards.length - POCKET)
+    // écrites maintenant ou déjà là (un autre parcours a pu semer la même base)
+    expect((res as any).changed + (res as any).unchanged).toBe(SAMPLE.cards.length - POCKET)
   })
 
   it('recherche : rééditions identiques = une ligne, filtres Pokémon', async () => {

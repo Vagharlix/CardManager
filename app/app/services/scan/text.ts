@@ -27,8 +27,9 @@ export interface SetCodeRef {
 // La région du code d'impression dit dans quelle langue la carte est imprimée
 // (le passcode, lui, est le même dans toutes les langues). Codes actuels à
 // 2 lettres, anciens codes européens à 1 lettre, pas de région = premières
-// impressions nord-américaines (anglais). AE = anglais d'Asie. Les régions
-// sans langue gérée (chinois TC/SC…) renvoient null → langue par défaut.
+// impressions nord-américaines (anglais). AE = anglais d'Asie, SC / TC =
+// chinois simplifié / traditionnel. Une région inconnue renvoie null → langue
+// devinée d'après le texte, sinon langue par défaut.
 const REGION_LANGUAGE: Record<string, string> = {
   '': 'en',
   EN: 'en',
@@ -49,6 +50,8 @@ const REGION_LANGUAGE: Record<string, string> = {
   JA: 'ja',
   KR: 'ko',
   K: 'ko',
+  SC: 'zh', // chinois simplifié (OCG de Chine continentale)
+  TC: 'zh-tw', // chinois traditionnel
 }
 
 export function regionLanguage(region: string): string | null {
@@ -142,12 +145,16 @@ export function extractPasscodes(lines: OcrLine[]): string[] {
 
 // ── noms ──
 
+// toutes écritures : accents latins retirés (« Pokémon » → « pokemon »),
+// pleine chasse ramenée à l'ASCII (« ＨＰ » → « hp »), kana et idéogrammes
+// gardés (« エモンガ »), le reste (ponctuation, symboles) → espace
 export function normalizeName(s: string): string {
   return s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC')
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 }
 
@@ -176,17 +183,30 @@ export function nameSimilarity(a: string, b: string): number {
   return 1 - levenshtein(x, y) / Math.max(x.length, y.length)
 }
 
-// lignes susceptibles d'être le nom : en haut de l'image, surtout des lettres
+// lignes susceptibles d'être le nom : en haut de l'image, surtout des
+// lettres (toutes écritures ; un nom japonais ou chinois peut n'avoir que
+// deux caractères : « ピィ »)
+const CJK = /[\u3040-\u30ff\u31f0-\u31ff\u4e00-\u9fff\uac00-\ud7af]/
 export function nameCandidates(lines: OcrLine[], max = 3): string[] {
   return lines
     .filter((l) => {
       const t = l.text.trim()
-      const letters = (t.match(/[A-Za-zÀ-ÿ]/g) ?? []).length
-      return t.length >= 3 && letters / t.length >= 0.6 && !SET_CODE_LIKE.test(t)
+      const letters = (t.match(/\p{L}/gu) ?? []).length
+      return t.length >= (CJK.test(t) ? 2 : 3) && letters / t.length >= 0.6 && !SET_CODE_LIKE.test(t)
     })
     .sort((a, b) => (a.y ?? 0) - (b.y ?? 0))
     .slice(0, max)
     .map((l) => l.text.trim())
+}
+
+// lignes en caractères latins seulement (moteurs dont les noms ne sont
+// connus qu'en anglais : un nom japonais ne doit pas passer pour un nom
+// anglais mal lu)
+export function latinNameCandidates(lines: OcrLine[], max = 3): string[] {
+  return nameCandidates(
+    lines.filter((l) => !CJK.test(l.text)),
+    max
+  )
 }
 const SET_CODE_LIKE = /\b[A-Z0-9]{2,5}-[A-Z]{0,2}\d{2,3}\b/i
 

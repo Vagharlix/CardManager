@@ -1,0 +1,1393 @@
+{
+ "catalogs": [
+  {
+   "lang": "ja",
+   "sets": [
+    {
+     "id": "neo1",
+     "name": "金、銀、新世界へ...",
+     "releaseDate": "2000-02-04",
+     "serie": {
+      "id": "neo"
+     },
+     "cardCount": {
+      "official": 96,
+      "total": 96
+     }
+    },
+    {
+     "id": "SM1S",
+     "name": "コレクションサン",
+     "releaseDate": "2016-12-09",
+     "serie": {
+      "id": "SM"
+     },
+     "cardCount": {
+      "official": 60,
+      "total": 73
+     }
+    },
+    {
+     "id": "M4",
+     "name": "ニンジャスピナー",
+     "releaseDate": "2026-03-13",
+     "serie": {
+      "id": "M"
+     },
+     "cardCount": {
+      "official": 83,
+      "total": 120
+     }
+    },
+    {
+     "id": "SV4a",
+     "name": "シャイニートレジャーex",
+     "releaseDate": "2023-12-01",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 190,
+      "total": 320
+     }
+    },
+    {
+     "id": "SV1S",
+     "name": "スカーレットex",
+     "releaseDate": "2023-01-20",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 78,
+      "total": 108
+     }
+    },
+    {
+     "id": "SV4M",
+     "name": "未来の一閃",
+     "releaseDate": "2023-10-27",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 66,
+      "total": 95
+     }
+    },
+    {
+     "id": "SV2a",
+     "name": "ポケモンカード151",
+     "releaseDate": "2023-06-16",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 165,
+      "total": 210
+     }
+    },
+    {
+     "id": "SV6",
+     "name": "変幻の仮面",
+     "releaseDate": "2024-04-26",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 101,
+      "total": 133
+     }
+    }
+   ],
+   "cards": [
+    {
+     "id": "M4-030",
+     "localId": "030",
+     "name": "エモンガ",
+     "category": "Pokemon",
+     "hp": 70,
+     "types": [
+      "Lightning"
+     ],
+     "stage": "Basic",
+     "regulationMark": "J",
+     "illustrator": "Kazumasa Yasukuni",
+     "image": null,
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "M4",
+      "name": "ニンジャスピナー",
+      "cardCount": {
+       "official": 83,
+       "total": 120
+      }
+     },
+     "legal": {
+      "standard": true,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "ちいさなおつかい",
+       "cost": [
+        "Colorless"
+       ],
+       "damage": null,
+       "effect": "自分の山札から基本エネルギーを2枚まで選び、相手に見せて、手札に加える。そして山札を切る。"
+      },
+      {
+       "name": "スカイリターン",
+       "cost": [
+        "Lightning"
+       ],
+       "damage": "30",
+       "effect": "このポケモンと、ついているすべてのカードを、手札にもどす。"
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fighting",
+       "value": "x2"
+      }
+     ],
+     "resistances": [],
+     "retreat": 1,
+     "rarity": "Common"
+    },
+    {
+     "id": "SV6-042",
+     "localId": "042",
+     "name": "エモンガ",
+     "category": "Pokemon",
+     "hp": 60,
+     "types": [
+      "Lightning"
+     ],
+     "stage": "Basic",
+     "regulationMark": "H",
+     "illustrator": "Shimaris Yukichi",
+     "image": "https://assets.tcgdex.net/ja/SV/SV6/042",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV6",
+      "name": "変幻の仮面",
+      "cardCount": {
+       "official": 101,
+       "total": 133
+      }
+     },
+     "legal": {
+      "standard": true,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "スカイウェーブ",
+       "cost": [
+        "Colorless"
+       ],
+       "damage": "10",
+       "effect": "おたがいのベンチポケモン全員にも、それぞれ10ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fighting",
+       "value": "x2"
+      }
+     ],
+     "resistances": [],
+     "retreat": 0,
+     "rarity": "Common"
+    },
+    {
+     "id": "SV2a-025",
+     "localId": "025",
+     "name": "ピカチュウ",
+     "category": "Pokemon",
+     "hp": 60,
+     "types": [
+      "Lightning"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Naoyo Kimura",
+     "image": "https://assets.tcgdex.net/ja/SV/SV2a/025",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV2a",
+      "name": "ポケモンカード151",
+      "cardCount": {
+       "official": 165,
+       "total": 210
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": true,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "じゅうでん",
+       "cost": [
+        "Lightning"
+       ],
+       "damage": null,
+       "effect": "自分の山札から「基本[L]エネルギー」を1枚選び、このポケモンにつける。そして山札を切る。"
+      },
+      {
+       "name": "ピカパンチ",
+       "cost": [
+        "Lightning",
+        "Lightning",
+        "Colorless"
+       ],
+       "damage": "50",
+       "effect": null
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fighting",
+       "value": "x2"
+      }
+     ],
+     "resistances": [],
+     "retreat": 1,
+     "rarity": "Common"
+    },
+    {
+     "id": "SV2a-001",
+     "localId": "001",
+     "name": "フシギダネ",
+     "category": "Pokemon",
+     "hp": 70,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Yuu Nishida",
+     "image": "https://assets.tcgdex.net/ja/SV/SV2a/001",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV2a",
+      "name": "ポケモンカード151",
+      "cardCount": {
+       "official": 165,
+       "total": 210
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": true,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "やどりぎのタネ",
+       "cost": [
+        "Grass",
+        "Colorless"
+       ],
+       "damage": "20",
+       "effect": "このポケモンのHPを「20」回復する。"
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "x2"
+      }
+     ],
+     "resistances": [],
+     "retreat": 2,
+     "rarity": "Common"
+    },
+    {
+     "id": "neo1-001",
+     "localId": "001",
+     "name": "奇妙な",
+     "category": "Pokemon",
+     "hp": 40,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": null,
+     "illustrator": null,
+     "image": null,
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "neo1",
+      "name": "金、銀、新世界へ...",
+      "cardCount": {
+       "official": 96,
+       "total": 96
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "隠れる",
+       "cost": [
+        "Colorless"
+       ],
+       "damage": null,
+       "effect": "コインをひっくり返します。ヘッドの場合、対戦相手の次のターン中に、ダメージを含む攻撃のすべての影響がオッディッシュに行われます。"
+      },
+      {
+       "name": "吸収する",
+       "cost": [
+        "Grass",
+        "Grass"
+       ],
+       "damage": "20",
+       "effect": "防御ポケモンに行われたダメージの半分に等しいOddishから多数のダメージカウンターを削除します（衰弱と抵抗を適用した後）（最も近い10に丸められます）。 Oddishのダメージカウンターがそれよりも少ない場合は、それらすべてを削除します。"
+      }
+     ],
+     "abilities": null,
+     "weaknesses": null,
+     "resistances": null,
+     "retreat": 1,
+     "rarity": "Common"
+    },
+    {
+     "id": "SV4a-030",
+     "localId": "030",
+     "name": "ホゲータ",
+     "category": "Pokemon",
+     "hp": 80,
+     "types": [
+      "Fire"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Kagemaru Himeno",
+     "image": "https://assets.tcgdex.net/ja/SV/SV4a/030",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV4a",
+      "name": "シャイニートレジャーex",
+      "cardCount": {
+       "official": 190,
+       "total": 320
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": true,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "たいあたり",
+       "cost": [
+        "Fire"
+       ],
+       "damage": "20",
+       "effect": null
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Water",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 2,
+     "rarity": null
+    },
+    {
+     "id": "SM1S-030",
+     "localId": "030",
+     "name": "ハリテヤマ",
+     "category": "Pokemon",
+     "hp": 130,
+     "types": [
+      "Fighting"
+     ],
+     "stage": "Stage1",
+     "regulationMark": null,
+     "illustrator": "Miki Tanaka",
+     "image": null,
+     "suffix": null,
+     "evolveFrom": "マクノシタ",
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SM1S",
+      "name": "コレクションサン",
+      "cardCount": {
+       "official": 60,
+       "total": 73
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "おしだし",
+       "cost": [
+        "Fighting",
+        "Colorless",
+        "Colorless"
+       ],
+       "damage": "60",
+       "effect": "相手のバトルポケモンをベンチポケモンと入れ替える。［バトル場に出すポケモンは相手が選ぶ。］"
+      },
+      {
+       "name": "メガトンはりて",
+       "cost": [
+        "Fighting",
+        "Colorless",
+        "Colorless",
+        "Colorless"
+       ],
+       "damage": "130",
+       "effect": null
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Psychic",
+       "value": "x2"
+      }
+     ],
+     "resistances": [],
+     "retreat": 4,
+     "rarity": "Uncommon"
+    },
+    {
+     "id": "SV1S-001",
+     "localId": "001",
+     "name": "サボネア",
+     "category": "Pokemon",
+     "hp": 60,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Tika Matsuno",
+     "image": "https://assets.tcgdex.net/ja/SV/SV1S/001",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV1S",
+      "name": "スカーレットex",
+      "cardCount": {
+       "official": 78,
+       "total": 108
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "なぐる",
+       "cost": [
+        "Colorless",
+        "Colorless"
+       ],
+       "damage": "30",
+       "effect": null
+      }
+     ],
+     "abilities": [
+      {
+       "type": "Ability",
+       "name": "はんげきばり",
+       "effect": "このポケモンが、バトル場で相手のポケモンからワザのダメージを受けたとき、ワザを使ったポケモンにダメカンを3個のせる。"
+      }
+     ],
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 1,
+     "rarity": "Common"
+    },
+    {
+     "id": "SV4M-001",
+     "localId": "001",
+     "name": "アメタマ",
+     "category": "Pokemon",
+     "hp": 50,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Yoriyuki Ikegami",
+     "image": "https://assets.tcgdex.net/ja/SV/SV4M/001",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV4M",
+      "name": "未来の一閃",
+      "cardCount": {
+       "official": 66,
+       "total": 95
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "トリプルスピン",
+       "cost": [
+        "Grass"
+       ],
+       "damage": "10×",
+       "effect": "コインを3回投げ、オモテの数×10ダメージ。"
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 1,
+     "rarity": "Common"
+    }
+   ]
+  },
+  {
+   "lang": "zh-tw",
+   "sets": [
+    {
+     "id": "SC2D",
+     "name": "無極力量",
+     "releaseDate": "2020-08-21",
+     "serie": {
+      "id": "S"
+     },
+     "cardCount": {
+      "official": 157,
+      "total": 157
+     }
+    },
+    {
+     "id": "SV1S",
+     "name": "朱ex",
+     "releaseDate": "2023-02-03",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 78,
+      "total": 78
+     }
+    },
+    {
+     "id": "SV2a",
+     "name": "寶可夢卡牌151",
+     "releaseDate": "2023-06-30",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 165,
+      "total": 207
+     }
+    }
+   ],
+   "cards": [
+    {
+     "id": "SV1S-001",
+     "localId": "001",
+     "name": "刺球仙人掌",
+     "category": "Pokemon",
+     "hp": 60,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Tika Matsuno",
+     "image": "https://assets.tcgdex.net/zh-tw/SV/SV1S/001",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV1S",
+      "name": "朱ex",
+      "cardCount": {
+       "official": 78,
+       "total": 78
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "打擊",
+       "cost": [
+        "Colorless",
+        "Colorless"
+       ],
+       "damage": "30",
+       "effect": null
+      }
+     ],
+     "abilities": [
+      {
+       "type": "Ability",
+       "name": "反擊針",
+       "effect": "這隻寶可夢在戰鬥場受到對手的寶可夢招式的傷害時，在使用招式的寶可夢身上放置3個傷害指示物。"
+      }
+     ],
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 1,
+     "rarity": "Common"
+    },
+    {
+     "id": "SV2a-025",
+     "localId": "025",
+     "name": "皮卡丘",
+     "category": "Pokemon",
+     "hp": 60,
+     "types": [
+      "Lightning"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Naoyo Kimura",
+     "image": null,
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV2a",
+      "name": "寶可夢卡牌151",
+      "cardCount": {
+       "official": 165,
+       "total": 207
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": true,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "充電",
+       "cost": [
+        "Lightning"
+       ],
+       "damage": null,
+       "effect": "從自己的牌庫選擇1張「基本【雷】能量」卡，附於這隻寶可夢身上。並且重洗牌庫。"
+      },
+      {
+       "name": "皮卡拳",
+       "cost": [
+        "Lightning",
+        "Lightning",
+        "Colorless"
+       ],
+       "damage": "50",
+       "effect": null
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fighting",
+       "value": "x2"
+      }
+     ],
+     "resistances": [],
+     "retreat": 1,
+     "rarity": "Common"
+    },
+    {
+     "id": "SC2D-001",
+     "localId": "001",
+     "name": "妙蛙花V",
+     "category": "Pokemon",
+     "hp": 220,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "D",
+     "illustrator": "PLANETA Mochizuki",
+     "image": null,
+     "suffix": "V",
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SC2D",
+      "name": "無極力量",
+      "cardCount": {
+       "official": 157,
+       "total": 157
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "花粉炸彈",
+       "cost": [
+        "Grass",
+        "Grass",
+        "Colorless"
+       ],
+       "damage": "80",
+       "effect": "將對手的戰鬥寶可夢【中毒】與【睡眠】。"
+      },
+      {
+       "name": "日光颱風",
+       "cost": [
+        "Grass",
+        "Grass",
+        "Grass",
+        "Colorless"
+       ],
+       "damage": "220",
+       "effect": "在下個自己的回合，這隻寶可夢無法使用「日光颱風」。"
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 3,
+     "rarity": null
+    }
+   ]
+  },
+  {
+   "lang": "th",
+   "sets": [
+    {
+     "id": "SVDs",
+     "name": "ex คอมแพกต์เด็ค",
+     "releaseDate": "2023-11-10",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 163,
+      "total": 171
+     }
+    },
+    {
+     "id": "SV1S",
+     "name": "สการ์เล็ต ex",
+     "releaseDate": "2023-02-24",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 78,
+      "total": 78
+     }
+    }
+   ],
+   "cards": [
+    {
+     "id": "SV1S-001",
+     "localId": "001",
+     "name": "ซาโบเนีย",
+     "category": "Pokemon",
+     "hp": 60,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Tika Matsuno",
+     "image": "https://assets.tcgdex.net/th/SV/SV1S/001",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV1S",
+      "name": "สการ์เล็ต ex",
+      "cardCount": {
+       "official": 78,
+       "total": 78
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "ทุบตี",
+       "cost": [
+        "Colorless",
+        "Colorless"
+       ],
+       "damage": "30",
+       "effect": null
+      }
+     ],
+     "abilities": [
+      {
+       "type": "Ability",
+       "name": "หนามโต้กลับ",
+       "effect": "เมื่อโปเกมอนนี้ อยู่บนตำแหน่งต่อสู้และได้รับแดเมจของท่าต่อสู้จากโปเกมอนฝ่ายตรงข้าม วางตัวนับแดเมจ 3 ตัวบนโปเกมอนที่ใช้ท่าต่อสู้"
+      }
+     ],
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 1,
+     "rarity": "Common"
+    },
+    {
+     "id": "SVDs-001",
+     "localId": "001",
+     "name": "สไตรค์",
+     "category": "Pokemon",
+     "hp": 70,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Hideki Ishikawa",
+     "image": "https://assets.tcgdex.net/th/SV/SVDs/001",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SVDs",
+      "name": "ex คอมแพกต์เด็ค",
+      "cardCount": {
+       "official": 163,
+       "total": 171
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "แอสซิสต์สแลช",
+       "cost": [
+        "Grass"
+       ],
+       "damage": "20",
+       "effect": "เลือกการ์ด [พลังงานพื้นฐาน[หญ้า]] 1 ใบจากตำแหน่งทิ้งการ์ดฝ่ายเรา ติดที่โปเกมอนบนเบนช์"
+      },
+      {
+       "name": "สไลซ์เบลด",
+       "cost": [
+        "Grass",
+        "Colorless",
+        "Colorless"
+       ],
+       "damage": "70",
+       "effect": null
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 0,
+     "rarity": null
+    }
+   ]
+  },
+  {
+   "lang": "id",
+   "sets": [
+    {
+     "id": "SV4s",
+     "name": "Pertemuan Paradoks",
+     "releaseDate": "2023-12-15",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 132,
+      "total": 184
+     }
+    },
+    {
+     "id": "SV1S",
+     "name": "Scarlet ex",
+     "releaseDate": "2023-03-03",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 78,
+      "total": 78
+     }
+    }
+   ],
+   "cards": [
+    {
+     "id": "SV1S-001",
+     "localId": "001",
+     "name": "Cacnea",
+     "category": "Pokemon",
+     "hp": 60,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Tika Matsuno",
+     "image": "https://assets.tcgdex.net/id/SV/SV1S/001",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV1S",
+      "name": "Scarlet ex",
+      "cardCount": {
+       "official": 78,
+       "total": 78
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "Memukul",
+       "cost": [
+        "Colorless",
+        "Colorless"
+       ],
+       "damage": "30",
+       "effect": null
+      }
+     ],
+     "abilities": [
+      {
+       "type": "Ability",
+       "name": "Jarum Serangan Balasan",
+       "effect": "Saat Pokémon ini ada di Arena Bertarung dan menerima kerusakan akibat serangan dari Pokémon lawan, letakkan 3 Token Kerusakan pada Pokémon yang telah menggunakan serangan."
+      }
+     ],
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 1,
+     "rarity": "Common"
+    },
+    {
+     "id": "SV4s-001",
+     "localId": "001",
+     "name": "Surskit",
+     "category": "Pokemon",
+     "hp": 50,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Yoriyuki Ikegami",
+     "image": "https://assets.tcgdex.net/id/SV/SV4s/001",
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV4s",
+      "name": "Pertemuan Paradoks",
+      "cardCount": {
+       "official": 132,
+       "total": 184
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "Triple Spin",
+       "cost": [
+        "Grass"
+       ],
+       "damage": "10×",
+       "effect": "Lempar koin 3 kali. Serangan ini memberikan kerusakan sejumlah 10 untuk tiap lemparan dengan hasil sisi depan."
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 1,
+     "rarity": null
+    }
+   ]
+  },
+  {
+   "lang": "zh-cn",
+   "sets": [
+    {
+     "id": "SV7a",
+     "name": "樂園騰龍",
+     "releaseDate": "2024-09-27",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 64,
+      "total": 64
+     }
+    }
+   ],
+   "cards": [
+    {
+     "id": "SV7a-001",
+     "localId": "001",
+     "name": "蛋蛋",
+     "category": "Pokemon",
+     "hp": 30,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "H",
+     "illustrator": "Tetsu Kayama",
+     "image": null,
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV7a",
+      "name": "樂園騰龍",
+      "cardCount": {
+       "official": 64,
+       "total": 64
+      }
+     },
+     "legal": {
+      "standard": true,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "早熟進化",
+       "cost": [
+        "Colorless"
+       ],
+       "damage": null,
+       "effect": "這個招式可在先攻玩家的最初回合使用。從自己的牌庫選擇1張從這隻寶可夢進化而來的卡，放置於這隻寶可夢身上完成進化。並且重洗牌庫。"
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 1,
+     "rarity": "Common"
+    }
+   ]
+  },
+  {
+   "lang": "ko",
+   "sets": [
+    {
+     "id": "SV4M",
+     "name": "미래의 일섬",
+     "releaseDate": "2023-10-27",
+     "serie": {
+      "id": "SV"
+     },
+     "cardCount": {
+      "official": 66,
+      "total": 95
+     }
+    }
+   ],
+   "cards": [
+    {
+     "id": "SV4M-001",
+     "localId": "001",
+     "name": "비구술",
+     "category": "Pokemon",
+     "hp": 50,
+     "types": [
+      "Grass"
+     ],
+     "stage": "Basic",
+     "regulationMark": "G",
+     "illustrator": "Yoriyuki Ikegami",
+     "image": null,
+     "suffix": null,
+     "evolveFrom": null,
+     "trainerType": null,
+     "energyType": null,
+     "effect": null,
+     "set": {
+      "id": "SV4M",
+      "name": "미래의 일섬",
+      "cardCount": {
+       "official": 66,
+       "total": 95
+      }
+     },
+     "legal": {
+      "standard": false,
+      "expanded": false
+     },
+     "variants": {
+      "normal": true,
+      "reverse": false,
+      "holo": false,
+      "firstEdition": false
+     },
+     "attacks": [
+      {
+       "name": "트리플스핀",
+       "cost": [
+        "Grass"
+       ],
+       "damage": "10×",
+       "effect": "동전을 3번 던져서 앞면이 나온 수 × 10데미지를 준다."
+      }
+     ],
+     "abilities": null,
+     "weaknesses": [
+      {
+       "type": "Fire",
+       "value": "×2"
+      }
+     ],
+     "resistances": null,
+     "retreat": 1,
+     "rarity": "Common"
+    }
+   ]
+  }
+ ],
+ "names": {
+  "fr": {
+   "base1-58": "Pikachu",
+   "swsh10-046": "Amphinobi Radieux",
+   "sve-002": "Énergie Feu",
+   "sv03.5-025": "Pikachu",
+   "sv06-002": "Bouldeneu",
+   "sv06.5-058": "Laser Dangereux",
+   "sv08.5-028": "Pikachu-ex"
+  },
+  "de": {
+   "base1-58": "Pikachu",
+   "swsh10-046": "Strahlendes Quajutsu",
+   "sve-002": "Feuer-Energie",
+   "sv03.5-025": "Pikachu",
+   "sv06-002": "Tangoloss",
+   "sv06.5-058": "Gefährlicher Laser",
+   "sv08.5-028": "Pikachu-ex"
+  }
+ }
+}

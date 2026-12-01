@@ -13,6 +13,8 @@ interface Row {
   root: string
   name: string
   set_id: string
+  set_code: string | null
+  lang: string
   set_name: string
   local_id: string
   set_official: number | null
@@ -50,7 +52,7 @@ export function pkPrintCode(set: string, number: string, official: number | null
 export async function getPokemonDetail(id: string): Promise<CardDetail | null> {
   const db = (await useDatabase()).cards('pokemon')
   const rows = await db.select<Row[]>(
-    `SELECT p.card_id, p.root, o.name, p.set_id, p.set_name, p.local_id, p.set_official, p.rarity,
+    `SELECT p.card_id, p.root, o.name, p.set_id, p.set_code, p.lang, p.set_name, p.local_id, p.set_official, p.rarity,
             p.regulation_mark, p.illustrator, p.released_at, p.variants, o.category, o.stage,
             o.trainer_type, o.energy_type, o.hp, o.types, o.retreat, o.evolve_from, o.weaknesses,
             o.resistances, o.text, o.ace_spec, o.radiant
@@ -62,9 +64,17 @@ export async function getPokemonDetail(id: string): Promise<CardDetail | null> {
   if (!r) return null
 
   const prints = await db.select<
-    { card_id: string; set_id: string; set_name: string; local_id: string; set_official: number | null; rarity: string | null }[]
+    {
+      card_id: string
+      set_id: string
+      set_code: string | null
+      set_name: string
+      local_id: string
+      set_official: number | null
+      rarity: string | null
+    }[]
   >(
-    `SELECT card_id, set_id, set_name, local_id, set_official, rarity FROM pk_prints WHERE root = ?
+    `SELECT card_id, set_id, set_code, set_name, local_id, set_official, rarity FROM pk_prints WHERE root = ?
      ORDER BY released_at, set_id, CAST(local_id AS INTEGER), local_id`,
     [r.root]
   )
@@ -72,7 +82,7 @@ export async function getPokemonDetail(id: string): Promise<CardDetail | null> {
     id: p.card_id,
     cardId: p.card_id,
     setName: p.set_name,
-    setCode: pkPrintCode(p.set_id, p.local_id, p.set_official),
+    setCode: pkPrintCode(p.set_code ?? p.set_id, p.local_id, p.set_official),
     rarity: p.rarity,
     rarities: p.rarity ? [p.rarity] : [],
   }))
@@ -81,20 +91,39 @@ export async function getPokemonDetail(id: string): Promise<CardDetail | null> {
     `SELECT format, status FROM card_legality WHERE card_id = ? AND format != 'deck_limit'`,
     [r.root]
   )
+  // nom de l'impression dans les autres langues
+  const names = await db.select<{ lang: string; name: string }[]>(
+    `SELECT lang, name FROM pk_names WHERE card_id = ? AND name != ? ORDER BY lang`,
+    [r.card_id, r.name]
+  )
 
   return {
     game: 'pokemon',
     id: r.card_id,
     name: r.name,
     legalText: r.text,
-    facts: pokemonFacts(r),
+    facts: pokemonFacts(r, names),
     badges: pokemonBadges(r, restrictions),
     printings,
     artworks: [],
   }
 }
 
-function pokemonFacts(r: Row): CardFact[] {
+const LANG_LABELS: Record<string, string> = {
+  fr: 'French',
+  de: 'German',
+  it: 'Italian',
+  es: 'Spanish',
+  pt: 'Portuguese',
+  ja: 'Japanese',
+  ko: 'Korean',
+  'zh-tw': 'Chinese (Traditional)',
+  'zh-cn': 'Chinese (Simplified)',
+  th: 'Thai',
+  id: 'Indonesian',
+}
+
+function pokemonFacts(r: Row, names: { lang: string; name: string }[]): CardFact[] {
   const kind =
     r.category === 'Pokemon'
       ? ['Pokémon', r.stage ? (STAGE_LABELS[r.stage] ?? r.stage) : null]
@@ -109,7 +138,13 @@ function pokemonFacts(r: Row): CardFact[] {
     ['Weakness', r.weaknesses],
     ['Resistance', r.resistances],
     ['Retreat', r.retreat === null ? null : String(r.retreat)],
-    ['Set', `${r.set_name} (${pkPrintCode(r.set_id, r.local_id, r.set_official)})`],
+    ['Set', `${r.set_name} (${pkPrintCode(r.set_code ?? r.set_id, r.local_id, r.set_official)})`],
+    // impressions asiatiques : extensions propres à l'Asie
+    ['Edition', r.lang === 'en' ? null : `Asian (${LANG_LABELS[r.lang] ?? r.lang})`],
+    [
+      'Other names',
+      names.length ? names.map((n) => `${n.name} (${LANG_LABELS[n.lang] ?? n.lang})`).join(' · ') : null,
+    ],
     ['Rarity', r.rarity],
     ['Regulation mark', r.regulation_mark],
     ['Released', r.released_at],

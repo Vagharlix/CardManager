@@ -16,7 +16,7 @@ card-manager/
 │   ├── plugins/           local Android plugins: card scanner (ML Kit), safe area, Google sign-in
 │   └── icons/source/      app icon sources (SVG) and the tauri icon manifest
 ├── e2e/                   WebdriverIO tests on the real app (tauri-driver)
-│   ├── specs/             the 23 end-to-end tests
+│   ├── specs/             the 24 end-to-end tests
 │   └── screens/           screenshot tools (README, phone layouts, devices)
 ├── scripts/               licenses list, Android signing key, README prices
 └── .github/workflows/     checks, e2e, release
