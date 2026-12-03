@@ -36,7 +36,7 @@
         >
           <span id="app-brand" class="inline-flex items-center gap-2">
             <img :src="appIcon" alt="" class="size-6" />
-            card-manager
+            CardManager
           </span>
         </div>
         <nav class="flex text-sm" :class="dual ? 'flex-1 justify-center gap-4' : 'gap-6'">
