@@ -516,7 +516,7 @@ Retour de Félix : une Emonga japonaise (M4-030, « Ninja Spinner ») n'était p
 
 ### Sessions Claude Code cloud
 - `.claude/hooks/session-start.sh` (uniquement si `CLAUDE_CODE_REMOTE=true`) installe les deps de `app/` ; ne réinstalle que si `package.json`/`pnpm-lock.yaml`/le script changent.
-- **Environnement cloud `card-manager`** (personnel, créé nov. 2026) : son script d'installation ajoute WebKitGTK, `webkit2gtk-driver`, `xvfb`, `tauri-driver` et les deps des trois `package.json`. Une session sur cet environnement peut lancer **tout** : `cargo check`, typecheck, Vitest, et l'E2E complet (`cd e2e && xvfb-run -a npm test`, ~4 min avec build). Sur l'environnement Default, l'E2E n'est pas disponible → s'appuyer sur la CI de la PR. Depuis le renommage du dépôt (3 déc. 2026), la liste de dépôts de cet environnement et son script (dossier du dépôt cloné : `CardManager/`, plus `card-manager/`) sont à mettre à jour dans ses réglages.
+- **Environnement cloud `CardManager`** (personnel, créé nov. 2026 sous le nom `card-manager`, renommé avec le dépôt le 3 déc. 2026 ; dépôt `Vagharlix/CardManager`) : son script d'installation ajoute WebKitGTK, `webkit2gtk-driver`, `xvfb`, `tauri-driver` et les deps des trois `package.json`. Une session sur cet environnement peut lancer **tout** : `cargo check`, typecheck, Vitest, et l'E2E complet (`cd e2e && xvfb-run -a npm test`, ~4 min avec build). Sur l'environnement Default, l'E2E n'est pas disponible → s'appuyer sur la CI de la PR.
 
 ### Nettoyage (nov. 2026)
 - 59 erreurs vue-tsc corrigées, dont un vrai bug : `cardDetail.vue` référençait `CONDITIONS`/`LANGUAGES` supprimés (selects État/Langue vides) → `conditionItems`/`languageItems`.
