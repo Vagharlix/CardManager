@@ -16,7 +16,7 @@ vi.mock('~/composables/useDatabase', () => ({
   useDatabase: async () => h.dbs,
   resetDatabaseInstance: () => {},
 }))
-const UA = { 'User-Agent': 'card-manager/0.1 (+https://github.com/Vagharlix/card-manager)' }
+const UA = { 'User-Agent': 'card-manager/0.1 (+https://github.com/Vagharlix/CardManager)' }
 vi.mock('@tauri-apps/api/core', () => ({
   invoke: async (cmd: string, args: { url: string; body?: string }) => {
     const res =

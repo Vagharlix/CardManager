@@ -3,7 +3,7 @@
 ## Project layout
 
 ```
-card-manager/
+CardManager/
 ├── app/                   Nuxt 4 front end (SPA), Nuxt UI, Tailwind
 │   ├── app/               the actual source: pages, components, composables, services
 │   │   └── services/      collection, storage, decks, prices, sharing, backup, sync,

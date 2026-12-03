@@ -9,7 +9,7 @@
 ## 0. Orientation express
 
 - **Stack** : Tauri v2 (Rust) + Nuxt 4 SPA (`app/`) + Nuxt UI v4 (4.8.1, embarque Reka UI) + Tailwind v4 + SQLite (`tauri-plugin-sql`) + VueUse. `withGlobalTauri: true`.
-- **Dépôt** : branche d'intégration `dev`, commits conventionnels. Claude travaille sur des branches `claude/*`, committe et pousse lui-même, ouvre une PR vers `dev` ; **Félix relit et merge**. Jamais de push direct sur `dev`.
+- **Dépôt** : `Vagharlix/CardManager` (renommé depuis `card-manager` le 3 déc. 2026 ; GitHub redirige l'ancien nom, donc les applis déjà installées trouvent toujours les mises à jour ; l'identifiant `com.card-manager.app`, le paquet Android `com.card_manager.app` et le nom de l'exécutable `card-manager` ne changent **pas**). Branche d'intégration `dev`, commits conventionnels. Claude travaille sur des branches `claude/*`, committe et pousse lui-même, ouvre une PR vers `dev` ; **Félix relit et merge**. Jamais de push direct sur `dev`.
 - **Icône** : celle de Card Studio à peine modifiée et passée en violet (même direction artistique, choix de Félix, 30 nov. 2026) : tuile `#2a1a5c`, disque `#9a78f0`, carte blanche inclinée (fenêtre d'illustration couleur du disque, deux lignes `#d4c5f9`), plus deux cartes claires `#e6defb` en éventail derrière (= collection). Teintes claires = disque mêlé de blanc (57 % pour les lignes, 75,5 % pour les cartes de derrière), comme chez Card Studio. Sources dans `src-tauri/icons/source/` : `icon.svg` (bureau : tuile pleine aux coins arrondis, comme Card Studio), `android-fg.svg` / `android-bg.svg` (icône adaptative : la toile fait 108 dp dont 72 visibles ; dessin à l'échelle 0,7833 = 2/3 × 1,175, le zoom avec lequel Card Studio s'affiche sur le téléphone de Félix), `android-mono.svg` (icônes à thème, Android 13+), manifeste `icon.json`. Régénérer : `pnpm tauri icon src-tauri/icons/source/icon.json -o /tmp/icons` puis copier les icônes bureau dans `src-tauri/icons/` (pas les dossiers `android/` ni `ios/`) ; la CI Android relance la commande après `tauri android init`.
 - **README** : **en anglais**, « Pokemon » écrit sans accent (demande de Félix), même présentation que ceux de CardStudio et de Mango (demande de Félix, 30 nov. 2026) : logo centré, accroche, badges, liens, captures, « Install in 30 seconds », « Features », « First steps », FAQ en `<details>`, bug, « Built with AI » (**sans nom de modèle**), crédits, mention légale. Doc développeur : `docs/development.md` (anglais). Captures `docs/assets/*.jpg` : `e2e/screens/readme.spec.ts` (outil hors suite : vraie appli, vraies cartes de la fixture et des échantillons, thème sombre, `GDK_SCALE=2`) + `scripts/readme-prices.py` (vrais prix du jour, YGOPRODeck / Scryfall) ; commandes dans `docs/development.md`.
 - **Langue** : répondre à Félix **en français**. **L'interface de l'appli est en anglais** (décision du 9 nov. 2026) : tout nouveau texte visible (libellés, notifications, messages d'erreur montrés à l'utilisateur) s'écrit en anglais. Vocabulaire : rangement = *storage*, non rangées = *unsorted*, ranger = *store*, à l'échange = *for trade*, exemplaire = *copy*, classeur = *binder*, boîte = *bulk box*, 1re édition = *1st edition*. Les commentaires de code et la doc restent en français.
@@ -77,7 +77,7 @@ Build front isolé (ce que fait la CI) : `cd app && pnpm --ignore-workspace gene
 ## 2. Carte du repo (⚠️ pièges)
 
 ```
-card-manager/
+CardManager/                  # dépôt Vagharlix/CardManager (anciennement card-manager)
 ├── package.json              # racine (name: "card-manager") : @tauri-apps/cli, concurrently,
 │                             #   wait-on ; scripts dev/build/tauri ; pnpm-lock.yaml ici
 ├── CLAUDE.md                 # ce fichier
@@ -516,7 +516,7 @@ Retour de Félix : une Emonga japonaise (M4-030, « Ninja Spinner ») n'était p
 
 ### Sessions Claude Code cloud
 - `.claude/hooks/session-start.sh` (uniquement si `CLAUDE_CODE_REMOTE=true`) installe les deps de `app/` ; ne réinstalle que si `package.json`/`pnpm-lock.yaml`/le script changent.
-- **Environnement cloud `card-manager`** (personnel, créé nov. 2026) : son script d'installation ajoute WebKitGTK, `webkit2gtk-driver`, `xvfb`, `tauri-driver` et les deps des trois `package.json`. Une session sur cet environnement peut lancer **tout** : `cargo check`, typecheck, Vitest, et l'E2E complet (`cd e2e && xvfb-run -a npm test`, ~4 min avec build). Sur l'environnement Default, l'E2E n'est pas disponible → s'appuyer sur la CI de la PR.
+- **Environnement cloud `card-manager`** (personnel, créé nov. 2026) : son script d'installation ajoute WebKitGTK, `webkit2gtk-driver`, `xvfb`, `tauri-driver` et les deps des trois `package.json`. Une session sur cet environnement peut lancer **tout** : `cargo check`, typecheck, Vitest, et l'E2E complet (`cd e2e && xvfb-run -a npm test`, ~4 min avec build). Sur l'environnement Default, l'E2E n'est pas disponible → s'appuyer sur la CI de la PR. Depuis le renommage du dépôt (3 déc. 2026), la liste de dépôts de cet environnement et son script (dossier du dépôt cloné : `CardManager/`, plus `card-manager/`) sont à mettre à jour dans ses réglages.
 
 ### Nettoyage (nov. 2026)
 - 59 erreurs vue-tsc corrigées, dont un vrai bug : `cardDetail.vue` référençait `CONDITIONS`/`LANGUAGES` supprimés (selects État/Langue vides) → `conditionItems`/`languageItems`.
