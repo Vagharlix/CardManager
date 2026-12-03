@@ -13,7 +13,7 @@ declare const __BUILD_TIME__: string | undefined
 
 export const APP_VERSION: string = tauriVersion
 export const BUILD_TIME: string | null = typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : null
-export const REPO = 'Vagharlix/card-manager'
+export const REPO = 'Vagharlix/CardManager'
 export const REPO_URL = `https://github.com/${REPO}`
 export const RELEASES_URL = `${REPO_URL}/releases`
 // notes de cette version (texte brut, cf. utils/changelog)

@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Vagharlix/card-manager/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Vagharlix/card-manager?label=version&color=7d8cf0"></a>
-  <a href="https://github.com/Vagharlix/card-manager/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Vagharlix/card-manager/total?label=downloads&color=7d8cf0"></a>
+  <a href="https://github.com/Vagharlix/CardManager/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Vagharlix/CardManager?label=version&color=7d8cf0"></a>
+  <a href="https://github.com/Vagharlix/CardManager/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Vagharlix/CardManager/total?label=downloads&color=7d8cf0"></a>
   <a href="#install-in-30-seconds"><img alt="Windows, macOS, Linux, Android" src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Android-222637"></a>
   <a href="#five-games-one-app"><img alt="5 games" src="https://img.shields.io/badge/games-5-7d8cf0"></a>
   <a href="#works-offline"><img alt="No account" src="https://img.shields.io/badge/account-none-222637"></a>
-  <a href="https://github.com/Vagharlix/card-manager/actions/workflows/checks.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/Vagharlix/card-manager/checks.yml?branch=dev&label=build"></a>
+  <a href="https://github.com/Vagharlix/CardManager/actions/workflows/checks.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/Vagharlix/CardManager/checks.yml?branch=dev&label=build"></a>
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
   <a href="#features">Features</a> ·
   <a href="#first-steps">First steps</a> ·
   <a href="#faq">FAQ</a> ·
-  <a href="https://github.com/Vagharlix/card-manager/issues">Report a bug</a>
+  <a href="https://github.com/Vagharlix/CardManager/issues">Report a bug</a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 ## Install in 30 seconds
 
-| System | Download from the [latest release](https://github.com/Vagharlix/card-manager/releases/latest) |
+| System | Download from the [latest release](https://github.com/Vagharlix/CardManager/releases/latest) |
 | --- | --- |
 | **Android** | `Card-Manager-vX.Y.Z-android-arm64.apk`, then open it (allow installing unknown apps if your phone asks) |
 | **Windows** | `Card-Manager-vX.Y.Z-windows-x64-setup.exe` |
@@ -196,7 +196,7 @@ Not available for now.
 
 ## Report a bug or suggest an idea
 
-Open an [issue](https://github.com/Vagharlix/card-manager/issues) with a screenshot and your version (shown in *Settings → About*).
+Open an [issue](https://github.com/Vagharlix/CardManager/issues) with a screenshot and your version (shown in *Settings → About*).
 
 ## Documentation
 

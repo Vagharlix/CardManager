@@ -34,7 +34,7 @@ describe('About', () => {
 
   it('version de l’appli et lien vers le code source', async () => {
     expect(await attrOf('#about-version', 'data-version')).toBe(VERSION)
-    expect(await attrOf('#about-github', 'data-href')).toBe('https://github.com/Vagharlix/card-manager')
+    expect(await attrOf('#about-github', 'data-href')).toBe('https://github.com/Vagharlix/CardManager')
   })
 
   it('What’s new : le journal de cette version, par sections', async () => {

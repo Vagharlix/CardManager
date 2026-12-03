@@ -19,7 +19,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   invoke: async (cmd: string, args: { url: string }) => {
     if (cmd !== 'card_data_get') throw new Error(`unexpected invoke ${cmd}`)
     const res = await fetch(args.url, {
-      headers: { 'User-Agent': 'card-manager/0.1 (+https://github.com/Vagharlix/card-manager)' },
+      headers: { 'User-Agent': 'card-manager/0.1 (+https://github.com/Vagharlix/CardManager)' },
     })
     if (!res.ok) throw new Error(`fetch failed: ${res.status}`)
     return res.text()

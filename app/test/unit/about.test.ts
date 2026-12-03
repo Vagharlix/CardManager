@@ -107,7 +107,7 @@ describe('journal des changements', () => {
 describe('mises à jour', () => {
   const release = (tag: string, extra: object = {}) => ({
     tag_name: tag,
-    html_url: `https://github.com/Vagharlix/card-manager/releases/tag/${tag}`,
+    html_url: `https://github.com/Vagharlix/CardManager/releases/tag/${tag}`,
     body: '### Added\n\n- Something\n\n---\n\n## Installation',
     published_at: '2026-12-01T10:00:00Z',
     ...extra,
@@ -120,7 +120,7 @@ describe('mises à jour', () => {
       return release('v1.2.0')
     }
     const r = await about.checkForUpdate('1.0.0', fetchJson)
-    expect(urls).toEqual(['https://api.github.com/repos/Vagharlix/card-manager/releases/latest'])
+    expect(urls).toEqual(['https://api.github.com/repos/Vagharlix/CardManager/releases/latest'])
     expect(r).toMatchObject({ available: true, latest: { version: '1.2.0' } })
     expect(parseChangelog(r.latest!.notes).sections.map((s) => s.key)).toEqual(['added'])
     expect((await about.checkForUpdate('1.2.0', fetchJson)).available).toBe(false)

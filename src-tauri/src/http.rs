@@ -10,7 +10,7 @@
 use std::sync::OnceLock;
 use std::time::Duration;
 
-pub const USER_AGENT: &str = "card-manager/0.1 (+https://github.com/Vagharlix/card-manager)";
+pub const USER_AGENT: &str = "card-manager/0.1 (+https://github.com/Vagharlix/CardManager)";
 
 pub fn client() -> &'static reqwest::Client {
     static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
