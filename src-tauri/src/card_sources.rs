@@ -108,7 +108,10 @@ pub fn image_source(
             };
             Some((
                 PathBuf::from("riftbound").join(dir),
-                format!("https://images.rifthunt.com/cards/{}/front/{}", version, hint),
+                format!(
+                    "https://images.rifthunt.com/cards/{}/front/{}",
+                    version, hint
+                ),
             ))
         }
         // Lorcana : images de Lorcast (AVIF, « l/<id>.avif?<version> ») ou, si la
@@ -119,23 +122,37 @@ pub fn image_source(
             let url = if let Some(rest) = hint.strip_prefix("l/") {
                 let version = if size == "full" { "normal" } else { "small" };
                 format!("https://cards.lorcast.io/card/digital/{}/{}", version, rest)
-            } else if let Some(id) = hint.strip_prefix("t/") {
+            } else {
+                let id = hint.strip_prefix("t/")?;
                 if id.is_empty() || !id.chars().all(|c| c.is_ascii_digit()) {
                     return None;
                 }
-                let suffix = if size == "full" { "in_1000x1000" } else { "200w" };
-                format!("https://tcgplayer-cdn.tcgplayer.com/product/{}_{}.jpg", id, suffix)
-            } else {
-                return None;
+                let suffix = if size == "full" {
+                    "in_1000x1000"
+                } else {
+                    "200w"
+                };
+                format!(
+                    "https://tcgplayer-cdn.tcgplayer.com/product/{}_{}.jpg",
+                    id, suffix
+                )
             };
             // l'image AVIF et la JPEG d'une même carte ne partagent pas le cache
-            let kind = if hint.starts_with("t/") { "jpg" } else { "avif" };
+            let kind = if hint.starts_with("t/") {
+                "jpg"
+            } else {
+                "avif"
+            };
             Some((PathBuf::from("lorcana").join(kind).join(dir), url))
         }
         // Pokémon (TCGdex) : https://assets.tcgdex.net/<langue>/<série>/<extension>/<n°>/{low|high}.webp
         "pokemon" => {
             let hint = hint.filter(|h| is_safe_hint(h))?;
-            let (dir, quality) = if size == "full" { ("full", "high") } else { ("small", "low") };
+            let (dir, quality) = if size == "full" {
+                ("full", "high")
+            } else {
+                ("small", "low")
+            };
             Some((
                 PathBuf::from("pokemon").join(dir),
                 format!("https://assets.tcgdex.net/{}/{}.webp", hint, quality),
@@ -152,7 +169,10 @@ pub fn image_mime(bytes: &[u8]) -> &'static str {
         "image/png"
     } else if bytes.len() >= 12 && &bytes[0..4] == b"RIFF" && &bytes[8..12] == b"WEBP" {
         "image/webp"
-    } else if bytes.len() >= 12 && &bytes[4..8] == b"ftyp" && (&bytes[8..12] == b"avif" || &bytes[8..12] == b"avis") {
+    } else if bytes.len() >= 12
+        && &bytes[4..8] == b"ftyp"
+        && (&bytes[8..12] == b"avif" || &bytes[8..12] == b"avis")
+    {
         "image/avif"
     } else {
         "image/jpeg"
@@ -219,7 +239,13 @@ mod tests {
     #[test]
     fn lorcana_images_avif_or_tcgplayer() {
         let id = "crd_d9f3b86af85f48579ed9d0d7ce0de129";
-        let (dir, url) = image_source("lorcana", id, "small", Some("l/crd_d9f3b86af85f48579ed9d0d7ce0de129.avif?1709690747")).unwrap();
+        let (dir, url) = image_source(
+            "lorcana",
+            id,
+            "small",
+            Some("l/crd_d9f3b86af85f48579ed9d0d7ce0de129.avif?1709690747"),
+        )
+        .unwrap();
         assert_eq!(dir, PathBuf::from("lorcana").join("avif").join("small"));
         assert_eq!(
             url,
@@ -229,7 +255,10 @@ mod tests {
         assert!(full.starts_with("https://cards.lorcast.io/card/digital/normal/"));
         let (dir, url) = image_source("lorcana", id, "small", Some("t/494102")).unwrap();
         assert_eq!(dir, PathBuf::from("lorcana").join("jpg").join("small"));
-        assert_eq!(url, "https://tcgplayer-cdn.tcgplayer.com/product/494102_200w.jpg");
+        assert_eq!(
+            url,
+            "https://tcgplayer-cdn.tcgplayer.com/product/494102_200w.jpg"
+        );
         let (_, full) = image_source("lorcana", id, "full", Some("t/494102")).unwrap();
         assert!(full.ends_with("494102_in_1000x1000.jpg"));
         assert!(image_source("lorcana", id, "small", Some("t/49a")).is_none());
@@ -239,20 +268,36 @@ mod tests {
 
     #[test]
     fn pokemon_images_from_tcgdex_path() {
-        let (dir, url) = image_source("pokemon", "sv03.5-025", "small", Some("en/sv/sv03.5/025")).unwrap();
+        let (dir, url) =
+            image_source("pokemon", "sv03.5-025", "small", Some("en/sv/sv03.5/025")).unwrap();
         assert_eq!(dir, PathBuf::from("pokemon").join("small"));
         assert_eq!(url, "https://assets.tcgdex.net/en/sv/sv03.5/025/low.webp");
-        let (_, full) = image_source("pokemon", "swshp-SWSH259", "full", Some("en/swsh/swshp/SWSH259")).unwrap();
-        assert_eq!(full, "https://assets.tcgdex.net/en/swsh/swshp/SWSH259/high.webp");
+        let (_, full) = image_source(
+            "pokemon",
+            "swshp-SWSH259",
+            "full",
+            Some("en/swsh/swshp/SWSH259"),
+        )
+        .unwrap();
+        assert_eq!(
+            full,
+            "https://assets.tcgdex.net/en/swsh/swshp/SWSH259/high.webp"
+        );
         assert!(image_source("pokemon", "x", "small", Some("en/../x")).is_none());
     }
 
     #[test]
     fn post_urls_are_exact() {
-        assert!(card_data_post_allowed("https://api.scryfall.com/cards/collection"));
+        assert!(card_data_post_allowed(
+            "https://api.scryfall.com/cards/collection"
+        ));
         assert!(card_data_post_allowed("https://api.tcgdex.net/v2/graphql"));
-        assert!(!card_data_post_allowed("https://api.scryfall.com/cards/search"));
-        assert!(!card_data_post_allowed("https://api.tcgdex.net/v2/graphql?x=1"));
+        assert!(!card_data_post_allowed(
+            "https://api.scryfall.com/cards/search"
+        ));
+        assert!(!card_data_post_allowed(
+            "https://api.tcgdex.net/v2/graphql?x=1"
+        ));
         assert!(card_data_url_allowed("https://api.lorcast.com/v0/sets"));
         assert!(card_data_url_allowed("https://api.tcgdex.net/v2/en/sets"));
     }
@@ -262,7 +307,10 @@ mod tests {
         assert_eq!(image_mime(b"\x89PNG\r\n"), "image/png");
         assert_eq!(image_mime(b"RIFF\x00\x00\x00\x00WEBPVP8 "), "image/webp");
         assert_eq!(image_mime(&[0xff, 0xd8, 0xff]), "image/jpeg");
-        assert_eq!(image_mime(b"\x00\x00\x00\x1cftypavif\x00\x00"), "image/avif");
+        assert_eq!(
+            image_mime(b"\x00\x00\x00\x1cftypavif\x00\x00"),
+            "image/avif"
+        );
     }
 
     #[test]

@@ -65,7 +65,8 @@ fn handle(mut stream: TcpStream) -> Result<Option<Callback>, String> {
     let target = line.split_whitespace().nth(1).unwrap_or("");
     let (path, query) = target.split_once('?').unwrap_or((target, ""));
     if path != "/callback" {
-        let _ = stream.write_all(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        let _ = stream
+            .write_all(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
         return Ok(None);
     }
     let mut cb = Callback::default();
@@ -164,7 +165,11 @@ mod tests {
         assert!(page.starts_with("HTTP/1.1 200") && page.contains("Signed in"));
         assert_eq!(
             cb,
-            Callback { code: Some("4/abc".into()), state: Some("xyz".into()), error: None }
+            Callback {
+                code: Some("4/abc".into()),
+                state: Some("xyz".into()),
+                error: None
+            }
         );
     }
 
@@ -182,6 +187,9 @@ mod tests {
     #[test]
     fn times_out() {
         let listener = bind().unwrap();
-        assert_eq!(wait(listener, Duration::from_millis(200)), Err("timeout".to_string()));
+        assert_eq!(
+            wait(listener, Duration::from_millis(200)),
+            Err("timeout".to_string())
+        );
     }
 }

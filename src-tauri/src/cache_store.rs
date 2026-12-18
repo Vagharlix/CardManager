@@ -91,7 +91,8 @@ pub fn is_safe_name(s: &str) -> bool {
     // en tête, en fin ni doublé : pas de « .. », pas de fichier caché
     !s.is_empty()
         && s.len() <= 64
-        && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.')
+        && s.chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.')
         && !s.starts_with('.')
         && !s.ends_with('.')
         && !s.contains("..")
@@ -115,9 +116,8 @@ pub fn write_atomic(path: &Path, bytes: &[u8]) -> io::Result<()> {
     let n = NEXT.fetch_add(1, Ordering::Relaxed);
     let tmp = path.with_extension(format!("part{}-{}", std::process::id(), n));
     fs::write(&tmp, bytes)?;
-    fs::rename(&tmp, path).map_err(|e| {
+    fs::rename(&tmp, path).inspect_err(|_| {
         let _ = fs::remove_file(&tmp);
-        e
     })
 }
 
@@ -168,7 +168,8 @@ mod tests {
         let p = dir.join(rel);
         fs::write(&p, vec![0u8; size]).unwrap();
         let f = fs::File::options().write(true).open(&p).unwrap();
-        f.set_modified(SystemTime::now() - Duration::from_secs(age_secs)).unwrap();
+        f.set_modified(SystemTime::now() - Duration::from_secs(age_secs))
+            .unwrap();
         p
     }
 
@@ -241,8 +242,15 @@ mod tests {
         write_atomic(&p, b"first").unwrap();
         write_atomic(&p, b"second").unwrap();
         assert_eq!(fs::read(&p).unwrap(), b"second");
-        let names: Vec<_> = fs::read_dir(d.join("small")).unwrap().map(|e| e.unwrap().file_name()).collect();
-        assert_eq!(names.len(), 1, "pas de fichier temporaire restant : {names:?}");
+        let names: Vec<_> = fs::read_dir(d.join("small"))
+            .unwrap()
+            .map(|e| e.unwrap().file_name())
+            .collect();
+        assert_eq!(
+            names.len(),
+            1,
+            "pas de fichier temporaire restant : {names:?}"
+        );
         fs::remove_dir_all(&d).unwrap();
     }
 
@@ -254,8 +262,14 @@ mod tests {
     #[test]
     fn image_paths() {
         let ok = |g: &str, s: &str, i: &str| Some((g.to_string(), s.to_string(), i.to_string()));
-        assert_eq!(parse_image_path("/ygo/small/46986414"), ok("ygo", "small", "46986414"));
-        assert_eq!(parse_image_path("ygo%2Fsmall%2F46986414"), ok("ygo", "small", "46986414"));
+        assert_eq!(
+            parse_image_path("/ygo/small/46986414"),
+            ok("ygo", "small", "46986414")
+        );
+        assert_eq!(
+            parse_image_path("ygo%2Fsmall%2F46986414"),
+            ok("ygo", "small", "46986414")
+        );
         assert_eq!(parse_image_path("/ygo%2ffull%2f1"), ok("ygo", "full", "1"));
         assert_eq!(
             parse_image_path("/mtg%2Fsmall%2F0000579f-7b35-4ed3-b44c-db2a538066fe"),
