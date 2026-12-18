@@ -1,0 +1,22 @@
+{
+  // knip : fichiers, dépendances et exports que rien n'utilise (lancé par la CI : `pnpm knip`).
+  // Les plugins Nuxt et Vitest de knip trouvent seuls les points d'entrée (pages, plugins,
+  // layouts, tests).
+  "$schema": "https://unpkg.com/knip@5/schema-jsonc.json",
+  "entry": [
+    // composants utilisés sous une balise en camelCase (<containerEditModal>), que knip
+    // ne relie pas à leur fichier : à retirer quand ils seront renommés en PascalCase
+    "app/components/containerEditModal.vue",
+    "app/components/unrangedCardPicker.vue"
+  ],
+  "ignoreDependencies": [
+    // modules chargés par Nuxt UI ou par la configuration (icon.clientBundle), jamais importés
+    "@iconify-json/lucide",
+    "@nuxt/fonts",
+    "@nuxt/icon",
+    "@nuxtjs/color-mode",
+    // outils : vue-tsc sert à `nuxt typecheck`, prettier à l'éditeur (.prettierrc)
+    "vue-tsc",
+    "prettier"
+  ]
+}

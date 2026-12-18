@@ -65,11 +65,6 @@ export async function variantsOfRoots(
   return out
 }
 
-// carte logique d'un id (lui-même s'il est inconnu)
-async function rootOf(game: string, cardId: string): Promise<string> {
-  return (await cardMetaOf(game, [cardId])).get(cardId)?.root ?? cardId
-}
-
 // statut par format (vue card_legality) de chaque carte logique :
 // root → { format: statut }. Pas de ligne = aucune restriction.
 export async function legalityOf(

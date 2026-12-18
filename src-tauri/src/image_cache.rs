@@ -136,7 +136,10 @@ async fn cached_image(
         return Ok(file_path);
     }
 
-    let _permit = downloads().acquire().await.map_err(|e| (500, e.to_string()))?;
+    let _permit = downloads()
+        .acquire()
+        .await
+        .map_err(|e| (500, e.to_string()))?;
     // une autre requête a pu la télécharger pendant l'attente
     if file_path.exists() {
         return Ok(file_path);
@@ -148,7 +151,10 @@ async fn cached_image(
         .await
         .map_err(|e| (502, e.to_string()))?;
     if !resp.status().is_success() {
-        return Err((resp.status().as_u16(), format!("fetch failed: {}", resp.status())));
+        return Err((
+            resp.status().as_u16(),
+            format!("fetch failed: {}", resp.status()),
+        ));
     }
     let bytes = resp.bytes().await.map_err(|e| (502, e.to_string()))?;
     cache_store::write_atomic(&file_path, &bytes).map_err(|e| (500, e.to_string()))?;
@@ -169,7 +175,9 @@ pub fn serve(
         let result = match cache_store::parse_image_path(request.uri().path()) {
             None => Err((400, "bad image path".to_string())),
             Some((game, size, id)) => match cached_image(&app, &game, &id, &size).await {
-                Ok(path) => tokio::fs::read(&path).await.map_err(|e| (500, e.to_string())),
+                Ok(path) => tokio::fs::read(&path)
+                    .await
+                    .map_err(|e| (500, e.to_string())),
                 Err(e) => Err(e),
             },
         };

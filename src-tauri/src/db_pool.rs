@@ -57,11 +57,7 @@ pub async fn db_single_connection(
     let single = single_connection_pool(&current)
         .await
         .map_err(|e| e.to_string())?;
-    let old = instances
-        .0
-        .write()
-        .await
-        .insert(db, DbPool::Sqlite(single));
+    let old = instances.0.write().await.insert(db, DbPool::Sqlite(single));
     // aucune requête n'est en cours : le front attend ce remplacement avant
     // la première
     if let Some(DbPool::Sqlite(old)) = old {

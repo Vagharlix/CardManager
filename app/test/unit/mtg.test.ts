@@ -182,7 +182,7 @@ describe('decks : règles par format', () => {
     expect((await add(edh, 'Forest', 30)).ok).toBe(true)
     // le commandant se place à la main
     await decks.addCardToDeck(edh, 'mtg', id("Atraxa, Praetors' Voice"), null)
-    await decks.moveCardBoard(edh, 'mtg', id("Atraxa, Praetors' Voice"), null, 'main', 'commander')
+    await decks.moveCardBoard(edh, 'mtg', id("Atraxa, Praetors' Voice"), 'main', 'commander')
     expect((await decks.getDeckContents(edh)).commander).toMatchObject([{ quantity: 1 }])
   })
 
@@ -215,7 +215,7 @@ describe('decks : règles du deck entier', () => {
     await add(deck, 'Forest', 40)
     expect(await codes(deck)).toEqual([])
     await add(deck, "Atraxa, Praetors' Voice")
-    await decks.moveCardBoard(deck, 'mtg', id("Atraxa, Praetors' Voice"), null, 'main', 'commander')
+    await decks.moveCardBoard(deck, 'mtg', id("Atraxa, Praetors' Voice"), 'main', 'commander')
     expect(await codes(deck)).toEqual(['zone'])
   })
 
@@ -223,7 +223,7 @@ describe('decks : règles du deck entier', () => {
     const edh = await decks.createDeck('mtg', 'Atraxa', 'commander')
     expect(await codes(edh)).toEqual(['commander', 'main'])
     await add(edh, "Atraxa, Praetors' Voice")
-    await decks.moveCardBoard(edh, 'mtg', id("Atraxa, Praetors' Voice"), null, 'main', 'commander')
+    await decks.moveCardBoard(edh, 'mtg', id("Atraxa, Praetors' Voice"), 'main', 'commander')
     await add(edh, 'Forest', 90)
     await add(edh, 'Counterspell') // U : dans l'identité WUBG
     await add(edh, 'Lightning Bolt') // R : hors identité
@@ -234,7 +234,7 @@ describe('decks : règles du deck entier', () => {
     expect(identity.cardIds).toEqual([id('Lightning Bolt')])
     expect(state.issues.find((i) => i.code === 'main')!.message).toContain('(now 93)')
     // un commandant non légendaire
-    await decks.moveCardBoard(edh, 'mtg', id('Counterspell'), null, 'main', 'commander')
+    await decks.moveCardBoard(edh, 'mtg', id('Counterspell'), 'main', 'commander')
     expect(await codes(edh)).toContain('commander-type')
   })
 

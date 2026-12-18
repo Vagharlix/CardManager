@@ -549,7 +549,7 @@ function move(c: DeckCard, from: Board, to: Board) {
   if (from === to) return
   bump(from, c.cardId, -1)
   bump(to, c.cardId, 1, { root: c.root, name: c.name, type: c.type, owned: c.owned })
-  persist(() => moveCardBoard(deckId.value, GAME, c.cardId, c.type, from, to))
+  persist(() => moveCardBoard(deckId.value, GAME, c.cardId, from, to))
 }
 
 // envoie une carte du Main/Extra vers le Side

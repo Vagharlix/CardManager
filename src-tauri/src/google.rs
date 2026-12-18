@@ -15,7 +15,10 @@ use std::sync::Mutex;
 use std::time::Duration;
 use tauri::State;
 
-const ALLOWED_PREFIXES: &[&str] = &["https://oauth2.googleapis.com/", "https://www.googleapis.com/"];
+const ALLOWED_PREFIXES: &[&str] = &[
+    "https://oauth2.googleapis.com/",
+    "https://www.googleapis.com/",
+];
 
 #[derive(Serialize)]
 pub struct GoogleResponse {
@@ -69,7 +72,11 @@ pub struct Loopbacks(Mutex<HashMap<u16, TcpListener>>);
 pub fn oauth_loopback_start(state: State<'_, Loopbacks>) -> Result<u16, String> {
     let listener = oauth_loopback::bind().map_err(|e| e.to_string())?;
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
-    state.0.lock().map_err(|e| e.to_string())?.insert(port, listener);
+    state
+        .0
+        .lock()
+        .map_err(|e| e.to_string())?
+        .insert(port, listener);
     Ok(port)
 }
 
@@ -97,5 +104,9 @@ pub async fn oauth_loopback_wait(
     })
     .await
     .map_err(|e| e.to_string())??;
-    Ok(LoopbackResult { code: cb.code, state: cb.state, error: cb.error })
+    Ok(LoopbackResult {
+        code: cb.code,
+        state: cb.state,
+        error: cb.error,
+    })
 }
