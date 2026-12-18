@@ -1,13 +1,12 @@
 """Vrais prix du jour pour les captures du README : YGOPRODeck (cartes de la
-fixture E2E) et Scryfall (échantillon Magic des tests). Écrit le fichier donné
-en argument (README_PRICES de e2e/screens/readme.spec.ts). Utilise curl.
+fixture E2E) et Scryfall (échantillon Magic des tests), en JSON sur la sortie
+standard (fichier README_PRICES de e2e/screens/readme.spec.ts). Utilise curl.
 
-    python3 scripts/readme-prices.py /tmp/prices.json
+    python3 scripts/readme-prices.py > /tmp/prices.json
 """
 import json, subprocess, sqlite3, pathlib, sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'prices.json'
 
 def curl(args):
     return json.loads(subprocess.run(['curl', '-s', '--fail', *args], check=True, capture_output=True).stdout)
@@ -38,5 +37,5 @@ for c in data:
     p = c.get('prices') or {}
     if num(p.get('usd')) or num(p.get('usd_foil')): mtg.append(dict(cardId=c['id'], currency='usd', normal=num(p.get('usd')), foil=num(p.get('usd_foil')), source='tcgplayer'))
     if num(p.get('eur')) or num(p.get('eur_foil')): mtg.append(dict(cardId=c['id'], currency='eur', normal=num(p.get('eur')), foil=num(p.get('eur_foil')), source='cardmarket'))
-json.dump({'ygo': ygo, 'mtg': mtg}, open(OUT, 'w'))
-print(f'{OUT} : {len(ygo)} prix Yu-Gi-Oh!, {len(mtg)} prix Magic')
+json.dump({'ygo': ygo, 'mtg': mtg}, sys.stdout)
+print(f'{len(ygo)} prix Yu-Gi-Oh!, {len(mtg)} prix Magic', file=sys.stderr)

@@ -20,6 +20,13 @@ android {
     }
 }
 
+// versions des dépendances figées dans gradle.lockfile ; régénéré depuis
+// l'onglet Actions (Release → Run workflow → « Gradle lockfiles ») quand Tauri
+// ou une dépendance du plugin change
+dependencyLocking {
+    lockAllConfigurations()
+}
+
 dependencies {
     // connexion Google native (Identity AuthorizationClient)
     implementation("com.google.android.gms:play-services-auth:21.5.1")

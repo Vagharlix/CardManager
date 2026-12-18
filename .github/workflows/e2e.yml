@@ -89,9 +89,12 @@ jobs:
         run: pnpm install --ignore-workspace --frozen-lockfile
 
       # e2e/ : le runner WebdriverIO.
+      # sans scripts d'installation : ils ne font que télécharger les pilotes
+      # Edge et Firefox (inutiles, l'app passe par tauri-driver) ; esbuild
+      # trouve son binaire dans sa dépendance optionnelle
       - name: Install e2e deps
         working-directory: e2e
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       # ── Lancement des tests ──
       # On NE build PAS séparément : onPrepare (wdio.conf.ts) fait déjà

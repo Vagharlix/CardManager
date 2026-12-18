@@ -45,9 +45,7 @@ export default defineNuxtPlugin(() => {
     )
     const colNames = cols.map((c) => c.name)
 
-    const id =
-      (globalThis.crypto?.randomUUID?.() as string) ||
-      `seed-${Date.now()}-${Math.random().toString(16).slice(2)}`
+    const id = crypto.randomUUID()
     const nowIso = new Date().toISOString()
 
     const values: Record<string, unknown> = {

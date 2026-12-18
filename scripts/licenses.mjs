@@ -10,6 +10,7 @@
 // ============================================================
 
 import { execFileSync } from 'node:child_process'
+import { homedir } from 'node:os'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -36,9 +37,17 @@ const npm = Object.keys(read('app/package.json').dependencies ?? {}).map((name) 
   }
 })
 
+// cargo et rustc de l'installation rustup (CARGO_HOME, ~/.cargo par défaut),
+// par chemin absolu plutôt que cherchés dans le PATH
+const cargoBin = (tool) =>
+  join(
+    process.env.CARGO_HOME ?? join(homedir(), '.cargo'),
+    'bin',
+    process.platform === 'win32' ? `${tool}.exe` : tool
+  )
 const meta = JSON.parse(
   execFileSync(
-    'cargo',
+    cargoBin('cargo'),
     [
       'metadata',
       '--format-version',
@@ -46,7 +55,7 @@ const meta = JSON.parse(
       // dépendances de la plateforme de construction seulement (pas de
       // téléchargement des crates propres à Android)
       '--filter-platform',
-      execFileSync('rustc', ['-vV'], { encoding: 'utf8' }).match(/host: (\S+)/)[1],
+      execFileSync(cargoBin('rustc'), ['-vV'], { encoding: 'utf8' }).match(/host: (\S+)/)[1],
       '--manifest-path',
       join(ROOT, 'src-tauri/Cargo.toml'),
     ],

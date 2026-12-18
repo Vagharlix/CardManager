@@ -20,6 +20,13 @@ android {
     }
 }
 
+// versions des dépendances figées dans gradle.lockfile ; régénéré depuis
+// l'onglet Actions (Release → Run workflow → « Gradle lockfiles ») quand Tauri
+// ou une dépendance du plugin change
+dependencyLocking {
+    lockAllConfigurations()
+}
+
 dependencies {
     // modèles embarqués dans l'APK : fonctionnent hors ligne, sans Play
     // Services. Latin (numéros, codes, cartes occidentales) ; japonais,
