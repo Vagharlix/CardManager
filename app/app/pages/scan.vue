@@ -26,12 +26,9 @@
         @click="close"
       />
       <div class="flex-1" />
-      <label
-        class="h-11 px-3 rounded-full bg-black/50 flex items-center gap-2 text-sm font-semibold"
-      >
-        <USwitch id="scan-auto-add" v-model="autoAdd" />
-        Auto add
-      </label>
+      <div class="h-11 px-3 rounded-full bg-black/50 flex items-center">
+        <USwitch id="scan-auto-add" v-model="autoAdd" label="Auto add" :ui="{ label: 'font-semibold' }" />
+      </div>
       <UButton
         icon="i-lucide-bug"
         color="neutral"
@@ -158,10 +155,7 @@
         @dismiss="dismissEdition"
       />
       <div class="flex items-center gap-3 shrink-0">
-        <label class="flex items-center gap-2 text-sm flex-1">
-          <USwitch id="scan-auto-add" v-model="autoAdd" size="sm" />
-          Auto add
-        </label>
+        <USwitch id="scan-auto-add" v-model="autoAdd" size="sm" label="Auto add" class="flex-1" />
         <UButton
           v-if="!autoAdd"
           id="scan-add-btn"

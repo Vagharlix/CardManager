@@ -186,10 +186,12 @@
               <span :data-select-value="item.value">{{ item.label }}</span>
             </template>
           </USelect>
-          <label class="flex items-center gap-2 text-sm">
-            <USwitch id="collection-only-trade" v-model="filters.onlyTrade" size="sm" />
-            For trade only
-          </label>
+          <USwitch
+            id="collection-only-trade"
+            v-model="filters.onlyTrade"
+            size="sm"
+            label="For trade only"
+          />
         </div>
 
         <!-- contenu -->
