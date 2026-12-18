@@ -15,7 +15,7 @@ import { browser } from '@wdio/globals'
 // ============================================================
 // PARCOURS : scan d'une carte japonaise (Pokémon). Lignes OCR simulées
 // (window.__scanFeed : la vraie chaîne, sans caméra ni ML Kit), telles que
-// les lirait le modèle japonais sur l'Emonga M4-030 de Félix.
+// les lirait le modèle japonais sur l'Emonga M4-030 du rapport de bug.
 //  1. catalogue asiatique absent → le scan propose de le télécharger ;
 //  2. présent (échantillon TCGdex réel) → la carte est ajoutée, en japonais ;
 //  3. la langue de l'exemplaire se change dans la liste du scan.

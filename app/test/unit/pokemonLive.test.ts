@@ -92,7 +92,7 @@ describe.skipIf(!process.env.PKM_LIVE)('TCGdex réel', () => {
     console.log(s)
     expect(s!.asia).toBeGreaterThan(17000)
     expect(s!.intlNames).toBeGreaterThan(30000)
-    // l'Emonga de Félix
+    // l'Emonga du rapport de bug
     expect(q(`SELECT card_id, set_code, local_id, set_official FROM pk_prints WHERE card_id = 'asia-M4-030'`)).toEqual([
       { card_id: 'asia-M4-030', set_code: 'M4', local_id: '030', set_official: 83 },
     ])

@@ -439,7 +439,7 @@ describe('collection, partage', () => {
     expect(await collection.listCollectionCards('riftbound')).toMatchObject([
       { name: 'Jinx, Demolitionist', totalQty: 3, tradeQty: 1, displayId: b },
     ])
-    const code = await share.shareCode('riftbound', { owner: 'Félix' })
+    const code = await share.shareCode('riftbound', { owner: 'Zoé' })
     expect(code).toMatch(/^CMSHARE2:/)
     expect(await share.resolveShare(share.decodeShare(code))).toMatchObject([
       { name: 'Jinx, Demolitionist', qty: 3, trade: 1, mine: 3 },
@@ -533,7 +533,7 @@ describe('scan', () => {
       ])
     ).toMatchObject({ cardId: base('Jinx, Rebel'), via: 'name' })
     // relecture de près du bas de carte (zone du jeu) : la ligne que l'OCR de
-    // la carte entière n'avait pas lue (capture de Félix : 8 lignes, pas de numéro)
+    // la carte entière n'avait pas lue (capture du rapport de bug : 8 lignes, pas de numéro)
     expect(scanZones('riftbound')).toEqual([{ x: 0, y: 0.86, w: 0.62, h: 0.14 }])
     const whole = [
       { text: '3', y: 10, h: 20 },

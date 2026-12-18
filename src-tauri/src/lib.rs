@@ -29,7 +29,7 @@ pub fn run() {
     // une fenêtre vide avec le moteur de rendu DMABUF sur un système plus
     // récent ; on le désactive. Partout ailleurs (exécutable seul, .deb,
     // .rpm : WebKitGTK du système), on le garde : nettement plus fluide avec
-    // un vrai GPU (constaté par Félix sur CachyOS, nov. 2026 ; sans GPU, sous
+    // un vrai GPU (constaté sur un PC CachyOS, nov. 2026 ; sans GPU, sous
     // xvfb, c'est l'inverse). Une valeur déjà définie est toujours respectée :
     // WEBKIT_DISABLE_DMABUF_RENDERER=1 en cas de fenêtre vide.
     // À faire avant la création de la moindre fenêtre (GTK lit la variable à

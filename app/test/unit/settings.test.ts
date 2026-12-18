@@ -63,8 +63,8 @@ describe('réglages globaux', () => {
 
   it('nom de partage : vide par défaut, espaces retirés', async () => {
     expect(await s.getShareOwnerName()).toBe('')
-    await s.setShareOwnerName('  Félix  ')
-    expect(await s.getShareOwnerName()).toBe('Félix')
+    await s.setShareOwnerName('  Zoé  ')
+    expect(await s.getShareOwnerName()).toBe('Zoé')
   })
 
   it('une clé absente de la base retombe sur son défaut', async () => {

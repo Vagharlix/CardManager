@@ -6,7 +6,7 @@ import { createTestDatabases, type TestDatabases } from './helpers/testDb'
 // Pokémon dans toutes les langues, sur des échantillons TCGdex réels :
 //  - fixtures/tcgdex-sample.json : catalogue international (anglais) ;
 //  - fixtures/tcgdex-asia-sample.json : cartes asiatiques de chaque langue
-//    (japonais : l'Emonga M4-030 scannée par Félix, Pikachu du « 151 » au
+//    (japonais : l'Emonga M4-030 du rapport de bug, Pikachu du « 151 » au
 //    même numéro 025/165 que l'anglaise ; chinois traditionnel, thaï,
 //    indonésien, chinois simplifié, coréen, dont des extensions propres à
 //    une langue et des cartes sans rareté) + noms français et allemands
@@ -87,7 +87,7 @@ describe('import du catalogue asiatique', () => {
   it('une impression par id TCGdex, préfixée ; données de la 1re langue, nom dans chacune', () => {
     const data = imp.mapPokemonAsia(clone(ASIA.catalogs))
     const byId = new Map(data.prints.map((p) => [p.id, p]))
-    // M4-030 : l'Emonga de Félix (pas encore d'image chez TCGdex)
+    // M4-030 : l'Emonga du rapport de bug (pas encore d'image chez TCGdex)
     expect(byId.get('asia-M4-030')).toMatchObject({
       lang: 'ja',
       tcgdexId: 'M4-030',
@@ -165,7 +165,7 @@ describe('import du catalogue asiatique', () => {
 })
 
 describe('scan dans toutes les langues', () => {
-  it('Emonga japonaise M4-030 (capture de Félix) : nom en japonais + bas de carte', async () => {
+  it('Emonga japonaise M4-030 (capture du rapport de bug) : nom en japonais + bas de carte', async () => {
     const found = await identifyCard('pokemon', [
       line('たね', 5),
       line('エモンガ', 30),
