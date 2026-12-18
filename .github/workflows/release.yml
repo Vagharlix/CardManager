@@ -317,7 +317,12 @@ jobs:
           for p in card-scanner google-auth safe-area; do
             ./gradlew ":tauri-plugin-$p:dependencies" --write-locks --quiet > /dev/null
           done
-          ls -l ../../plugins/*/android/gradle.lockfile
+          # aussi dans le journal, lisible sans télécharger l'artefact
+          for f in ../../plugins/*/android/gradle.lockfile; do
+            echo "::group::$f"
+            cat "$f"
+            echo "::endgroup::"
+          done
       - if: inputs.gradle_locks
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
