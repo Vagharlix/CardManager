@@ -1,10 +1,9 @@
-import releaseNotes from '../../../.github/release-notes.md?raw'
 import { version as tauriVersion } from '../../../src-tauri/tauri.conf.json'
 
 // ============================================================
 // À PROPOS — version de l'appli (src-tauri/tauri.conf.json, lue à la
 // construction), date de construction, journal des changements de cette
-// version (.github/release-notes.md : le même texte que la release
+// version (docs/releases/<version>.md : le même texte que la release
 // GitHub), vérification des mises à jour (dernière release publiée sur
 // GitHub) et fenêtre « What's new » au 1er lancement d'une nouvelle version.
 // ============================================================
@@ -16,8 +15,14 @@ export const BUILD_TIME: string | null = typeof __BUILD_TIME__ === 'string' ? __
 const REPO = 'Vagharlix/CardManager'
 export const REPO_URL = `https://github.com/${REPO}`
 const RELEASES_URL = `${REPO_URL}/releases`
-// notes de cette version (texte brut, cf. utils/changelog)
-export const RELEASE_NOTES: string = releaseNotes
+// notes de chaque version publiée (docs/releases/X.Y.Z.md) ; celles de cette
+// version, vides tant qu'elle n'est pas publiée (texte brut, cf. utils/changelog)
+const notesByFile = import.meta.glob<string>('../../../docs/releases/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+export const RELEASE_NOTES: string = notesByFile[`../../../docs/releases/${APP_VERSION}.md`] ?? ''
 
 interface ParsedVersion {
   core: [number, number, number]

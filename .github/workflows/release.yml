@@ -3,9 +3,9 @@ name: Release
 # Versions publiées comme CardStudio et Mango : une release GitHub par version
 # (tag vX.Y.Z), avec les fichiers de chaque système et des notes de version.
 # Une release part :
-#  - quand un push sur dev modifie .github/release-notes.md : la version est
-#    celle de src-tauri/tauri.conf.json (« v » + version) ; rien ne se passe si
-#    elle est déjà publiée (penser à monter la version avec les notes) ;
+#  - quand un push sur dev ajoute ou modifie des notes docs/releases/X.Y.Z.md :
+#    la version est celle de src-tauri/tauri.conf.json (« v » + version) ; rien
+#    ne se passe si elle est déjà publiée (penser à monter la version avec les notes) ;
 #  - quand un tag vX.Y.Z est poussé ;
 #  - depuis l'onglet Actions (« Run workflow ») : cocher les systèmes et
 #    donner un tag (ex. v0.2.1, ou v0.3.0-beta.1 → pré-release) ; sans tag,
@@ -49,7 +49,7 @@ on:
     tags: ['v*']
     branches: [dev]
     paths:
-      - .github/release-notes.md
+      - 'docs/releases/[0-9]*.md'
   pull_request:
     paths:
       - .github/workflows/release.yml
@@ -114,6 +114,11 @@ jobs:
             VERSION="$CONF_VERSION"
           fi
           case "$TAG" in *-*) PRE=true ;; *) PRE=false ;; esac
+          # une version publiée a toujours ses notes (lues aussi par l'appli)
+          if [ "$PUBLISH" = true ] && [ ! -f "docs/releases/$VERSION.md" ]; then
+            echo "::error::Notes manquantes : docs/releases/$VERSION.md"
+            exit 1
+          fi
 
           # systèmes : tous, sauf choix dans l'onglet Actions ; aucun si rien à publier
           ALL=true
@@ -366,10 +371,12 @@ jobs:
           merge-multiple: true
 
       - name: Release notes
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
         run: |
           ls -la dist
           {
-            cat .github/release-notes.md
+            cat "docs/releases/$VERSION.md"
             echo
             echo '---'
             echo

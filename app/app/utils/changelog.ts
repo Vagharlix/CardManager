@@ -1,5 +1,5 @@
 // ============================================================
-// Journal des changements d'une version (.github/release-notes.md, même
+// Journal des changements d'une version (docs/releases/X.Y.Z.md, même
 // texte que la page de la release sur GitHub) : sections « ### Added »,
 // « ### Changed », « ### Fixed »… et une ligne par changement. Lu ici en
 // une structure simple (rendue par ChangelogView, sans HTML brut) :
