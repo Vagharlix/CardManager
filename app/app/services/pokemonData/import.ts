@@ -62,7 +62,7 @@ export interface TcgdexCard {
   retreat?: number | null
 }
 
-export const PK_POCKET_SERIE = 'tcgp'
+const PK_POCKET_SERIE = 'tcgp'
 
 // catalogue international : langues dont on ne prend que les noms
 export const PK_INTL_LANGS = ['fr', 'de', 'it', 'es', 'pt'] as const
@@ -74,7 +74,7 @@ export const ASIA_PREFIX = 'asia-'
 // Ici (module pur) et pas dans sync.ts : le module du jeu la lit au
 // chargement, et sync.ts est dans le cycle prices → modules (cf. CLAUDE.md §8)
 export const ASIA_EDITION = 'asia'
-export const asiaId = (id: string) => `${ASIA_PREFIX}${id}`
+const asiaId = (id: string) => `${ASIA_PREFIX}${id}`
 export const isAsianId = (id: string) => id.startsWith(ASIA_PREFIX)
 // langue d'un exemplaire (langues de l'appli) d'après la langue d'un catalogue
 export function pkCopyLanguage(catalogLang: string): string {
@@ -94,7 +94,7 @@ export const PK_TYPES = [
   'Dragon',
   'Colorless',
 ] as const
-export const PK_FORMATS = ['standard', 'expanded'] as const
+const PK_FORMATS = ['standard', 'expanded'] as const
 // ordre des raretés (filtre de recherche), les autres ensuite
 export const PK_RARITIES = [
   'Common',
@@ -128,7 +128,7 @@ export function imageHint(url: string | null | undefined): string | null {
 const cost = (c: string[] | null | undefined) => (c ?? []).map((t) => `[${t}]`).join('')
 
 // texte de la carte : talents, attaques, effet (Dresseur, Énergie)
-export function cardText(c: TcgdexCard): string | null {
+function cardText(c: TcgdexCard): string | null {
   const lines: string[] = []
   for (const a of c.abilities ?? []) {
     if (!a?.name && !a?.effect) continue
@@ -145,7 +145,7 @@ export function cardText(c: TcgdexCard): string | null {
 
 // carte logique : ce qui fait la carte en jeu (les rééditions identiques
 // partagent l'empreinte)
-export function rootOf(c: TcgdexCard): string {
+function rootOf(c: TcgdexCard): string {
   return (
     'pk_' +
     hashString(

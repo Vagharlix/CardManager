@@ -14,7 +14,7 @@ import { useDatabase } from '~/composables/useDatabase'
 // Les requêtes passent par la commande Rust google_request (pas de CORS).
 // ============================================================
 
-export const GOOGLE_SCOPES = [
+const GOOGLE_SCOPES = [
   'https://www.googleapis.com/auth/drive.appdata',
   'https://www.googleapis.com/auth/userinfo.email',
 ]

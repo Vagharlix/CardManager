@@ -32,7 +32,7 @@ const RB_RARITIES = ['Common', 'Uncommon', 'Rare', 'Epic', 'Showcase', 'Promo']
 const DOMAINS = new Set(['Fury', 'Calm', 'Mind', 'Body', 'Chaos', 'Order'])
 
 // texte libre → requête FTS5 sûre (« kai sa » trouve Kai'Sa ; cf. search/common)
-export function rbFtsQuery(text: string, field: 'name' | 'effect'): string | null {
+function rbFtsQuery(text: string, field: 'name' | 'effect'): string | null {
   return ftsMatch(text, field === 'effect' ? '{text tags}' : 'name')
 }
 
@@ -144,7 +144,7 @@ async function count(p: SearchParams): Promise<number> {
 }
 
 // extensions présentes dans la base (filtre « Set »), les plus récentes d'abord
-export async function riftboundSets(): Promise<{ code: string; name: string }[]> {
+async function riftboundSets(): Promise<{ code: string; name: string }[]> {
   const db = (await useDatabase()).cards('riftbound')
   return db.select<{ code: string; name: string }[]>(
     `SELECT set_code AS code, set_name AS name FROM rb_prints

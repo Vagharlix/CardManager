@@ -2,7 +2,7 @@ import type { TestDatabases } from './testDb'
 
 // Carte YGO complète (stats, lookups, texte) pour les tests de recherche
 // et de fiche ; seed.card() ne pose que le minimum.
-export interface YgoCardSeed {
+interface YgoCardSeed {
   id: string
   name: string
   text?: string

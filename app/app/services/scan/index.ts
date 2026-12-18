@@ -19,8 +19,8 @@ export {
   regionLanguage,
   detectFirstEdition,
 } from './text'
-export type { OcrLine, SetCodeRef } from './text'
-export { NAME_THRESHOLD, type Identified, type ScanZone } from './types'
+export type { OcrLine } from './text'
+export type { Identified, ScanZone } from './types'
 
 export function canScan(game: string): boolean {
   return !!gameModuleOrNull(game)?.scan

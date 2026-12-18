@@ -31,7 +31,7 @@ const LANGS: Record<string, string> = {
   CT: 'zh-tw',
 }
 
-export interface CollectorRef {
+interface CollectorRef {
   set: string // minuscules, comme Scryfall
   language: string | null
 }

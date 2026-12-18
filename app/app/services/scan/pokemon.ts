@@ -24,7 +24,7 @@ import { ASIA_PREFIX, isAsianId, pkCopyLanguage } from '~/services/pokemonData/i
 // L'OCR confond O/0, I/1, S/5, B/8 dans les chiffres.
 // ============================================================
 
-export interface PkCollectorHit {
+interface PkCollectorHit {
   number: string // '25', 'TG05'
   total: string // '165'
 }
@@ -54,7 +54,7 @@ export function pkCollectorNumbers(lines: OcrLine[]): PkCollectorHit[] {
 
 // codes d'extension imprimés (« M4 », « SV4a », « S11 ») présents dans le
 // texte, parmi ceux que la base connaît (minuscules)
-export function pkSetCodesIn(lines: OcrLine[], known: Set<string>): Set<string> {
+function pkSetCodesIn(lines: OcrLine[], known: Set<string>): Set<string> {
   const out = new Set<string>()
   for (const l of lines)
     for (const m of l.text.matchAll(/(?<![\p{L}\d])([A-Za-z]{1,3}\d{1,2}[A-Za-z+]{0,2})(?![\p{L}\d])/gu)) {

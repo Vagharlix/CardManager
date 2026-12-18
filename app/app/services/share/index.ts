@@ -12,11 +12,11 @@ import { gameDefOrNull } from '~/services/game'
 //   - collections reçues enregistrées (table shared_collections).
 // ============================================================
 
-export { decodeShare, encodeShare, ShareCodeError, SHARE_PREFIX, SHARE_PREFIX_V2 } from './codec'
-export type { SharePayload, ShareCard } from './codec'
-export { toFrames, FrameAssembler, type AssembleResult } from './frames'
+export { decodeShare, encodeShare, ShareCodeError } from './codec'
+export type { SharePayload } from './codec'
+export { toFrames, FrameAssembler } from './frames'
 
-export interface ShareOptions {
+interface ShareOptions {
   owner: string
   onlyTrade?: boolean
 }

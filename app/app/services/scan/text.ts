@@ -212,7 +212,7 @@ const SET_CODE_LIKE = /\b[A-Z0-9]{2,5}-[A-Z]{0,2}\d{2,3}\b/i
 
 // ── stabilisation entre images ──
 
-export interface Detection {
+interface Detection {
   cardId: string
 }
 

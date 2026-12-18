@@ -51,10 +51,10 @@ import type { CardRuling } from '~/services/game/modules'
 // ============================================================
 
 const API = 'https://api.rifthunt.com'
-export const AUTO_HOURS = 24
+const AUTO_HOURS = 24
 export const FULL_DAYS = 30
 // clarifications de règles : relues au plus toutes les RULINGS_DAYS
-export const RULINGS_DAYS = 7
+const RULINGS_DAYS = 7
 // RiftHunt : « moins de ~10 requêtes/s, une pause entre deux appels »
 const PAGE_DELAY_MS = 300
 // réponse 429 (trop de requêtes) : nouvel essai après 2, 4, 8, 16 s
@@ -65,7 +65,7 @@ const DAY_MS = 24 * HOUR_MS
 type CardDb = import('@tauri-apps/plugin-sql').default
 
 // ce qu'il faut lire chez RiftHunt (injecté dans les tests)
-export interface RiftboundSource {
+interface RiftboundSource {
   sets(): Promise<RiftHuntSet[]>
   bans(): Promise<RiftHuntCard[]>
   bulk(): Promise<RiftHuntBulk>
@@ -75,7 +75,7 @@ export interface RiftboundSource {
   rulings?(): Promise<RiftHuntRulings>
 }
 
-export interface RiftboundStats {
+interface RiftboundStats {
   changed: number
   removed: number
   unchanged: number
@@ -132,7 +132,7 @@ async function deleteIds(db: CardDb, table: string, column: string, ids: string[
 
 // signature de la liste des extensions : change quand une extension sort
 // ou que RiftHunt y ajoute des cartes
-export function setsSignature(sets: RiftHuntSet[]): string {
+function setsSignature(sets: RiftHuntSet[]): string {
   return hashString(
     JSON.stringify(
       sets
@@ -142,7 +142,7 @@ export function setsSignature(sets: RiftHuntSet[]): string {
   )
 }
 
-export function recentEnough(at: string | null, now: number, ms: number): boolean {
+function recentEnough(at: string | null, now: number, ms: number): boolean {
   if (!at) return false
   const t = Date.parse(at)
   return Number.isFinite(t) && now - t < ms
@@ -252,7 +252,7 @@ export async function writeRiftbound(
 // bannissements seuls (vérification quotidienne) : remplace les statuts
 // banned / annoncés, garde les « not_legal » des jetons. Retourne le nombre
 // de cartes dont le statut a changé.
-export async function writeBans(db: CardDb, rows: LegalityRow[], now = new Date()): Promise<number> {
+async function writeBans(db: CardDb, rows: LegalityRow[], now = new Date()): Promise<number> {
   const before = await db.select<LegalityRow[]>(
     `SELECT oracle_id, format, status, since FROM rb_legality WHERE status != 'not_legal'`
   )
@@ -377,7 +377,7 @@ export async function riftboundRulings(cardId: string): Promise<CardRuling[]> {
 
 // ── prix (GameModule.prices) : tout le catalogue d'un coup (~1,5 Mo) ──
 
-export async function writeRiftboundPrices(db: CardDb, prices: RiftHuntPrices): Promise<number> {
+async function writeRiftboundPrices(db: CardDb, prices: RiftHuntPrices): Promise<number> {
   await db.execute('BEGIN TRANSACTION')
   try {
     const n = await writePrices(db, riftboundPriceRows(prices), { replaceAll: true })

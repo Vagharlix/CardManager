@@ -136,7 +136,7 @@ export interface OracleRow {
 }
 
 // formats proposés par le moteur de deck (services/deck/mtg.ts)
-export const MTG_FORMATS = [
+const MTG_FORMATS = [
   'standard',
   'pioneer',
   'modern',

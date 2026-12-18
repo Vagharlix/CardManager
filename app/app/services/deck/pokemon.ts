@@ -23,7 +23,7 @@ const RULES: DeckRules = {
   defaultMaxCopies: 4,
 }
 
-export const PK_SAME_NAME = 4
+const PK_SAME_NAME = 4
 const UNLIMITED = 999
 
 function deckLimit(card: CardForPlacement): number | null {
@@ -34,7 +34,7 @@ function deckLimit(card: CardForPlacement): number | null {
 }
 
 // ce que les règles lisent d'une carte logique
-export interface PkDeckCard {
+interface PkDeckCard {
   root: string
   name: string
   category: string
@@ -47,7 +47,7 @@ export interface PkDeckCard {
 const count = (cards: { quantity: number }[]) => cards.reduce((n, c) => n + c.quantity, 0)
 
 // règles du deck entier (pures)
-export function pokemonIssues(deck: DeckForIssues, info: Map<string, PkDeckCard>): DeckIssue[] {
+function pokemonIssues(deck: DeckForIssues, info: Map<string, PkDeckCard>): DeckIssue[] {
   const issues: DeckIssue[] = []
   const cards = Object.values(deck).flatMap((l) => l ?? [])
   // même nom (Énergies de base exceptées)

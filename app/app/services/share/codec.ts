@@ -24,7 +24,7 @@ import { deflateRaw, inflateRaw } from 'pako'
 // ============================================================
 
 export const SHARE_PREFIX = 'CMSHARE1:'
-export const SHARE_PREFIX_V2 = 'CMSHARE2:'
+const SHARE_PREFIX_V2 = 'CMSHARE2:'
 // tout code de partage commence par là (suivi de la version)
 export const SHARE_MAGIC = 'CMSHARE'
 

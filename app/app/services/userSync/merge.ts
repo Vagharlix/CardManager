@@ -32,7 +32,7 @@ export interface SyncConflict {
   kept: 'local' | 'remote'
 }
 
-export interface MergeOutput {
+interface MergeOutput {
   tables: Tables
   conflicts: SyncConflict[]
 }
@@ -129,7 +129,7 @@ export function mergeTables(base: Tables | null, local: Tables, remote: Tables):
 // d'exemplaires possédés…). On rétablit les règles de l'appli.
 // ============================================================
 
-export interface RepairOutput {
+interface RepairOutput {
   tables: Tables
   fixes: number
 }

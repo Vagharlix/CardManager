@@ -47,14 +47,14 @@ import {
 const META_URL = 'https://api.scryfall.com/bulk-data/default-cards'
 const ORACLE_META_URL = 'https://api.scryfall.com/bulk-data/oracle-cards'
 const SEARCH_URL = 'https://api.scryfall.com/cards/search'
-export const AUTO_DAYS = 7
-export const ORACLE_DAYS = 30
-export const FULL_DAYS = 90
+const AUTO_DAYS = 7
+const ORACLE_DAYS = 30
+const FULL_DAYS = 90
 // fenêtre des nouvelles impressions : depuis la dernière mise à jour, avec
 // MARGIN_DAYS de marge (cartes ajoutées un peu après leur sortie), au plus
 // RECENT_DAYS ; les cartes annoncées (sortie future) y sont toujours
-export const RECENT_DAYS = 60
-export const MARGIN_DAYS = 21
+const RECENT_DAYS = 60
+const MARGIN_DAYS = 21
 // Scryfall demande 50 à 100 ms entre deux requêtes
 const SEARCH_DELAY_MS = 120
 const DAY_MS = 86_400_000
@@ -145,7 +145,7 @@ const ORACLE_COLS = [
   'deck_limit',
 ]
 
-export interface ImportStats {
+interface ImportStats {
   prints: number
   cards: number
   skipped: number
@@ -245,14 +245,14 @@ export function recentEnough(at: string | null, now = Date.now(), days = AUTO_DA
 
 // ── mise à jour incrémentale ────────────────────────────────
 
-export interface IncrementalSources {
+interface IncrementalSources {
   // pages de la recherche Scryfall des impressions sorties depuis `since`
   recentPrints(since: string): AsyncIterable<ScryfallCard[]>
   // lots du fichier oracle_cards (absent = pas de rafraîchissement des règles)
   oracleBatches?: () => Promise<Batch>
 }
 
-export interface IncrementalStats {
+interface IncrementalStats {
   newPrints: number // impressions qui n'existaient pas
   updatedPrints: number // impressions récentes réécrites (déjà connues)
   oracleRefreshed: boolean

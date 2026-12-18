@@ -32,7 +32,7 @@ export interface CollectionEntry {
 }
 
 // what you pass to add a card; missing fields fall back to settings/defaults
-export interface AddCardInput {
+interface AddCardInput {
   game: string
   cardId: string
   printingId?: string | null
@@ -264,7 +264,7 @@ function rowToEntry(r: any): CollectionEntry {
 // non rangée. Recherche par nom, filtre « à l'échange », tri.
 // ============================================================
 
-export interface CollectionCard {
+interface CollectionCard {
   game: string
   rootId: string // alias root = carte logique
   displayId: string // passcode le plus possédé, pour la vignette
@@ -279,7 +279,7 @@ export interface CollectionCard {
 
 export type CollectionSort = 'name' | 'quantity' | 'recent' | 'value'
 
-export interface CollectionQuery {
+interface CollectionQuery {
   search?: string
   onlyTrade?: boolean
   sort?: CollectionSort

@@ -51,10 +51,10 @@ function deckLimit(card: CardForPlacement): number | null {
   return n < 0 ? UNLIMITED : n
 }
 
-export const COMMANDER_DECK = 100
+const COMMANDER_DECK = 100
 
 // ce que les règles Commander lisent d'une carte logique (mtg_oracle)
-export interface MtgDeckCard {
+interface MtgDeckCard {
   oracle_id: string
   name: string
   type_line: string | null

@@ -18,7 +18,7 @@ import { SHARE_MAGIC, SHARE_PREFIX } from './codec'
 const FRAME_RE = /^CMSQ:([A-Z2-7]{4}):(\d+):(\d+):([A-Z2-7:]+)$/
 
 // ~700 caractères par image → QR version ~17 : lisible sur un écran de téléphone
-export const DEFAULT_CHUNK = 700
+const DEFAULT_CHUNK = 700
 
 function lotOf(code: string): string {
   // FNV-1a 32 bits → 4 caractères base32
@@ -46,7 +46,7 @@ export function toFrames(code: string, chunk = DEFAULT_CHUNK): string[] {
   return frames
 }
 
-export type AssembleResult =
+type AssembleResult =
   | { status: 'ignored' }
   | { status: 'progress'; got: number; total: number }
   | { status: 'complete'; code: string }
