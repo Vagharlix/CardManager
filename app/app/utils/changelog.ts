@@ -28,17 +28,48 @@ export interface Changelog {
 // texte d'une ligne → morceaux (gras, code, liens)
 export function parseInline(text: string): InlinePart[] {
   const out: InlinePart[] = []
-  const re = /\*\*([^*]+)\*\*|`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g
-  let last = 0
-  for (const m of text.matchAll(re)) {
-    if (m.index! > last) out.push({ text: text.slice(last, m.index) })
-    if (m[1] !== undefined) out.push({ text: m[1], bold: true })
-    else if (m[2] !== undefined) out.push({ text: m[2], code: true })
-    else out.push({ text: m[3]!, href: m[4]! })
-    last = m.index! + m[0].length
+  let plain = ''
+  let i = 0
+  while (i < text.length) {
+    const token = inlineToken(text, i)
+    if (token) {
+      if (plain) out.push({ text: plain })
+      plain = ''
+      out.push(token.part)
+      i = token.end
+    } else {
+      plain += text[i]
+      i++
+    }
   }
-  if (last < text.length) out.push({ text: text.slice(last) })
-  return out.filter((p) => p.text)
+  if (plain) out.push({ text: plain })
+  return out
+}
+
+// morceau mis en forme qui commence en i : **gras**, `code` ou
+// [texte](http(s)://…) ; null si le texte en i est ordinaire
+function inlineToken(text: string, i: number): { part: InlinePart; end: number } | null {
+  if (text.startsWith('**', i)) {
+    const close = text.indexOf('*', i + 2)
+    if (close > i + 2 && text[close + 1] === '*') {
+      return { part: { text: text.slice(i + 2, close), bold: true }, end: close + 2 }
+    }
+  } else if (text[i] === '`') {
+    const close = text.indexOf('`', i + 1)
+    if (close > i + 1) return { part: { text: text.slice(i + 1, close), code: true }, end: close + 1 }
+  } else if (text[i] === '[') {
+    const close = text.indexOf(']', i + 1)
+    if (close > i + 1 && text[close + 1] === '(') {
+      const start = close + 2
+      let end = start
+      while (end < text.length && text[end] !== ')' && !/\s/.test(text[end]!)) end++
+      const href = text.slice(start, end)
+      if (text[end] === ')' && /^https?:\/\/./.test(href)) {
+        return { part: { text: text.slice(i + 1, close), href }, end: end + 1 }
+      }
+    }
+  }
+  return null
 }
 
 export function parseChangelog(markdown: string): Changelog {
@@ -53,7 +84,7 @@ export function parseChangelog(markdown: string): Changelog {
   for (const raw of markdown.replace(/\r\n?/g, '\n').split('\n')) {
     const line = raw.trimEnd()
     if (/^\s*-{3,}\s*$/.test(line)) break // instructions d'installation ensuite
-    const heading = /^#{2,4}\s+(.+)$/.exec(line.trim())
+    const heading = /^#{2,4}\s+(\S.*)$/.exec(line.trim())
     if (heading) {
       flush()
       const title = heading[1]!.trim()
@@ -62,14 +93,14 @@ export function parseChangelog(markdown: string): Changelog {
       continue
     }
     if (/^#\s/.test(line.trim())) continue // titre de la page (la release le donne)
-    const bullet = /^\s*[-*]\s+(.*)$/.exec(line)
+    const bullet = /^\s*[-*]\s/.exec(line)
     if (bullet) {
       flush()
       if (!current) {
         current = { key: 'changes', title: 'Changes', items: [] }
         sections.push(current)
       }
-      current.items.push(parseInline(bullet[1]!.trim()))
+      current.items.push(parseInline(line.slice(bullet[0].length).trim()))
       continue
     }
     if (!line.trim()) {

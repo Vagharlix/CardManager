@@ -36,7 +36,7 @@ interface CollectorRef {
 }
 
 // « BLB • EN », « MOM * FR », « DMU · EN » (le point est souvent mal lu)
-const SET_LANG = /\b([A-Z0-9]{3,5})\s*[•·*.\-+]?\s*(EN|FR|DE|IT|ES|SP|PT|JP|JA|KO|KR|RU|CS|CT)\b/
+const SET_LANG = /\b([A-Z0-9]{3,5})\s*(?:[•·*.\-+]\s*)?(EN|FR|DE|IT|ES|SP|PT|JP|JA|KO|KR|RU|CS|CT)\b/
 
 export function extractCollectorRefs(lines: OcrLine[]): CollectorRef[] {
   const out = new Map<string, CollectorRef>()

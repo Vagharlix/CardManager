@@ -64,15 +64,22 @@ function pkSetCodesIn(lines: OcrLine[], known: Set<string>): Set<string> {
   return out
 }
 
+// nom sans les PV ni le stade (« Basic Pikachu ex HP 200 » → « Pikachu ex »)
+function cleanName(t: string): string {
+  const end = t.trimEnd()
+  const hp = /\bHP\s*\d+$/i.exec(end)
+  const name = hp ? end.slice(0, hp.index).trimEnd() : t
+  return name.replace(/^(basic|stage\s*\d)\s+/i, '').trim()
+}
+
 // nom lu : sans les PV (« Pikachu ex HP 200 » → « Pikachu ex », « エモンガ HP70 »)
 export function pkNameGuesses(lines: OcrLine[]): string[] {
   return nameCandidates(lines, 4)
-    .map((t) => t.replace(/\s*\bHP\s*\d+\s*$/i, '').replace(/^(basic|stage\s*\d)\s+/i, '').trim())
+    .map(cleanName)
     .filter(Boolean)
 }
 
 const CJK = /[぀-ヿㇰ-ㇿ一-鿿가-힯]/
-const cleanName = (t: string) => t.replace(/\s*\bHP\s*\d+\s*$/i, '').replace(/^(basic|stage\s*\d)\s+/i, '').trim()
 
 // noms lus dans une écriture : latine (cartes internationales, indonésiennes)
 // ou asiatique (japonais, chinois, coréen)
