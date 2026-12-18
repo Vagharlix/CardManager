@@ -7,10 +7,6 @@ import { gameModuleOrNull, type CardRuling } from '~/services/game/modules'
 
 export type { CardRuling } from '~/services/game/modules'
 
-export function hasRulings(game: string): boolean {
-  return !!gameModuleOrNull(game)?.rulings
-}
-
 export function rulingsCredit(game: string): string | null {
   return gameModuleOrNull(game)?.rulings?.credit ?? null
 }

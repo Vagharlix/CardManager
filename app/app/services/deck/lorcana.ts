@@ -30,7 +30,7 @@ const RULES: DeckRules = {
   defaultMaxCopies: 4,
 }
 
-export const LOR_MAX_INKS = 2
+const LOR_MAX_INKS = 2
 
 function deckLimit(card: CardForPlacement): number | null {
   const raw = card.banlist?.deck_limit

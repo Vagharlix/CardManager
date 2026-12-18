@@ -233,7 +233,7 @@ export interface RootLimit {
 // tout ce qu'affiche la page d'un deck, lu en une fois : contenu par zone
 // (noms, types, cartes logiques, exemplaires possédés), limites de chaque
 // carte logique dans le format, et validation qui en découle.
-export interface DeckState {
+interface DeckState {
   format: string
   contents: DeckContents
   limits: Map<string, RootLimit>
@@ -373,7 +373,7 @@ async function deckIssues(
 }
 
 // taille des zones (pure) : code = id de la zone
-export function boardSizeIssues(
+function boardSizeIssues(
   engine: DeckEngine,
   contents: DeckContents,
   format: string,

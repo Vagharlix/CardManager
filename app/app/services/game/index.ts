@@ -63,11 +63,5 @@ export function cardAspectOf(game: string): number {
   return gameDefOrNull(game)?.cardAspect ?? CARD_ASPECT_STANDARD
 }
 
-export type { GameDefinition, ConditionDef, LanguageDef } from './types'
-export {
-  TCG_CONDITIONS,
-  TCG_LANGUAGES,
-  DEFAULT_CONDITION,
-  DEFAULT_LANGUAGE,
-  CARD_ASPECT_STANDARD,
-} from './common'
+export type { GameDefinition } from './types'
+export { CARD_ASPECT_STANDARD } from './common'

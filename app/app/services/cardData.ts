@@ -12,16 +12,11 @@ import { runCardDataTask } from './cardDataQueue'
 export {
   syncProgress,
   syncStatus,
-  syncError,
   isSyncing,
   syncingGame,
   syncFirstInstall,
   cardDataInstalled,
 } from './cardDataProgress'
-
-export function hasCardData(game: string): boolean {
-  return !!gameModuleOrNull(game)?.cardData
-}
 
 // une mise à jour à la fois (prix compris) : les demandes suivantes
 // attendent leur tour (cf. cardDataQueue)

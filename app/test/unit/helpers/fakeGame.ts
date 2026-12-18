@@ -90,7 +90,7 @@ async function detail(id: string): Promise<CardDetail | null> {
   }
 }
 
-export const fakeModule: GameModule = {
+const fakeModule: GameModule = {
   def: {
     id: FAKE,
     label: 'Fake Game',

@@ -10,7 +10,7 @@ import type { CardRuling } from '~/services/game/modules'
 // qu'on a.
 // ============================================================
 
-export const RULINGS_DAYS = 30
+const RULINGS_DAYS = 30
 const DAY_MS = 86_400_000
 
 interface ScryfallRuling {

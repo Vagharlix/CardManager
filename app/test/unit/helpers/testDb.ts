@@ -14,7 +14,7 @@ import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
 
 const MIGRATIONS_DIR = fileURLToPath(new URL('../../../../src-tauri/migrations', import.meta.url))
 
-export interface QueryResult {
+interface QueryResult {
   rowsAffected: number
   lastInsertId?: number
 }

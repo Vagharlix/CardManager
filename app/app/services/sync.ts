@@ -75,8 +75,6 @@ interface SyncMetaRow {
   value: string
 }
 
-export { syncProgress, syncStatus, syncError, isSyncing }
-export type { YgoApiCard }
 
 function setProgress(value: number, status: string) {
   syncProgress.value = value
@@ -215,7 +213,7 @@ export function ygoPriceRows(cards: YgoApiCard[]): PriceWrite[] {
 }
 
 // prix seuls (la source a changé ses prix, pas ses cartes), dans une transaction
-export async function writeYgoPrices(ygo: CardDb, cards: YgoApiCard[]): Promise<number> {
+async function writeYgoPrices(ygo: CardDb, cards: YgoApiCard[]): Promise<number> {
   await ygo.execute('BEGIN TRANSACTION')
   try {
     const n = await writePrices(ygo, ygoPriceRows(cards), { replaceAll: true })
@@ -269,8 +267,6 @@ async function batchInsert(
 // chaque mise à jour de la source) : ils sont réécrits à part (card_prices).
 // ============================================================
 
-export { hashString } from '~/utils/hash'
-
 // tout ce qui est écrit pour une carte, sauf les prix (table à part)
 export function cardHash(c: YgoApiCard, alias: string | null): string {
   return hashString(
@@ -300,13 +296,13 @@ export function cardHash(c: YgoApiCard, alias: string | null): string {
 }
 
 // date de 1re sortie (TCG, sinon OCG) : « 2002-03-08 »
-export function releasedAt(c: YgoApiCard): string | null {
+function releasedAt(c: YgoApiCard): string | null {
   const m = c.misc_info?.[0]
   const d = m?.tcg_date || m?.ocg_date
   return d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null
 }
 
-export interface YgoUpdatePlan {
+interface YgoUpdatePlan {
   changed: YgoApiCard[] // nouvelles ou modifiées
   removed: string[] // passcodes disparus de la source
   unchanged: number
@@ -314,7 +310,7 @@ export interface YgoUpdatePlan {
 }
 
 // ce qu'il faut écrire : force = tout réécrire
-export function planYgoUpdate(
+function planYgoUpdate(
   cards: YgoApiCard[],
   aliasByCard: Map<string, string | null>,
   stored: Map<string, string>,
@@ -332,7 +328,7 @@ export function planYgoUpdate(
   return { changed, removed, unchanged: cards.length - changed.length, hashes }
 }
 
-export interface YgoUpdateStats {
+interface YgoUpdateStats {
   changed: number
   removed: number
   unchanged: number

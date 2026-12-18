@@ -60,14 +60,14 @@ import {
 
 const GRAPHQL = 'https://api.tcgdex.net/v2/graphql'
 const REST = 'https://api.tcgdex.net/v2'
-export const AUTO_HOURS = 24
-export const FULL_DAYS = 30
+const AUTO_HOURS = 24
+const FULL_DAYS = 30
 const PAGE_SIZE = 500
 const RARITY_PAGE = 3000
 const PAGE_DELAY_MS = 200
 const PRICE_DELAY_MS = 120
 // au plus autant de prix relus en une fois (le reste à la mise à jour suivante)
-export const PRICE_BATCH = 1500
+const PRICE_BATCH = 1500
 const RETRIES = 5
 const HOUR_MS = 3_600_000
 const DAY_MS = 24 * HOUR_MS
@@ -92,7 +92,7 @@ type Scope = 'intl' | 'asia'
 
 // ce qu'il faut lire chez TCGdex (injecté dans les tests) ; names et
 // asian* sont facultatifs (sources de test sans noms traduits ni Asie)
-export interface PokemonSource {
+interface PokemonSource {
   sets(): Promise<TcgdexSet[]>
   cards(onPage?: (done: number) => void): Promise<TcgdexCard[]>
   // nom de chaque carte du catalogue international, par langue : langue → id → nom
@@ -102,7 +102,7 @@ export interface PokemonSource {
   asianCards?(lang: string, onPage?: (done: number) => void): Promise<TcgdexCard[]>
 }
 
-export interface PokemonStats {
+interface PokemonStats {
   changed: number
   removed: number
   unchanged: number
@@ -154,7 +154,7 @@ async function deleteIds(db: CardDb, table: string, column: string, ids: string[
 
 // signature des extensions (hors TCG Pocket) : change quand une extension
 // sort ou que TCGdex y ajoute des cartes
-export function setsSignature(sets: TcgdexSet[]): string {
+function setsSignature(sets: TcgdexSet[]): string {
   return hashString(
     JSON.stringify(
       sets
@@ -165,11 +165,11 @@ export function setsSignature(sets: TcgdexSet[]): string {
   )
 }
 
-export function asianSignature(catalogs: { lang: string; sets: TcgdexSet[] }[]): string {
+function asianSignature(catalogs: { lang: string; sets: TcgdexSet[] }[]): string {
   return hashString(JSON.stringify(catalogs.map((c) => [c.lang, setsSignature(c.sets)])))
 }
 
-export function recentEnough(at: string | null, now: number, ms: number): boolean {
+function recentEnough(at: string | null, now: number, ms: number): boolean {
   if (!at) return false
   const t = Date.parse(at)
   return Number.isFinite(t) && now - t < ms
@@ -322,7 +322,7 @@ export async function removeAsian(db: CardDb): Promise<number> {
   return n
 }
 
-export async function hasAsianCards(db: CardDb): Promise<boolean> {
+async function hasAsianCards(db: CardDb): Promise<boolean> {
   const rows = await db.select<{ n: number }[]>(
     `SELECT COUNT(*) AS n FROM (SELECT 1 FROM pk_prints WHERE ${inScope('asia', 'card_id')} LIMIT 1)`
   )
@@ -584,7 +584,7 @@ export async function syncPokemon(
 
 // adresse REST d'une carte : dans la langue de son catalogue (les cartes
 // asiatiques n'existent pas en anglais chez TCGdex)
-export type PriceTarget = { lang: string; tcgdexId: string }
+type PriceTarget = { lang: string; tcgdexId: string }
 const defaultTarget = (id: string): PriceTarget =>
   isAsianId(id) ? { lang: 'ja', tcgdexId: id.slice(ASIA_PREFIX.length) } : { lang: 'en', tcgdexId: id }
 
@@ -652,5 +652,3 @@ export async function seedPokemon(
   return stats
 }
 
-export type { PokemonData }
-export { ASIA_EDITION }

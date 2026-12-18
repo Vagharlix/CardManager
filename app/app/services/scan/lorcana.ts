@@ -16,7 +16,7 @@ import { lorPrintCode } from '~/services/card/lorcana'
 
 const LANGS: Record<string, string> = { EN: 'en', FR: 'fr', DE: 'de', IT: 'it', JA: 'ja', JP: 'ja', ZH: 'zh', CN: 'zh' }
 
-export interface LorCollectorHit {
+interface LorCollectorHit {
   number: string // '205', '4a'
   total: string // '204'
   language: string | null
@@ -65,7 +65,7 @@ const PRINT_SELECT = `SELECT p.card_id, p.root, o.full_name, p.set_code, p.colle
 
 // noms possibles : lignes du haut, et deux lignes voisines recollées
 // (« ARIEL » + « On Human Legs » → « ARIEL - On Human Legs »)
-export function lorNameGuesses(lines: OcrLine[]): string[] {
+function lorNameGuesses(lines: OcrLine[]): string[] {
   const single = nameCandidates(lines, 4)
   const joined = single.slice(0, -1).map((t, i) => `${t} - ${single[i + 1]}`)
   return [...joined, ...single]

@@ -23,7 +23,7 @@ function now(): string {
 // ============================================================
 
 // per-card breakdown of what ranging would do
-export interface MovedSource {
+interface MovedSource {
   containerId: string
   name: string
   qty: number

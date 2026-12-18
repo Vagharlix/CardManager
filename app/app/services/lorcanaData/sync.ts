@@ -41,8 +41,8 @@ import {
 // ============================================================
 
 const API = 'https://api.lorcast.com/v0'
-export const AUTO_HOURS = 24
-export const FULL_DAYS = 7
+const AUTO_HOURS = 24
+const FULL_DAYS = 7
 // Lorcast : « 50 à 100 ms entre deux requêtes »
 const PAGE_DELAY_MS = 150
 const RETRIES = 4
@@ -52,12 +52,12 @@ const DAY_MS = 24 * HOUR_MS
 type CardDb = import('@tauri-apps/plugin-sql').default
 
 // ce qu'il faut lire chez Lorcast (injecté dans les tests)
-export interface LorcanaSource {
+interface LorcanaSource {
   sets(): Promise<LorcastSet[]>
   cards(sets: LorcastSet[], onSet?: (done: number, total: number) => void): Promise<LorcastCard[]>
 }
 
-export interface LorcanaStats {
+interface LorcanaStats {
   changed: number
   removed: number
   unchanged: number
@@ -114,7 +114,7 @@ async function deleteIds(db: CardDb, table: string, column: string, ids: string[
 }
 
 // signature de la liste des extensions (une nouvelle extension la change)
-export function setsSignature(sets: LorcastSet[]): string {
+function setsSignature(sets: LorcastSet[]): string {
   return hashString(
     JSON.stringify(
       sets.map((s) => [s.code, s.released_at ?? null]).sort((a, b) => String(a[0]).localeCompare(String(b[0])))
@@ -122,7 +122,7 @@ export function setsSignature(sets: LorcastSet[]): string {
   )
 }
 
-export function recentEnough(at: string | null, now: number, ms: number): boolean {
+function recentEnough(at: string | null, now: number, ms: number): boolean {
   if (!at) return false
   const t = Date.parse(at)
   return Number.isFinite(t) && now - t < ms

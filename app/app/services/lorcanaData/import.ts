@@ -49,7 +49,6 @@ export interface LorcastCard {
 
 export const LOR_INKS = ['Amber', 'Amethyst', 'Emerald', 'Ruby', 'Sapphire', 'Steel'] as const
 export const LOR_TYPES = ['Character', 'Action', 'Song', 'Item', 'Location'] as const
-export const LOR_FORMATS = ['core', 'infinity'] as const
 // ordre des raretés (filtre de recherche)
 export const LOR_RARITIES = [
   'Common',
@@ -86,10 +85,10 @@ const norm = (s: string) =>
     .toLowerCase()
 
 // nom complet (« Ariel - On Human Legs ») et sa forme normalisée (carte logique)
-export function fullName(name: string, version?: string | null): string {
+function fullName(name: string, version?: string | null): string {
   return version ? `${name} - ${version}` : name
 }
-export function rootOf(name: string, version?: string | null): string {
+function rootOf(name: string, version?: string | null): string {
   return norm(fullName(name, version))
 }
 
@@ -103,7 +102,7 @@ export function deckLimitOf(text: string | null | undefined): number | null {
 }
 
 // indice d'image : « crd_….avif?1709690747 » (sans l'adresse du serveur)
-export function imageHint(card: LorcastCard): string | null {
+function imageHint(card: LorcastCard): string | null {
   const url = card.image_uris?.digital?.small
   if (!url?.startsWith(IMAGE_PREFIX)) return null
   const rest = url.slice(IMAGE_PREFIX.length)

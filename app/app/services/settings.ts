@@ -73,12 +73,12 @@ export interface GlobalSettings {
 }
 
 // « eur » / « usd » ; valeur inconnue ou vide → selon la langue du système
-export function decodeCurrency(raw: string | undefined): Currency {
+function decodeCurrency(raw: string | undefined): Currency {
   return CURRENCIES.includes(raw as Currency) ? (raw as Currency) : defaultCurrency()
 }
 
 // « ygo,mtg » → ['ygo', 'mtg'] ; '' → [] (= tous)
-export function decodeEnabledGames(raw: string | undefined): string[] {
+function decodeEnabledGames(raw: string | undefined): string[] {
   return (raw ?? '')
     .split(',')
     .map((g) => g.trim())

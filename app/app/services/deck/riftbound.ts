@@ -51,11 +51,11 @@ const RULES: DeckRules = {
   defaultMaxCopies: 3,
 }
 
-export const RB_MAIN_MIN = 40
-export const RB_RUNES = 12
-export const RB_BATTLEFIELDS = 3
-export const RB_SIGNATURES = 3
-export const RB_SIDE_MAX = 8
+const RB_MAIN_MIN = 40
+const RB_RUNES = 12
+const RB_BATTLEFIELDS = 3
+const RB_SIGNATURES = 3
+const RB_SIDE_MAX = 8
 
 function deckLimit(card: CardForPlacement): number | null {
   const raw = card.banlist?.deck_limit
@@ -69,7 +69,7 @@ const typeHas = (type: string | null | undefined, word: string) =>
   new RegExp(`\\b${word}\\b`, 'i').test(type ?? '')
 
 // ce que les règles du deck entier lisent d'une carte logique
-export interface RbDeckCard {
+interface RbDeckCard {
   oracle_id: string
   name: string
   type: string
@@ -84,14 +84,14 @@ const list = (s: string, sep: RegExp) =>
     .map((x) => x.trim())
     .filter(Boolean)
 
-export const domainsOf = (c: Pick<RbDeckCard, 'domains'>) => list(c.domains, /,/)
-export const tagsOf = (c: Pick<RbDeckCard, 'tags'>) => list(c.tags, /,/)
+const domainsOf = (c: Pick<RbDeckCard, 'domains'>) => list(c.domains, /,/)
+const tagsOf = (c: Pick<RbDeckCard, 'tags'>) => list(c.tags, /,/)
 
 const count = (cards: { quantity: number }[] | undefined) =>
   (cards ?? []).reduce((n, c) => n + c.quantity, 0)
 
 // règles du deck entier (pures) : `info` = carte logique → caractéristiques
-export function riftboundIssues(deck: DeckForIssues, info: Map<string, RbDeckCard>): DeckIssue[] {
+function riftboundIssues(deck: DeckForIssues, info: Map<string, RbDeckCard>): DeckIssue[] {
   const issues: DeckIssue[] = []
   const legends = deck.legend ?? []
   const legendCount = count(legends)

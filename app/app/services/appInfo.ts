@@ -13,9 +13,9 @@ declare const __BUILD_TIME__: string | undefined
 
 export const APP_VERSION: string = tauriVersion
 export const BUILD_TIME: string | null = typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : null
-export const REPO = 'Vagharlix/CardManager'
+const REPO = 'Vagharlix/CardManager'
 export const REPO_URL = `https://github.com/${REPO}`
-export const RELEASES_URL = `${REPO_URL}/releases`
+const RELEASES_URL = `${REPO_URL}/releases`
 // notes de cette version (texte brut, cf. utils/changelog)
 export const RELEASE_NOTES: string = releaseNotes
 
@@ -55,7 +55,7 @@ export function compareVersions(a: string, b: string): number {
   return 0
 }
 
-export type Channel = 'Stable' | 'Beta' | 'Dev'
+type Channel = 'Stable' | 'Beta' | 'Dev'
 
 export function channelOf(version: string, dev = import.meta.env.DEV): Channel {
   if (dev) return 'Dev'
@@ -89,7 +89,7 @@ interface GitHubRelease {
   prerelease?: boolean
 }
 
-export type FetchJson = (url: string) => Promise<unknown>
+type FetchJson = (url: string) => Promise<unknown>
 
 const githubJson: FetchJson = async (url) => {
   const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
@@ -108,7 +108,7 @@ function toRelease(r: GitHubRelease): ReleaseInfo | null {
 }
 
 // dernière release publiée ; pré-versions comprises si on en utilise une
-export async function latestRelease(
+async function latestRelease(
   opts: { prerelease?: boolean; fetchJson?: FetchJson } = {}
 ): Promise<ReleaseInfo | null> {
   const get = opts.fetchJson ?? githubJson

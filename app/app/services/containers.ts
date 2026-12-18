@@ -15,7 +15,7 @@ import { cardMetaOf } from '~/services/card/meta'
 
 export type ContainerType = 'deckbox' | 'binder' | 'bulk_box'
 
-export interface Container {
+interface Container {
   id: string
   type: ContainerType
   name: string
@@ -405,7 +405,7 @@ export async function unrangedCount(game: string): Promise<number> {
   return rows[0]?.unranged ?? 0
 }
 
-export interface UnrangedEntry {
+interface UnrangedEntry {
   collectionId: string
   cardId: string
   unranged: number
@@ -414,7 +414,7 @@ export interface UnrangedEntry {
   foil?: boolean
 }
 
-export async function listUnranged(game: string): Promise<UnrangedEntry[]> {
+async function listUnranged(game: string): Promise<UnrangedEntry[]> {
   const { user } = await useDatabase()
   const rows = await user.select<any[]>(
     `SELECT c.id AS collection_id, c.card_id, c.printing_id, c.rarity, c.foil,
@@ -483,7 +483,7 @@ export async function listUnrangedCards(game: string): Promise<ContainerCard[]> 
 // ASSIGNMENT
 // ============================================================
 
-export async function assignToDeckbox(
+async function assignToDeckbox(
   deckboxId: string,
   collectionId: string,
   quantity = 1
@@ -495,7 +495,7 @@ export async function assignToDeckbox(
   )
 }
 
-export async function assignToBulkBox(
+async function assignToBulkBox(
   containerId: string,
   collectionId: string,
   quantity = 1
@@ -507,7 +507,7 @@ export async function assignToBulkBox(
   )
 }
 
-export async function assignToBinderSlot(
+async function assignToBinderSlot(
   containerId: string,
   collectionId: string,
   page: number,
@@ -523,7 +523,7 @@ export async function assignToBinderSlot(
 
 // ── next free slot in a binder (row-major, page by page) ──────
 // Returns null if the binder is full (all pages × rows × cols taken).
-export async function nextFreeBinderSlot(
+async function nextFreeBinderSlot(
   containerId: string
 ): Promise<{ page: number; row: number; col: number } | null> {
   const { user } = await useDatabase()
@@ -554,7 +554,7 @@ export async function nextFreeBinderSlot(
 
 // remaining free capacity of a deckbox / bulk_box.
 // Returns null if unlimited (max_capacity IS NULL).
-export async function remainingCapacity(
+async function remainingCapacity(
   containerId: string,
   type: ContainerType
 ): Promise<number | null> {

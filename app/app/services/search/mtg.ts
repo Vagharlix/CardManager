@@ -36,7 +36,7 @@ export const MTG_TYPES = [
   'Legendary',
 ]
 
-export const MTG_RARITIES = ['common', 'uncommon', 'rare', 'mythic', 'special', 'bonus']
+const MTG_RARITIES = ['common', 'uncommon', 'rare', 'mythic', 'special', 'bonus']
 
 // texte libre → requête FTS5 sûre (cf. search/common)
 export function ftsQuery(text: string, column: 'name' | 'oracle_text'): string | null {

@@ -69,7 +69,6 @@ export interface RiftHuntCard {
 
 export const RB_DOMAINS = ['Fury', 'Calm', 'Mind', 'Body', 'Chaos', 'Order'] as const
 export const RB_TYPES = ['Unit', 'Spell', 'Gear', 'Legend', 'Battlefield', 'Rune'] as const
-export const RB_FORMATS = ['standard', '2v2'] as const
 
 // préfixe commun des images RiftHunt : seul le reste (« indice ») est
 // gardé, et Rust refait l'adresse (card_sources.rs, image_source)

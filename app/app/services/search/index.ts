@@ -28,7 +28,6 @@ export type {
   CardSearchResult,
   CommonFilters,
   SearchOptions,
-  SearchParams,
   SearchSort,
   YgoFilters,
   NumericFilter,

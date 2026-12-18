@@ -18,7 +18,7 @@ import { deviceId } from '~/services/userSync'
 
 export const BACKUP_KIND = 'card-manager-backup'
 
-export interface BackupFile extends Snapshot {
+interface BackupFile extends Snapshot {
   kind: typeof BACKUP_KIND
 }
 
@@ -74,7 +74,7 @@ export function parseBackup(text: string): BackupFile {
   return f as BackupFile
 }
 
-export interface ImportStats {
+interface ImportStats {
   cards: number // exemplaires dans le fichier
   inserted: number
   updated: number
@@ -131,7 +131,7 @@ const CSV_COLUMNS = [
   'notes',
 ] as const
 
-export function csvCell(v: unknown): string {
+function csvCell(v: unknown): string {
   const s = v == null ? '' : String(v)
   return /[",\r\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }

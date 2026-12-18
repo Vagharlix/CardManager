@@ -17,14 +17,14 @@ import { rbPrintCode } from '~/services/card/riftbound'
 //      montrée avec son impression par défaut.
 // ============================================================
 
-export interface CollectorHit {
+interface CollectorHit {
   number: string // '131', '007a', '299*' (3 chiffres au moins, comme l'id de Riot)
   total: string | null // '219', '024' ; null si seul le code d'extension accompagne le numéro
   set: string | null // 'unl' si lu
 }
 
 // ce que la base connaît (codes d'extension, tailles imprimées)
-export interface RbKnown {
+interface RbKnown {
   sets: Set<string> // 'unl', 'ogn'…
   totals: Set<string> // '219', '298', '024'…
 }
@@ -83,7 +83,7 @@ export function rbCollectorNumbers(lines: OcrLine[], known?: RbKnown): Collector
 }
 
 // codes d'extension présents dans une ligne (« UNL », « 0GN » → ogn)
-export function setsIn(text: string, sets: Set<string>): string[] {
+function setsIn(text: string, sets: Set<string>): string[] {
   const out: string[] = []
   for (const m of text.toUpperCase().matchAll(/(?<![A-Z0-9])([A-Z0-9]{2,4})(?![A-Z0-9])/g)) {
     const code = m[1]!.replace(/0/g, 'O').toLowerCase()

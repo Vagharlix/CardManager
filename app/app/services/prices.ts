@@ -30,7 +30,7 @@ export interface CardPrice {
 }
 
 // prix retenu pour un exemplaire
-export interface PickedPrice {
+interface PickedPrice {
   amount: number
   currency: Currency
   source: string
@@ -39,7 +39,7 @@ export interface PickedPrice {
 }
 
 // un exemplaire à chiffrer (entrée de collection ou carte affichée)
-export interface PricedItem {
+interface PricedItem {
   cardId: string
   printingId?: string | null
   rarity?: string | null
@@ -112,7 +112,7 @@ export async function pricesOf(
 }
 
 // devises que le jeu fournit (par défaut : les deux)
-export function gameCurrencies(game: string): Currency[] {
+function gameCurrencies(game: string): Currency[] {
   return gameModuleOrNull(game)?.prices?.currencies ?? CURRENCIES
 }
 
@@ -176,7 +176,7 @@ export function priceRowFor(
   return null
 }
 
-export interface ValueSummary {
+interface ValueSummary {
   total: number
   currency: Currency
   priced: number // exemplaires chiffrés
@@ -381,7 +381,7 @@ export async function refreshCardPrices(game: string, cardIds: string[]): Promis
 
 // ── valeur par groupe (lignes d'une liste : carte logique) ──
 
-export interface GroupedValue {
+interface GroupedValue {
   byGroup: Map<string, number> // valeur de chaque groupe (absent = aucun prix)
   summary: ValueSummary
 }
@@ -407,7 +407,7 @@ export async function valuesByGroup(
 }
 
 // devise choisie dans les réglages
-export async function preferredCurrency(): Promise<Currency> {
+async function preferredCurrency(): Promise<Currency> {
   const { getGlobalSettings } = await import('~/services/settings')
   return (await getGlobalSettings()).priceCurrency
 }
