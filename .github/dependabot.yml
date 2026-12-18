@@ -1,0 +1,46 @@
+# Mises à jour des dépendances : une fois par mois, mineures et correctifs
+# regroupés en une PR par dossier ; une version majeure arrive seule.
+# Exclues (à monter à la main, ensemble) : Tauri et ses plugins (le CLI refuse
+# un écart entre la crate et le paquet npm d'un même plugin, et dialog / fs
+# restent sur Tauri 2.11), sqlx (même version que celle de tauri-plugin-sql).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: npm
+    directory: /app
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: '@tauri-apps/*'
+    groups:
+      app-minor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /e2e
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      e2e-minor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: 'tauri*'
+      - dependency-name: 'sqlx'
+    groups:
+      cargo-minor:
+        update-types: [minor, patch]
