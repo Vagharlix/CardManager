@@ -84,7 +84,7 @@ GitHub Actions runs `checks` (lint, typecheck, knip, unit tests, Rust format), `
 - Branch from `dev` and open the pull request against `dev`. Use a conventional title (`feat`, `fix`, `chore`, `docs`, `ci`, `style`, `refactor`, `test`, `perf`).
 - Fill in [the template](.github/PULL_REQUEST_TEMPLATE.md): the problem and the change, the benefit, the scope and trade-offs, and the validation, with each command and its exact result, and what did not run and why.
 - Include screenshots of visible changes (light and dark themes; desktop and phone when both change). An accessibility-affecting change carries the `accessibility` label.
-- Update the documentation the change affects in the same pull request, and `.github/release-notes.md` for a user-visible change.
+- Update the documentation the change affects in the same pull request, and add a line to `docs/releases/unreleased.md` for a user-visible change.
 - The README changes only when the owner asks.
 
 ## Releases
@@ -92,8 +92,8 @@ GitHub Actions runs `checks` (lint, typecheck, knip, unit tests, Rust format), `
 The `release` skill (`.claude/skills/release/`) walks through these steps.
 
 1. Bump `version` in `src-tauri/tauri.conf.json`.
-2. Write the new version's notes in `.github/release-notes.md` (`### Added`, `### Changed`, `### Fixed`, one line per change). The same text is shown in the app after the update.
-3. Merge into `dev`. The *Release* workflow sees the notes change, builds Linux, Windows, macOS and Android, signs the APK with the key stored in the repository secrets, and publishes `Card-Manager-v<version>-…` files in a GitHub Release tagged `v<version>`. A version already released is skipped.
+2. Rename `docs/releases/unreleased.md` to `docs/releases/<version>.md`, complete it (`### Added`, `### Changed`, `### Fixed`, one line per change) and start a new empty `unreleased.md`. The same text is shown in the app after the update.
+3. Merge into `dev`. The *Release* workflow sees the new notes, builds Linux, Windows, macOS and Android, signs the APK with the key stored in the repository secrets, and publishes `Card-Manager-v<version>-…` files in a GitHub Release tagged `v<version>`. A version already released is skipped.
 
 A pushed `v*` tag, or a manual run from the Actions tab, publishes a release the same way (a `-beta.N` version is a pre-release). The pipeline is described in [docs/architecture.md](docs/architecture.md#release-pipeline).
 

@@ -37,7 +37,7 @@ A game plugs in through its **module** (`GameModule`); the rest of the app is ge
 ## 4. Document
 
 - `docs/<game>.md` (database, source, import and updates, images, search, card detail, deck, scan, tests, *Not verified on a device*), a link in [docs/architecture.md](../../../docs/architecture.md) and the rhythm table of [docs/card-data-updates.md](../../../docs/card-data-updates.md); a rule in `AGENTS.md` only if one is added.
-- `.github/release-notes.md` (*Added*); the README only if the owner asks.
+- `docs/releases/unreleased.md` (*Added*); the README only if the owner asks.
 
 ## 5. Validate
 

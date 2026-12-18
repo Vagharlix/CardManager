@@ -5,7 +5,7 @@ description: Prepare a published CardManager version (number, release notes, pul
 
 # Publish a version
 
-The `.github/workflows/release.yml` workflow publishes when a pull request that changes `.github/release-notes.md` is merged into `dev` (version read from `src-tauri/tauri.conf.json`; nothing if the tag already exists). See [docs/architecture.md](../../../docs/architecture.md#release-pipeline).
+The `.github/workflows/release.yml` workflow publishes when a pull request that adds `docs/releases/X.Y.Z.md` is merged into `dev` (version read from `src-tauri/tauri.conf.json`; nothing if the tag already exists). See [docs/architecture.md](../../../docs/architecture.md#release-pipeline).
 
 ## 1. Choose the number
 
@@ -13,12 +13,12 @@ The `.github/workflows/release.yml` workflow publishes when a pull request that 
 - A `user/` migration stops devices left on the old version from syncing: say so in the notes (*Update all your devices*).
 - Pre-release: `x.y.z-beta.N`, published from the Actions tab (*Run workflow*, tag), never through the notes.
 
-## 2. Write the notes (`.github/release-notes.md`)
+## 2. Write the notes (`docs/releases/X.Y.Z.md`)
 
-- Replace the whole file with the new version's notes (the previous ones stay in their GitHub release).
+- `git mv docs/releases/unreleased.md docs/releases/X.Y.Z.md`, complete it, then create an empty `docs/releases/unreleased.md` for the next changes. Never edit the file of a published version.
 - **English**, no title, sections `### Added`, `### Changed`, `### Fixed`, only those that apply, in that order.
 - One line per change, no final period, from the user's point of view: Added *Card scanning in Japanese*; Changed *X now does Y*; Fixed = the defect (*Japanese Pokémon cards not recognized by the scanner*). No technical detail, no model name.
-- Start from `git log --oneline <last tag>..origin/dev` and the merged pull requests; list only what shows in the app.
+- Check it against `git log --oneline <last tag>..origin/dev` and the merged pull requests; list only what shows in the app.
 - The same text is shown in the app (*What's new*, Settings → About): check its rendering (`ChangelogView`, `about.test.ts`).
 
 ## 3. Bump the version
