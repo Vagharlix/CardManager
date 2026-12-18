@@ -8,4 +8,4 @@ Status: accepted (18 Dec 2026); revises the documentation language of [0002](000
 
 ## Options rejected
 
-- **French documentation** (the 9 Nov 2026 rule). The owner chose English when aligning on hachidori.
+- **French documentation** (the 9 Nov 2026 rule). The owner chose English on 18 Dec 2026.
