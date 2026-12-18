@@ -143,7 +143,7 @@ function preProcess(cards: YgoApiCard[]): PreProcessResult {
           set_code: s.set_code,
           rarity: s.set_rarity ?? '',
           rarity_code: s.set_rarity_code ?? '',
-          price_usd: s.set_price ? parseFloat(s.set_price) || null : null,
+          price_usd: s.set_price ? Number.parseFloat(s.set_price) || null : null,
         })
       }
     }

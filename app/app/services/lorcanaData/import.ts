@@ -205,7 +205,7 @@ function printRow(c: LorcastCard, setDates: Map<string, string | null>): PrintRo
 // variante d'illustration (Enchanted, Epic, Iconic, promo), anglais, la plus
 // ancienne, plus petit numéro
 function printKey(p: PrintRow): string {
-  const num = parseInt(p.collectorNumber, 10)
+  const num = Number.parseInt(p.collectorNumber, 10)
   return [
     /^\d+$/.test(p.setCode) ? 0 : 1,
     ALT_RARITIES.has(p.rarity ?? '') ? 1 : 0,

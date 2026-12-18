@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { createTestDatabases, type TestDatabases } from './helpers/testDb'
 
 // ============================================================
@@ -193,8 +193,6 @@ describe(`grosse collection (${CARDS} cartes)`, () => {
     expect(first.ms + again.ms).toBeLessThan(6000)
   })
 
-  it('rapport', () => {
-    // visible avec `npx vitest run test/unit/perf.test.ts`
-    console.table(report)
-  })
+  // rapport, visible avec `npx vitest run test/unit/perf.test.ts`
+  afterAll(() => console.table(report))
 })
