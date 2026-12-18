@@ -13,12 +13,12 @@
     "knip": "npx --yes knip@5.88.1"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.153",
+    "@iconify-json/lucide": "^1.2.166",
     "@nuxt/fonts": "^0.14.0",
-    "@nuxt/icon": "^2.2.2",
-    "@nuxt/ui": "^4.8.1",
-    "@nuxtjs/color-mode": "^4.0.0",
-    "@tanstack/vue-virtual": "^3.13.52",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxt/ui": "^4.13.2",
+    "@nuxtjs/color-mode": "^4.2.0",
+    "@tanstack/vue-virtual": "^3.14.0",
     "@tauri-apps/api": "^2.11.0",
     "@tauri-apps/plugin-barcode-scanner": "~2.4.6",
     "@tauri-apps/plugin-dialog": "~2.6.0",
@@ -31,15 +31,15 @@
     "nuxt": "latest",
     "pako": "^3.0.3",
     "qrcode": "^1.5.4",
-    "tailwindcss": "^4.3.0",
-    "vue": "^3.5.33",
-    "vue-router": "^5.0.6"
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
     "@types/qrcode": "^1.5.6",
-    "prettier": "^3.8.3",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   }
 }
