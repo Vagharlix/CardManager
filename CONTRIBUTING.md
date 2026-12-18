@@ -33,6 +33,7 @@ Development databases are separate from the released app's: `*.dev.db` in `~/.co
 These are the commands CI runs; [app/test/README.md](app/test/README.md) and [e2e/README.md](e2e/README.md) say what each suite proves.
 
 ```bash
+pnpm --ignore-workspace lint                    # ESLint at the root: undeclared names, unused bindings, redeclarations
 cd app && pnpm --ignore-workspace typecheck     # vue-tsc, 0 errors (unused locals and parameters included)
 cd app && pnpm --ignore-workspace knip          # unused files, exports and dependencies, 0
 cd app && pnpm --ignore-workspace test:unit     # Vitest
@@ -76,7 +77,7 @@ Generated files change only with their source or through their script:
 node scripts/licenses.mjs                       # app/app/data/licenses.json, after adding a dependency
 ```
 
-GitHub Actions runs `checks` (typecheck, knip, unit tests, Rust format), `rust` (clippy, Rust tests) and `e2e` on every pull request and push to `dev`; SonarQube Cloud analyses every pull request. Dependabot proposes grouped dependency updates every month; Tauri and its plugins are updated by hand, together (crate and npm package aligned).
+GitHub Actions runs `checks` (lint, typecheck, knip, unit tests, Rust format), `rust` (clippy, Rust tests) and `e2e` on every pull request and push to `dev`; SonarQube Cloud analyses every pull request. Dependabot proposes grouped dependency updates every month; Tauri and its plugins are updated by hand, together (crate and npm package aligned).
 
 ## Pull requests
 
@@ -120,4 +121,4 @@ The images in `docs/assets/` are these screenshots, resized and saved as JPEG.
 
 ## Reporting bugs
 
-Open an issue with the app version (Settings → About), the device and system, what you did, what you expected and what happened. For a scan problem, include the scan diagnostics (bug button on the scan screen). Never include tokens, email addresses or your collection.
+Open an issue and fill in every section of the template: the problem, the debug log (app version from Settings → About, device and system, the game; for a scan problem, the scan diagnostics from the bug button on the scan screen), why it is a problem, and the ideal solution. An issue with a missing or empty section is closed automatically; fill it in and reopen it. Never include tokens, email addresses or your collection.

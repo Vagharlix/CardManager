@@ -81,6 +81,7 @@ Run the narrowest existing checks that exercise the change; `CONTRIBUTING.md` li
 
 - Documentation-only changes: inspect the rendered Markdown, links, and final diff; code tests are not required.
 - Install with `pnpm install --ignore-workspace` at the root and in `app/`, and `npm ci` in `e2e/`.
+- Every code change: `lint` at the root (ESLint: undeclared names, unused bindings, redeclarations; tests, end-to-end specs and scripts included).
 - Front-end changes, tests included: `typecheck` (0 errors, unused locals and parameters included; Nuxt enables `noUncheckedIndexedAccess`, so `rows[0]` is `T | undefined`), `knip` (0 unused files, exports or dependencies; a symbol used only in its own file is not exported), `test:unit`.
 - Database or migration changes: the front-end checks and a start on a blank database. A new card database is registered in `src-tauri/src/lib.rs`, `createTestDatabases`, `e2e/wdio.conf.ts` and the `multiGame.test.ts` guard; regenerate the fixture when `ygo/001` changes.
 - Rust changes: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --lib`.

@@ -1,6 +1,6 @@
 # 0020: Quality guards without ESLint or enforced Prettier
 
-Status: accepted (Dec 2026)
+Status: accepted (Dec 2026); the ESLint part is superseded by [0023](0023-eslint-for-three-rules.md)
 
 ## Decision
 
