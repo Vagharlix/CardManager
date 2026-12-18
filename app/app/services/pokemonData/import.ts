@@ -72,7 +72,7 @@ export const PK_ASIAN_LANGS = ['ja', 'zh-tw', 'th', 'id', 'zh-cn', 'ko'] as cons
 export const ASIA_PREFIX = 'asia-'
 // édition facultative (réglage '<jeu>.editions') : les cartes asiatiques.
 // Ici (module pur) et pas dans sync.ts : le module du jeu la lit au
-// chargement, et sync.ts est dans le cycle prices → modules (cf. CLAUDE.md §8)
+// chargement, et sync.ts est dans le cycle prices → modules (cf. docs/architecture.md, « Known pitfalls »)
 export const ASIA_EDITION = 'asia'
 const asiaId = (id: string) => `${ASIA_PREFIX}${id}`
 export const isAsianId = (id: string) => id.startsWith(ASIA_PREFIX)

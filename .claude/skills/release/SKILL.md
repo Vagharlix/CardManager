@@ -1,34 +1,39 @@
 ---
 name: release
-description: Préparer une version publiée de CardManager (numéro, notes de version, PR vers dev, suivi du workflow Release). À utiliser quand Félix demande de publier, sortir ou préparer une version (« fais une v1.2.0 », « publie », « release »).
+description: Prepare a published CardManager version (number, release notes, pull request to dev, following the Release workflow). Use when the owner asks to publish, ship or prepare a version ("fais une v1.2.0", "publie", "release").
 ---
 
-# Publier une version
+# Publish a version
 
-La publication est faite par le workflow `.github/workflows/release.yml` quand une PR qui modifie `.github/release-notes.md` est fusionnée dans `dev` (version lue dans `src-tauri/tauri.conf.json` ; rien si le tag existe déjà). Cf. `docs/architecture.md` « Versions publiées ».
+The `.github/workflows/release.yml` workflow publishes when a pull request that changes `.github/release-notes.md` is merged into `dev` (version read from `src-tauri/tauri.conf.json`; nothing if the tag already exists). See [docs/architecture.md](../../../docs/architecture.md#release-pipeline).
 
-## 1. Choisir le numéro
-- `MAJEUR.MINEUR.CORRECTIF` : correctif seul → `x.y.Z+1` ; fonction nouvelle → `x.Y+1.0` ; rupture (format de données, ancienne version qui ne peut plus synchroniser) → à décider avec Félix.
-- Une migration `user/` rend la synchro impossible avec les appareils restés sur l'ancienne version : le dire dans les notes (« Update all your devices »).
-- Pré-version : `x.y.z-beta.N`, publiée par l'onglet Actions (« Run workflow », tag), jamais par les notes.
+## 1. Choose the number
 
-## 2. Écrire les notes (`.github/release-notes.md`)
-- Remplacer tout le fichier par les notes de la nouvelle version (l'ancienne reste dans sa release GitHub).
-- **Anglais**, sans titre, sections `### Added`, `### Changed`, `### Fixed`, seulement celles qui s'appliquent, dans cet ordre.
-- Une ligne par changement, sans point final, du point de vue de l'utilisateur : Added « Card scanning in Japanese » ; Changed « X now does Y » ; Fixed = le défaut (« Japanese Pokémon cards not recognized by the scanner »). Aucun détail technique, aucun nom de modèle.
-- Partir de `git log --oneline <dernier tag>..origin/dev` et des PR fusionnées ; ne lister que ce qui se voit dans l'appli.
-- Le même texte s'affiche dans l'appli (fenêtre « What's new », Réglages → About) : vérifier son rendu (`ChangelogView`, `about.test.ts`).
+- `MAJOR.MINOR.PATCH`: fixes only → `x.y.Z+1`; a new feature → `x.Y+1.0`; a break (data format, an older version that can no longer sync) → decide with the owner.
+- A `user/` migration stops devices left on the old version from syncing: say so in the notes (*Update all your devices*).
+- Pre-release: `x.y.z-beta.N`, published from the Actions tab (*Run workflow*, tag), never through the notes.
 
-## 3. Monter la version
-- `src-tauri/tauri.conf.json` → `version` (seul endroit ; le versionCode Android en est dérivé).
+## 2. Write the notes (`.github/release-notes.md`)
 
-## 4. PR et publication
-- Branche `claude/*`, un commit `chore(release): vX.Y.Z`, PR en brouillon vers `dev` avec les notes dans le corps.
-- Contrôles : `typecheck`, `knip`, `test:unit` (le journal est lu par l'appli), CI verte.
-- Félix fusionne (ou dit « fusionne »). Suivre ensuite le run *Release* : `gh api "repos/Vagharlix/CardManager/actions/runs?branch=dev&event=push&per_page=5"`.
-- Vérifier la release : `gh api repos/Vagharlix/CardManager/releases/tags/vX.Y.Z --jq '.assets[].name'` → 8 fichiers (exécutable Linux, .deb, .rpm, .AppImage, .exe, .msi hors pré-version, .dmg, .apk) et le corps = notes + « --- » + `.github/release-install.md`.
+- Replace the whole file with the new version's notes (the previous ones stay in their GitHub release).
+- **English**, no title, sections `### Added`, `### Changed`, `### Fixed`, only those that apply, in that order.
+- One line per change, no final period, from the user's point of view: Added *Card scanning in Japanese*; Changed *X now does Y*; Fixed = the defect (*Japanese Pokémon cards not recognized by the scanner*). No technical detail, no model name.
+- Start from `git log --oneline <last tag>..origin/dev` and the merged pull requests; list only what shows in the app.
+- The same text is shown in the app (*What's new*, Settings → About): check its rendering (`ChangelogView`, `about.test.ts`).
 
-## Échecs connus
-- Publication sans les secrets de signature Android → le job échoue exprès (jamais d'APK qui ne mettrait pas à jour l'appli installée).
-- « account locked due to billing issue » → Settings → Billing → Budgets (à faire par Félix).
-- WiX refuse « -beta » : pas de `.msi` pour une pré-version.
+## 3. Bump the version
+
+`src-tauri/tauri.conf.json` → `version` (the only place; the Android versionCode derives from it).
+
+## 4. Pull request and publication
+
+- A `claude/*` branch, one commit `chore(release): vX.Y.Z`, a draft pull request to `dev` with the notes in its body.
+- Checks: `typecheck`, `knip`, `test:unit` (the app reads the notes), green CI, the merge gate of [AGENTS.md](../../../AGENTS.md#reviewable-pull-requests).
+- The owner merges (or says "fusionne"). Then follow the *Release* run: `gh api "repos/Vagharlix/CardManager/actions/runs?branch=dev&event=push&per_page=5"`.
+- Check the release: `gh api repos/Vagharlix/CardManager/releases/tags/vX.Y.Z --jq '.assets[].name'` → 8 files (Linux executable, `.deb`, `.rpm`, `.AppImage`, `.exe`, `.msi` except for a pre-release, `.dmg`, `.apk`) and a body = the notes + `---` + `.github/release-install.md`.
+
+## Known failures
+
+- Publishing without the Android signing secrets → the job fails on purpose (never an APK that could not update the installed app).
+- *account locked due to billing issue* → Settings → Billing → Budgets (the owner's call).
+- WiX refuses `-beta`: no `.msi` for a pre-release.

@@ -200,7 +200,7 @@ Open an [issue](https://github.com/Vagharlix/CardManager/issues) with a screensh
 
 ## Documentation
 
-- [Development](docs/development.md): project layout, build and test, releases, app icon, README screenshots.
+- [Contributing](CONTRIBUTING.md): set up, build and test, pull requests, releases, app icon, README screenshots.
 
 ## Built with AI
 
