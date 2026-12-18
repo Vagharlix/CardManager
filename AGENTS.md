@@ -19,6 +19,7 @@ CardManager is a trading card collection manager for Yu-Gi-Oh!, Magic: The Gathe
 - Propose a large behavior or architecture change to the owner (message or issue) and wait for approval before writing it. Record the owner's decisions in `docs/decisions/`, dated, with the options rejected; do not reopen one without new evidence.
 - Update the documentation a change affects in the same pull request: `docs/`, the test READMEs, `CONTRIBUTING.md`, and `.github/release-notes.md` for a user-visible change.
 - Never commit secrets: the Android signing key and the Google client secrets live only in the repository's GitHub secrets.
+- Never write the owner's name or other personal details (email address, real names) anywhere: files, code comments, test data, commit messages, issues, pull requests, release notes. Say "the owner"; in tests use neutral placeholders (`Zoé`, `player@example.com`). Before pushing, check the diff and the pull request text, and never quote the name in a command or a report shown there.
 - Languages: reply to the owner in French. The app's interface is in English, with its vocabulary: *storage*, *unsorted*, *store*, *for trade*, *copy*, *binder*, *bulk box*, *1st edition*. Documentation, templates and release notes are in English; code comments stay in French.
 
 ## Scope, tests, and guards
