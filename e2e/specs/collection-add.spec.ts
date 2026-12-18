@@ -5,7 +5,6 @@ import {
   waitFor,
   click,
   waitForApp,
-  attrOf,
   waitForAttr,
 } from './helpers.js'
 

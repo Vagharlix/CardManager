@@ -1,13 +1,16 @@
 name: Checks
 
 # Vérifications rapides, sans build Tauri :
-# - checks : typecheck (vue-tsc, variables inutilisées comprises), code inutilisé
-#   (knip), tests unitaires Vitest (services, SQLite en mémoire), format Rust ;
+# - checks : lint (ESLint), typecheck (vue-tsc, variables inutilisées comprises),
+#   code inutilisé (knip), tests unitaires Vitest (SQLite en mémoire), format Rust ;
 # - rust : clippy et tests de la crate (libs système nécessaires).
 on:
   push:
     branches: [dev]
   pull_request:
+
+permissions:
+  contents: read
 
 concurrency:
   group: checks-${{ github.ref }}
@@ -20,20 +23,28 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
 
       # Node 22 : les tests utilisent node:sqlite (intégré, pas de module natif).
       - name: Node 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: pnpm
-          cache-dependency-path: app/pnpm-lock.yaml
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            app/pnpm-lock.yaml
+
+      # ESLint à la racine : couvre l'app, les tests, l'E2E et les scripts
+      - name: Lint
+        run: |
+          pnpm install --ignore-workspace --frozen-lockfile
+          pnpm --ignore-workspace lint
 
       - name: Install app deps
         working-directory: app
@@ -65,7 +76,9 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Tauri system dependencies
         run: |

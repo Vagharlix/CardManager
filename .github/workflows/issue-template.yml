@@ -1,0 +1,45 @@
+name: Issue template
+
+# Ferme une nouvelle issue dont une section du modèle manque ou est vide
+# (.github/scripts/issue-template.mjs), et teste ce script quand il change.
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    paths:
+      - .github/scripts/**
+      - .github/ISSUE_TEMPLATE/**
+      - .github/workflows/issue-template.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .node-version
+      - run: node --test .github/scripts/*.test.mjs
+
+  enforce:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { enforce } = await import(`${process.env.GITHUB_WORKSPACE}/.github/scripts/issue-template.mjs`)
+            await enforce({ github, context })

@@ -64,7 +64,9 @@ CardManager/                  # repository Vagharlix/CardManager (formerly card-
 │   ├── screens/              # screenshot TOOLS (README, mobile, devices), outside the suite
 │   └── fixtures/             # cards-ygo.test.db (committed), build-fixture.sh, passcodes.txt
 ├── scripts/                  # android-keystore.sh, licenses.mjs, readme-prices.py
-└── .github/                  # workflows (checks, e2e, release), dependabot.yml, PR and issue templates,
+├── .sonarcloud.properties    # SonarQube Cloud: sources, tests and exclusions
+└── .github/                  # workflows (checks, e2e, release, issue-template), dependabot.yml, PR and issue templates,
+                              #   scripts/issue-template.mjs (closes incomplete issues) and its test,
                               #   release-notes.md (next version's notes), release-install.md
 ```
 
@@ -172,13 +174,14 @@ Each game's own schema is described in its document.
 
 ## Continuous integration
 
-On every push to `dev` and every pull request, `ubuntu-22.04`, Node 22 (`node:sqlite`), pnpm 9.
+On every push to `dev` and every pull request, `ubuntu-22.04`. Node comes from `.node-version` (22, for `node:sqlite`), pnpm from `packageManager`. Every action is pinned to a commit SHA with its version in a comment, checkouts keep no credentials (`persist-credentials: false`), and each workflow reads only (`contents: read`) except the job that publishes a release.
 
-- **`checks.yml`, job `checks`** (~1 min): `pnpm install --ignore-workspace --frozen-lockfile` in `app/` → `typecheck` (vue-tsc with `noUnusedLocals` / `noUnusedParameters`) → `knip` (unused exports, files and dependencies, `app/knip.jsonc`) → `test:unit` → `cargo fmt --check` (crate and local plugins).
+- **`checks.yml`, job `checks`** (~1 min): root install and `lint` (ESLint, `eslint.config.mjs`) → `pnpm install --ignore-workspace --frozen-lockfile` in `app/` → `typecheck` (vue-tsc with `noUnusedLocals` / `noUnusedParameters`) → `knip` (unused exports, files and dependencies, `app/knip.jsonc`) → `test:unit` → `cargo fmt --check` (crate and local plugins).
 - **`checks.yml`, job `rust`**: Tauri's system libraries, `cargo clippy --all-targets --locked -- -D warnings`, then `cargo test --lib --locked`; an empty `app/.output/public` is enough for `generate_context!`.
 - **`e2e.yml`** (~10 min, 30-minute timeout, `concurrency` cancel-in-progress): system packages (`libwebkit2gtk-4.1-dev`, gtk-3, ayatana-appindicator3, rsvg2, xdo, ssl, build-essential, `webkit2gtk-driver`, `xvfb`) → Rust + `Swatinem/rust-cache` → `cargo install tauri-driver --locked` → **root** dependencies (the `tauri` CLI), `app/`, `e2e/` (`npm ci`) → `xvfb-run -a npm test` → logs uploaded on failure. The build is not duplicated: wdio's `onPrepare` runs `nuxt generate` and `tauri build --no-bundle`. A slow apt mirror can hit the 30-minute timeout; run the job again.
-- **SonarQube Cloud** analyses every pull request automatically (check *SonarCloud Code Analysis*).
-- **Dependabot** (`.github/dependabot.yml`): monthly grouped minor updates (actions, npm `app/` and `e2e/`, cargo). Tauri and its plugins (`@tauri-apps/*`, `tauri*`) and `sqlx` are excluded: they move together, by hand ([decision 0016](decisions/0016-stay-on-tauri-2-11.md)).
+- **SonarQube Cloud** analyses every pull request automatically (check *SonarCloud Code Analysis*, settings in `.sonarcloud.properties`).
+- **`issue-template.yml`**: closes a new issue whose template section is missing or empty, except the owner's and collaborators' (`.github/scripts/issue-template.mjs`); on pull requests that touch it, runs its tests (`node --test`).
+- **Dependabot** (`.github/dependabot.yml`): monthly grouped minor updates (actions, npm at the root, `app/` and `e2e/`, cargo). Tauri and its plugins (`@tauri-apps/*`, `tauri*`) and `sqlx` are excluded: they move together, by hand ([decision 0016](decisions/0016-stay-on-tauri-2-11.md)).
 
 ## Release pipeline
 

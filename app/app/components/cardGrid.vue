@@ -31,7 +31,7 @@
 <script setup lang="ts">
 import type { CardSearchResult } from '~/services/search'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     cards: CardSearchResult[]
     loading?: boolean
