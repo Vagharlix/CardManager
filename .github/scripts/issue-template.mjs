@@ -20,7 +20,7 @@ export function missingSections(body) {
   const content = new Map()
   let current = null
   for (const line of text.split(/\r?\n/)) {
-    const heading = /^#{1,6}\s+(.+?)\s*#*\s*$/.exec(line)
+    const heading = /^#{1,6}\s+(\S.*)$/.exec(line)
     if (heading) {
       current = normalize(heading[1])
       if (!content.has(current)) content.set(current, '')
