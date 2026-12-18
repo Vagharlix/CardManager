@@ -1,15 +1,18 @@
-## Why
-<!-- The problem or the goal, in one or two sentences. -->
+## Problem and change
+<!-- The problem, then the resulting behavior. Link the related issue if there is one. -->
 
-## Changes
--
+## Benefit
+<!-- How this helps when using the app (collection, storage, decks, scan, sharing…), with a concrete example. For a fix or documentation: how it improves the current workflow. -->
 
-## Unchanged on purpose
-<!-- Optional: what a reviewer could expect here but is left out, and why. -->
+## Scope and trade-offs
+<!-- Why this is the smallest useful change. Any new setting, dependency or maintenance, and why the benefit justifies it. What is left out on purpose. -->
 
-## Checks
-<!-- Tick only what actually ran. -->
-- [ ] `pnpm --ignore-workspace typecheck`, `knip` and `test:unit` (in `app/`)
-- [ ] Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` (when `src-tauri/` changes)
-- [ ] E2E (`cd e2e && npm test`), or left to the CI (when the UI changes)
-- [ ] Screenshots of visible changes
+## Validation
+<!-- Each check that ran and its exact outcome; relevant checks that did not run, and why. Never tick a check that did not run. -->
+- [ ] `app/`: `pnpm --ignore-workspace typecheck`, `knip`, `test:unit`
+- [ ] `src-tauri/`: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --lib`
+- [ ] E2E: `cd e2e && npm test` (or the targeted spec), or left to the CI
+- [ ] Screenshots of visible changes (light and dark themes, desktop and phone width when both change)
+- [ ] Before and after measurements for changes that may affect speed
+- [ ] Simplification pass over the whole diff and `git diff --check`
+- [ ] Accessibility (colour, contrast, focus, keyboard, screen reader, motion, font size, themes): labelled `accessibility`, with screenshots of both themes
