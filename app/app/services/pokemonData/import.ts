@@ -1,3 +1,4 @@
+import { byCodeUnit } from '~/utils/sort'
 import { hashString } from '~/utils/hash'
 import { priceNumber, type PriceWrite } from '~/services/priceRows'
 
@@ -153,7 +154,7 @@ function rootOf(c: TcgdexCard): string {
         c.name.trim().toLowerCase(),
         c.category,
         c.hp ?? null,
-        [...(c.types ?? [])].sort(),
+        [...(c.types ?? [])].sort(byCodeUnit),
         c.stage ?? null,
         c.trainerType ?? null,
         c.energyType ?? null,

@@ -1,3 +1,4 @@
+import { byCodeUnit } from '~/utils/sort'
 import { useDatabase } from '~/composables/useDatabase'
 import { valuesByGroup } from '~/services/prices'
 import { cardMetaOf } from '~/services/card/meta'
@@ -65,7 +66,7 @@ export function containerInGame(c: { games: string[] }, game: string): boolean {
 
 // colonne containers.games ⇄ liste (triée, sans doublon ; vide → NULL)
 export function encodeGames(games: string[]): string | null {
-  const list = [...new Set(games.filter(Boolean))].sort()
+  const list = [...new Set(games.filter(Boolean))].sort(byCodeUnit)
   return list.length ? list.join(',') : null
 }
 

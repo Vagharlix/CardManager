@@ -1,4 +1,5 @@
 import { deflateRaw, inflateRaw } from 'pako'
+import { byCodeUnit } from '~/utils/sort'
 
 // ============================================================
 // SHARE CODEC — encode une collection partagée en texte compact
@@ -183,7 +184,7 @@ export function encodeShare(payload: SharePayload): string {
 
 function encodeV2(payload: SharePayload, byId: Map<string, { qty: number; trade: number }>): string {
   const enc = new TextEncoder()
-  const ids = [...byId.keys()].sort()
+  const ids = [...byId.keys()].sort(byCodeUnit)
   const out = header(payload, ids.length)
   let prev = new Uint8Array()
   for (const id of ids) {
