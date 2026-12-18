@@ -83,7 +83,7 @@ watch(
   (o) => {
     if (o) {
       query.value = ''
-      load()
+      void load()
     }
   }
 )

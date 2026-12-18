@@ -206,7 +206,7 @@ watch(
     if (o) {
       selectedId.value = undefined
       plan.value = null
-      loadDeckboxes()
+      void loadDeckboxes()
     }
   }
 )

@@ -225,7 +225,7 @@ watchDebounced(
   [query, field, filters, common, sort, perPage],
   () => {
     page.value = 1
-    load()
+    void load()
   },
   { debounce: 300, deep: true, immediate: true }
 )

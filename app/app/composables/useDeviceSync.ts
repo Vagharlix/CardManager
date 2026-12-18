@@ -56,7 +56,7 @@ export const useDeviceSync = createGlobalState(() => {
       // synchro (ses requêtes attendent leur tour dans la même file)
       timer = setTimeout(() => {
         timer = null
-        if (document.visibilityState === 'visible') run(true)
+        if (document.visibilityState === 'visible') void run(true)
       }, FOREGROUND_DELAY_MS)
     })
   }

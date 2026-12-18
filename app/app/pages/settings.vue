@@ -857,12 +857,12 @@ async function onRestore() {
 }
 
 onMounted(async () => {
-  refreshGoogle()
-  refreshRestore()
+  void refreshGoogle()
+  void refreshRestore()
   ownerName.value = await getShareOwnerName()
-  refreshCacheSize()
-  refreshVersion()
-  refreshPricesAt()
+  void refreshCacheSize()
+  void refreshVersion()
+  void refreshPricesAt()
   enabledEditions.value = await getGameEditions(GAME)
 })
 </script>
