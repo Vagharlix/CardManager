@@ -136,7 +136,7 @@ describe('moveCardBoard', () => {
   it('déplace une copie sans être bloqué par la limite', async () => {
     const deck = seed.deck()
     for (let i = 0; i < 3; i++) await addCardToDeck(deck, 'ygo', DM, EFFECT)
-    await moveCardBoard(deck, 'ygo', DM, EFFECT, 'main', 'side')
+    await moveCardBoard(deck, 'ygo', DM, 'main', 'side')
     expect(boards(deck)).toEqual({ [`${DM}@main`]: 2, [`${DM}@side`]: 1 })
   })
 })

@@ -347,7 +347,7 @@ describe('decks : règles de construction (règle 103)', () => {
     const deck = await decks.createDeck('riftbound', 'Jinx', 'standard')
     await add(deck, base('Jinx, Loose Cannon'))
     await add(deck, base('Jinx, Demolitionist'))
-    await decks.moveCardBoard(deck, 'riftbound', base('Jinx, Demolitionist'), null, 'main', 'champion')
+    await decks.moveCardBoard(deck, 'riftbound', base('Jinx, Demolitionist'), 'main', 'champion')
     for (const n of FURY) await add(deck, base(n), 3) // 39 + champion = 40
     await add(deck, base('Fury Rune'), 6)
     await add(deck, base('Chaos Rune'), 6)
@@ -397,14 +397,14 @@ describe('decks : règles de construction (règle 103)', () => {
     expect(await codes(empty)).toEqual(['legend', 'champion', 'main', 'runes', 'battlefields'])
 
     // champion qui ne correspond pas à la légende
-    await decks.moveCardBoard(deck, 'riftbound', base('Jinx, Demolitionist'), null, 'champion', 'main')
+    await decks.moveCardBoard(deck, 'riftbound', base('Jinx, Demolitionist'), 'champion', 'main')
     await add(deck, base('Draven, Vanquisher'))
-    await decks.moveCardBoard(deck, 'riftbound', base('Draven, Vanquisher'), null, 'main', 'champion')
+    await decks.moveCardBoard(deck, 'riftbound', base('Draven, Vanquisher'), 'main', 'champion')
     const issues = (await decks.getDeckState(deck)).issues
     expect(issues.find((i) => i.code === 'champion')?.message).toMatch(/Draven, Vanquisher does not match/)
     // une unité qui n'est pas un champion
-    await decks.moveCardBoard(deck, 'riftbound', base('Draven, Vanquisher'), null, 'champion', 'main')
-    await decks.moveCardBoard(deck, 'riftbound', base('Blazing Scorcher'), null, 'main', 'champion')
+    await decks.moveCardBoard(deck, 'riftbound', base('Draven, Vanquisher'), 'champion', 'main')
+    await decks.moveCardBoard(deck, 'riftbound', base('Blazing Scorcher'), 'main', 'champion')
     expect((await decks.getDeckState(deck)).issues.find((i) => i.code === 'champion')?.message).toMatch(
       /not a Champion unit/
     )
@@ -426,7 +426,7 @@ describe('decks : règles de construction (règle 103)', () => {
     await add(deck, base('Super Mega Death Rocket!'), 2)
     expect(await codes(deck)).toContain('signatures')
     // rune déplacée dans le deck principal : mauvaise zone
-    await decks.moveCardBoard(deck, 'riftbound', base('Fury Rune'), null, 'runes', 'main')
+    await decks.moveCardBoard(deck, 'riftbound', base('Fury Rune'), 'runes', 'main')
     expect(await codes(deck)).toEqual(expect.arrayContaining(['zone', 'runes']))
   })
 })

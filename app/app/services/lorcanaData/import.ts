@@ -286,7 +286,7 @@ const SYMBOLS: Record<string, string> = {
 }
 export function readableText(text: string | null): string | null {
   if (!text) return text
-  return text.replace(/\{([A-Z0-9]+)\}/g, (all, code: string) => SYMBOLS[code] ?? `[${code}]`)
+  return text.replace(/\{([A-Z0-9]+)\}/g, (_all, code: string) => SYMBOLS[code] ?? `[${code}]`)
 }
 
 export const CARD_COLS = ['id', 'name', 'image_url', 'image_url_small', 'image_url_cropped', 'legal_text']

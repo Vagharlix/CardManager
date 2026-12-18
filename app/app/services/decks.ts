@@ -577,7 +577,6 @@ export async function moveCardBoard(
   deckId: string,
   game: string,
   cardId: string,
-  cardType: string | null,
   from: Board,
   to: Board
 ): Promise<void> {

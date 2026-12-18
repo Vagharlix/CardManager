@@ -1,7 +1,6 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { latinNameCandidates as nameCandidates, nameSimilarity, type OcrLine } from './text'
 import { NAME_THRESHOLD, type Identified } from './types'
-import { ftsQuery } from '~/services/search/mtg'
 import { mtgPrintCode } from '~/services/card/mtg'
 
 // ============================================================

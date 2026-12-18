@@ -16,7 +16,7 @@ export interface OcrLine {
   h?: number
 }
 
-export interface SetCodeRef {
+interface SetCodeRef {
   set: string // « LOB », « MP24 »…
   number: string // 3 chiffres : « 005 »
   key: string // clé indépendante de la région : « LOB-005 »

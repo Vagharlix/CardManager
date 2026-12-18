@@ -81,6 +81,11 @@ export default defineNuxtConfig({
     },
   },
   modules: ['@nuxt/ui', '@vueuse/nuxt'],
+  // le typecheck signale aussi les variables, imports et paramètres inutilisés
+  // (équivalent TypeScript des règles no-unused-vars / no-undef d'ESLint)
+  typescript: {
+    tsConfig: { compilerOptions: { noUnusedLocals: true, noUnusedParameters: true } },
+  },
   css: ['~/assets/css/main.css'],
   // icônes embarquées dans l'appli (@iconify-json/lucide) : sans cela, chaque
   // icône était téléchargée depuis api.iconify.design à sa 1re apparition
