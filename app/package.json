@@ -10,7 +10,7 @@
     "postinstall": "nuxt prepare",
     "test:unit": "vitest run",
     "typecheck": "nuxt typecheck",
-    "knip": "pnpm dlx knip@5.88.1"
+    "knip": "npx --yes knip@5.88.1"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.153",
