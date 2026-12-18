@@ -7,7 +7,6 @@ import type { TestDatabases } from './testDb'
 // ============================================================
 
 export function createSeeder(dbs: TestDatabases) {
-  const { user, ygo } = dbs
   let seq = 0
   const nextId = (prefix: string) => `${prefix}-${++seq}`
   const ts = () => new Date(Date.UTC(2026, 0, 1, 0, 0, seq++)).toISOString()

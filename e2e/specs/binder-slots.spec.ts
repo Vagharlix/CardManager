@@ -66,7 +66,7 @@ describe('Conteneurs — binder slots', () => {
     // 2. créer un binder (auto-sélectionné après création)
     await goTo('/collection')
     await waitFor('#container-create-btn', { timeout: 10000 })
-    const binderId = await createBinder(BINDER_NAME)
+    await createBinder(BINDER_NAME)
 
     // 3. le binder affiche ses slots ; le slot (0,0) est vide
     await waitFor(SLOT0, { timeout: 8000 })
