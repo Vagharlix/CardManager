@@ -79,6 +79,8 @@ node scripts/licenses.mjs                       # app/app/data/licenses.json, af
 
 GitHub Actions runs `checks` (lint, typecheck, knip, unit tests, Rust format), `rust` (clippy, Rust tests) and `e2e` on every pull request and push to `dev`; SonarQube Cloud analyses every pull request. Dependabot proposes grouped dependency updates every month; Tauri and its plugins are updated by hand, together (crate and npm package aligned).
 
+The local Android plugins lock their Gradle dependencies (`src-tauri/plugins/*/android/gradle.lockfile`). After updating Tauri or a plugin's Android dependency, regenerate them from the *Release* workflow ([docs/architecture.md](docs/architecture.md#release-pipeline)).
+
 ## Pull requests
 
 - Branch from `dev` and open the pull request against `dev`. Use a conventional title (`feat`, `fix`, `chore`, `docs`, `ci`, `style`, `refactor`, `test`, `perf`).
