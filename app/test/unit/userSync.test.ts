@@ -250,12 +250,12 @@ describe('règles de l’appli rétablies après fusion', () => {
 
 describe('réglages', () => {
   it('les réglages d’ajout et le nom se partagent, pas ceux propres à l’appareil', async () => {
-    await on(pc, () => settings.setShareOwnerName('Félix'))
+    await on(pc, () => settings.setShareOwnerName('Zoé'))
     await on(pc, () => settings.setGameSetting('ygo', 'default_language', 'fr'))
     await on(pc, () => settings.setImageCacheLimitMb(999))
     await sync(pc)
     await sync(phone)
-    expect(await on(phone, () => settings.getShareOwnerName())).toBe('Félix')
+    expect(await on(phone, () => settings.getShareOwnerName())).toBe('Zoé')
     expect(await on(phone, () => settings.getDefaultLanguage('ygo'))).toBe('fr')
     expect((await on(phone, () => settings.getGlobalSettings())).imageCacheLimitMb).toBe(200)
   })

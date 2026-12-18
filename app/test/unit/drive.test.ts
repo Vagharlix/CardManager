@@ -66,7 +66,7 @@ class FakeGoogle {
       return json(200, { access_token: 'jeton-neuf', expires_in: 3600 })
     }
     if (auth !== `Bearer ${this.token}`) return json(401, { error: 'unauthorized' })
-    if (u.pathname === '/oauth2/v3/userinfo') return json(200, { email: 'felix@example.com' })
+    if (u.pathname === '/oauth2/v3/userinfo') return json(200, { email: 'player@example.com' })
 
     let m: RegExpMatchArray | null
     if (method === 'GET' && u.pathname === '/drive/v3/files') {

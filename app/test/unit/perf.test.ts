@@ -163,7 +163,7 @@ describe(`grosse collection (${CARDS} cartes)`, () => {
     ['plan deck → deckbox', () => deckLink.planDeckToDeckbox(deckId, deckboxId, 'ygo'), 30],
     ['cartes possédées (ids)', () => collection.ownedCardIds('ygo'), 5],
     ['recherche de cartes', () => searchCards('ygo', { query: 'dragon', limit: 48 }), 5],
-    ['code de partage', () => share.shareCode('ygo', { owner: 'Félix' }), 10],
+    ['code de partage', () => share.shareCode('ygo', { owner: 'Zoé' }), 10],
     [
       'lecture d’un partage reçu',
       async () =>

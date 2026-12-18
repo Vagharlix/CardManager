@@ -291,7 +291,7 @@ describe('collection et partage', () => {
       displayId: b, // l'impression la plus possédée
     })
 
-    const code = await share.shareCode('mtg', { owner: 'Félix' })
+    const code = await share.shareCode('mtg', { owner: 'Zoé' })
     expect(code).toMatch(/^CMSHARE2:/)
     expect(await share.resolveShare(share.decodeShare(code))).toMatchObject([
       { name: 'Lightning Bolt', qty: 4, trade: 2, mine: 4 },

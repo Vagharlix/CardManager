@@ -42,7 +42,7 @@ const QR_MAX_ALNUM = 4296
 describe('codec', () => {
   const payload = {
     game: 'ygo',
-    owner: 'Félix 🃏',
+    owner: 'Zoé 🃏',
     createdAt: Date.UTC(2026, 10, 6, 12, 0, 0),
     cards: [
       { id: POT, qty: 1, trade: 0 },
@@ -56,7 +56,7 @@ describe('codec', () => {
     expect(code).toMatch(/^CMSHARE1:[A-Z2-7]+$/) // jeu alphanumérique QR
     expect(decodeShare(code)).toEqual({
       game: 'ygo',
-      owner: 'Félix 🃏',
+      owner: 'Zoé 🃏',
       createdAt: payload.createdAt,
       cards: [
         { id: DM, qty: 3, trade: 2 },
@@ -254,8 +254,8 @@ describe('service', () => {
     await addCard({ game: 'ygo', cardId: DM, quantity: 1 })
     await addCard({ game: 'ygo', cardId: POT, quantity: 1 })
 
-    const all = await buildMyShare('ygo', { owner: ' Félix ' })
-    expect(all.owner).toBe('Félix')
+    const all = await buildMyShare('ygo', { owner: ' Zoé ' })
+    expect(all.owner).toBe('Zoé')
     expect(all.cards.sort((a, b) => a.id.localeCompare(b.id))).toEqual([
       { id: DM, qty: 3, trade: 1 },
       { id: POT, qty: 1, trade: 0 },

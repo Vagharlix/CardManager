@@ -205,7 +205,7 @@ describe('partage (ids texte → CMSHARE2)', () => {
     await collection.addCard({ game: FAKE, cardId: UNIT, quantity: 2, tradeQty: 1 })
     await collection.addCard({ game: FAKE, cardId: UNIT_ALT, quantity: 1 })
     await collection.addCard({ game: FAKE, cardId: HERO, quantity: 1 })
-    const code = await share.shareCode(FAKE, { owner: 'Félix' })
+    const code = await share.shareCode(FAKE, { owner: 'Zoé' })
     expect(code).toMatch(/^CMSHARE2:[A-Z2-7]+$/)
 
     // le QR animé transporte aussi un code v2
