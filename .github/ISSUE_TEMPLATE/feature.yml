@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a change or a new feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The situation and the result you need, rather than a particular solution.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: How you do it today
+      description: Existing settings, search filters, CSV export, backup or sharing you tried, and why they are not enough.
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options: [All games, Yu-Gi-Oh!, "Magic: The Gathering", Riftbound, Disney Lorcana, Pokemon TCG, A new game]
+    validations:
+      required: true

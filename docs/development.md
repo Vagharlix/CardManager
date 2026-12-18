@@ -19,10 +19,18 @@ CardManager/
 │   ├── specs/             the 24 end-to-end tests
 │   └── screens/           screenshot tools (README, phone layouts, devices)
 ├── scripts/               licenses list, Android signing key, README prices
-└── .github/workflows/     checks, e2e, release
+├── docs/                  architecture, games, testing, decisions, roadmap, incident history (in French)
+├── .claude/               Claude Code session hook and skills (release, add-game)
+└── .github/               workflows (checks, e2e, release), PR and issue templates, Dependabot
 ```
 
-[`CLAUDE.md`](../CLAUDE.md) holds the detailed notes (in French): databases, every game's data source and rules, test hooks, pitfalls.
+Detailed notes (in French):
+
+- [`CLAUDE.md`](../CLAUDE.md): working rules (pull requests, scope, transactions, validation, pitfalls);
+- [`architecture.md`](architecture.md): repository map, databases, game modules, shared features, scan, sync, mobile, performance, CI, releases;
+- [`games/`](games/): data source, card database, import, search, deck rules and scan of each game;
+- [`testing.md`](testing.md): what each test suite proves, test hooks, E2E conventions;
+- [`decisions.md`](decisions.md), [`roadmap.md`](roadmap.md), [`history/`](history/).
 
 ## Requirements
 
@@ -44,16 +52,20 @@ Development databases are separate from the released app's (`*.dev.db` in `~/.co
 ## Test
 
 ```bash
-cd app && pnpm --ignore-workspace typecheck     # vue-tsc, must stay at 0 errors
+cd app && pnpm --ignore-workspace typecheck     # vue-tsc, must stay at 0 errors (unused locals included)
+cd app && pnpm --ignore-workspace knip          # unused files, exports and dependencies
 cd app && pnpm --ignore-workspace test:unit     # Vitest
 cd e2e && npm ci && xvfb-run -a npm test        # builds the app in test mode, then runs the E2E tests
 rustc --edition 2021 --test src-tauri/src/cache_store.rs -o /tmp/t && /tmp/t   # Rust modules without Tauri
+cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings
 cd src-tauri && cargo test --lib                 # Rust tests that need the whole crate (system libraries)
 ```
 
-GitHub Actions runs `checks` (typecheck, unit tests, Rust tests) and `e2e` on every pull request and push to `dev`.
+GitHub Actions runs `checks` (typecheck, knip, unit tests, Rust format; clippy and Rust tests) and `e2e` on every pull request and push to `dev`. Dependabot proposes grouped dependency updates every month (Tauri and its plugins are updated by hand, together).
 
 ## Releases
+
+The `release` skill (`.claude/skills/release/`) walks through these steps.
 
 1. Bump `version` in `src-tauri/tauri.conf.json`.
 2. Write the notes of the new version in `.github/release-notes.md` (sections `### Added`, `### Changed`, `### Fixed`, one line per change). The same text is shown in the app after the update.
