@@ -32,6 +32,12 @@ updates:
     open-pull-requests-limit: 5
     ignore:
       - dependency-name: '@tauri-apps/*'
+      # chargés par Nuxt UI : leur version majeure suit celle qu'il demande
+      # (sinon deux copies dans l'appli), à monter avec @nuxt/ui
+      - dependency-name: '@vueuse/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@nuxt/fonts'
+        update-types: ['version-update:semver-major']
     groups:
       app-minor:
         update-types: [minor, patch]
@@ -42,6 +48,9 @@ updates:
       interval: monthly
     open-pull-requests-limit: 3
     groups:
+      # les paquets WebdriverIO ne marchent qu'à la même version majeure
+      wdio:
+        patterns: ['@wdio/*']
       e2e-minor:
         update-types: [minor, patch]
 
