@@ -40,7 +40,7 @@ Each game's identification (printed codes, numbers, names) is in its document.
 
 ## Testing
 
-In test mode the page exposes `window.__scanFeed(lines, zoneLines?)`, which feeds the real pipeline without camera or ML Kit (end-to-end scenarios `scan` and `scan-languages`). See [app/test/README.md](../app/test/README.md) and [e2e/README.md](../e2e/README.md).
+In test mode the page exposes `window.__scanFeed(lines, zoneLines?)`, which feeds the real pipeline without camera or ML Kit (end-to-end scenario `scan`). See [app/test/README.md](../app/test/README.md) and [e2e/README.md](../e2e/README.md).
 
 ## Not verified on a device
 

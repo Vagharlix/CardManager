@@ -21,8 +21,8 @@ import { browser } from '@wdio/globals'
 // Bascule de jeu par le sélecteur → base Magic remplie avec l'échantillon
 // Scryfall réel (vrai importeur, sans réseau) → recherche → fiche : choix
 // de l'impression (une impression = une carte) → ajout → collection →
-// deck (règles Magic : terrains de base illimités, 4 copies sinon) →
-// retour à YGO. Cibles via id/data-* uniquement (i18n-safe).
+// deck (zones du jeu) → retour à YGO. Les règles de deck sont prouvées
+// par mtg.test.ts. Cibles via id/data-* uniquement (i18n-safe).
 // ============================================================
 
 const SAMPLE = readFileSync(
@@ -96,7 +96,7 @@ describe('Magic: The Gathering', () => {
     expect(await countOf('#container-content .container-card')).toBe(1)
   })
 
-  it('deck : terrains de base illimités, 4 copies sinon', async () => {
+  it('deck : les zones de Magic (commandant, pas d’Extra)', async () => {
     await goTo('/decks')
     await waitFor('#deck-create-empty, #deck-create-btn')
     await click((await countOf('#deck-create-empty')) ? '#deck-create-empty' : '#deck-create-btn')
@@ -107,36 +107,6 @@ describe('Magic: The Gathering', () => {
     expect(await countOf('[data-board="main"]')).toBe(1)
     expect(await countOf('[data-board="commander"]')).toBe(1)
     expect(await countOf('[data-board="extra"]')).toBe(0)
-
-    await typeInto('#deck-search-input', 'Forest')
-    const forests = printsOf('Forest')
-    await browser.waitUntil(
-      async () =>
-        forests.includes((await attrOf('.deck-search-result', 'data-search-card-id')) ?? ''),
-      { timeout: 8000, timeoutMsg: 'résultat Forest absent' }
-    )
-    for (let i = 0; i < 6; i++) {
-      await click('.deck-search-result')
-      await browser.pause(150)
-    }
-    await waitForAttr('[data-board="main"] .deck-board-card', 'data-quantity', (v) => v === '6')
-
-    await typeInto('#deck-search-input', 'Lightning Bolt')
-    // attendre le nouveau résultat (l'ancien, Forest, compte aussi pour 1)
-    const bolts = printsOf('Lightning Bolt')
-    await browser.waitUntil(
-      async () =>
-        bolts.includes((await attrOf('.deck-search-result', 'data-search-card-id')) ?? ''),
-      { timeout: 8000, timeoutMsg: 'résultat Lightning Bolt absent' }
-    )
-    for (let i = 0; i < 5; i++) {
-      await click('.deck-search-result')
-      await browser.pause(150)
-    }
-    await browser.waitUntil(
-      async () => (await attrOf('[data-total-cards]', 'data-total-cards')) === '10',
-      { timeout: 8000, timeoutMsg: '6 Forest + 4 Lightning Bolt attendus (5e refusé)' }
-    )
   })
 
   it('retour à YGO : ses cartes, pas celles de Magic', async () => {

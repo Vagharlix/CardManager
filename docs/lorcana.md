@@ -38,7 +38,7 @@ Full name, printings (Enchanted… named), readable symbols (`{I}` → [Ink], `{
 
 ## Tests
 
-`lorcana.test.ts`, `lorcanaLive.test.ts` (`LOR_LIVE=1`), end-to-end `lorcana` (`window.__seedLorcana`).
+`lorcana.test.ts`, `lorcanaLive.test.ts` (`LOR_LIVE=1`); `window.__seedLorcana` feeds the README screenshots.
 
 ## Not verified on a device
 

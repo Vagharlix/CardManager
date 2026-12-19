@@ -58,7 +58,7 @@ Category, types (OR), stage, Trainer type, HP, retreat, regulation mark; `[data-
 
 ## Tests
 
-`pokemon.test.ts`, `pokemonAsia.test.ts` (import, update per catalogue, scan of each language including the Emonga M4-030 from the bug report, search, card detail, prices), `pokemonLive.test.ts` (`PKM_LIVE=1`), end-to-end `pokemon` and `scan-languages` (`window.__seedPokemon`).
+`pokemon.test.ts`, `pokemonAsia.test.ts` (import, update per catalogue, scan of each language including the Emonga M4-030 from the bug report, search, card detail, prices), `pokemonLive.test.ts` (`PKM_LIVE=1`); `window.__seedPokemon` feeds the README screenshots.
 
 ## Not verified on a device
 

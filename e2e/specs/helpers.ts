@@ -101,41 +101,6 @@ export async function click(selector: string, index = 0): Promise<void> {
   if (!ok) throw new Error(`element not found to click: ${selector} [${index}]`)
 }
 
-// Read trimmed text of the first element matching a selector ('' if absent).
-export async function textOf(selector: string): Promise<string> {
-  return browser.execute((sel: string) => {
-    const el = document.querySelector(sel)
-    return el ? (el.textContent ?? '').trim() : ''
-  }, selector)
-}
-
-// Wait until the first element matching `selector` has text satisfying `pred`.
-export async function waitForTextMatch(
-  selector: string,
-  pred: (t: string) => boolean,
-  timeout = 10000
-): Promise<void> {
-  await browser.waitUntil(async () => pred(await textOf(selector)), {
-    timeout,
-    timeoutMsg: `text of "${selector}" never matched predicate`,
-  })
-}
-
-// Wait until an element matching `selector` exists and is visible.
-export async function waitVisible(selector: string, timeout = 10000): Promise<void> {
-  await browser.waitUntil(
-    async () =>
-      browser.execute((sel: string) => {
-        const el = document.querySelector(sel) as HTMLElement | null
-        if (!el) return false
-        const r = el.getBoundingClientRect()
-        const s = window.getComputedStyle(el)
-        return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'
-      }, selector),
-    { timeout, timeoutMsg: `element "${selector}" never became visible` }
-  )
-}
-
 export async function waitForApp(): Promise<void> {
   await waitFor('header', { timeout: 30000 })
 }
@@ -172,11 +137,6 @@ export async function waitForAttr(
 export async function openMenu(triggerId: string): Promise<void> {
   await click(`[data-menu-trigger="${triggerId}"]`)
   await waitFor('[data-menu-action]', { timeout: 5000 })
-}
-
-// Backwards-compatible alias.
-export async function openContainerMenu(containerId: string): Promise<void> {
-  await openMenu(containerId)
 }
 
 // Click a menu entry by its stable action (language-invariant).
