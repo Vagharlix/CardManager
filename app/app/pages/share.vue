@@ -81,10 +81,7 @@
           />
         </div>
 
-        <label class="flex items-center gap-2 text-sm">
-          <USwitch id="share-only-trade" v-model="onlyTrade" size="sm" />
-          Only cards for trade
-        </label>
+        <USwitch id="share-only-trade" v-model="onlyTrade" size="sm" label="Only cards for trade" />
 
         <UButton
           id="share-generate-btn"
@@ -240,14 +237,18 @@
             size="sm"
             class="w-56"
           />
-          <label class="flex items-center gap-2 text-sm">
-            <USwitch id="shared-only-trade" v-model="viewFilters.onlyTrade" size="sm" />
-            For trade
-          </label>
-          <label class="flex items-center gap-2 text-sm">
-            <USwitch id="shared-only-missing" v-model="viewFilters.onlyMissing" size="sm" />
-            Missing from mine
-          </label>
+          <USwitch
+            id="shared-only-trade"
+            v-model="viewFilters.onlyTrade"
+            size="sm"
+            label="For trade"
+          />
+          <USwitch
+            id="shared-only-missing"
+            v-model="viewFilters.onlyMissing"
+            size="sm"
+            label="Missing from mine"
+          />
         </div>
 
         <div
