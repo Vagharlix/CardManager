@@ -121,5 +121,6 @@ Before merging a pull request:
 - Fix every substantive review finding and resolve every review thread.
 - Query SonarQube Cloud directly for the pull request and require zero unresolved issues, zero security hotspots, and zero new-code duplication. A green quality-gate check alone is insufficient when it still reports issues.
 - Re-run the gate after every follow-up commit, including documentation-only fixes, then squash-merge through GitHub and start again from an up-to-date `dev`.
+- After the merge, nothing of the pull request stays open: GitHub closes it and deletes its head branch (the repository's *Automatically delete head branches* setting). A pull request whose content reached `dev` through another one is closed with a comment naming that one.
 
 Cloud sessions run the whole suite, end-to-end tests included, only on the `CardManager` environment; on the Default environment, rely on the pull request's CI. WebKitWebDriver ignores `browser.keys` and native clicks: use the helpers of `e2e/specs/helpers.ts`.
