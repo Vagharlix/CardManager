@@ -31,10 +31,6 @@ const DM_1ST_FRAME = [
   { text: 'LOB-EN005', y: 300 },
   { text: '1st Edition', y: 300 },
 ]
-const DM_FR_FRAME = [
-  { text: 'Magicien Sombre', y: 10 },
-  { text: 'LOB-FR005', y: 300 },
-]
 const EMPTY: { text: string }[] = []
 
 // zoneLines : ce que lirait la relecture de près des zones du jeu (numéro /
@@ -112,20 +108,12 @@ describe('Scan de cartes', () => {
     expect(await countOf(`[data-scan-entry="${POT}"][data-scan-language="en"]`)).toBe(1)
   })
 
-  it('la langue vient de la région du code d’impression', async () => {
+  it('1re édition lue sur la carte, modifiable d’un geste', async () => {
     await click('#scan-auto-add') // retour en ajout automatique
     for (let i = 0; i < 3; i++) await feed(EMPTY)
-    await feed(DM_FR_FRAME)
-    await feed(DM_FR_FRAME)
+    await feed(DM_1ST_FRAME)
+    await feed(DM_1ST_FRAME)
     await waitForAttr('[data-scan-count]', 'data-scan-count', (v) => v === '3')
-    expect(await countOf(`[data-scan-entry="${DM_LOB}"][data-scan-language="fr"]`)).toBe(1)
-  })
-
-  it('1re édition lue sur la carte, modifiable d’un geste', async () => {
-    for (let i = 0; i < 3; i++) await feed(EMPTY)
-    await feed(DM_1ST_FRAME)
-    await feed(DM_1ST_FRAME)
-    await waitForAttr('[data-scan-count]', 'data-scan-count', (v) => v === '4')
     // la plus récente est en tête de liste
     const first = '[data-scan-entry]:first-of-type'
     expect(await countOf(`[data-scan-entry="${DM_LOB}"][data-scan-first-edition="true"]`)).toBe(1)
@@ -140,7 +128,7 @@ describe('Scan de cartes', () => {
     for (let i = 0; i < 3; i++) await feed(EMPTY)
     await feed(POT_FRAME)
     await feed(POT_FRAME)
-    await waitForAttr('[data-scan-count]', 'data-scan-count', (v) => v === '5')
+    await waitForAttr('[data-scan-count]', 'data-scan-count', (v) => v === '4')
     // rareté pas devinée : à choisir
     const entry = `[data-scan-entry="${POT}"][data-scan-rarity=""]`
     expect(await countOf(entry)).toBe(1)
@@ -160,7 +148,7 @@ describe('Scan de cartes', () => {
     const zone = [{ text: 'LOB-FR005', y: 4 }]
     await feed(nameOnly, zone)
     await feed(nameOnly, zone)
-    await waitForAttr('[data-scan-count]', 'data-scan-count', (v) => v === '6')
+    await waitForAttr('[data-scan-count]', 'data-scan-count', (v) => v === '5')
     // impression trouvée par la zone : carte LOB, langue lue dans son code
     await waitForAttr(
       `[data-scan-entry="${DM_LOB}"]:first-of-type`,
