@@ -9,28 +9,28 @@
     },
     {
       "name": "@nuxt/fonts",
-      "version": "0.14.0",
+      "version": "1.2.2",
       "license": "MIT",
       "url": "https://github.com/nuxt/fonts",
       "kind": "npm"
     },
     {
       "name": "@nuxt/icon",
-      "version": "2.2.2",
+      "version": "2.6.5",
       "license": "MIT",
       "url": "https://github.com/nuxt/icon",
       "kind": "npm"
     },
     {
       "name": "@nuxt/ui",
-      "version": "4.8.1",
+      "version": "4.13.3",
       "license": "MIT",
       "url": "https://github.com/nuxt/ui",
       "kind": "npm"
     },
     {
       "name": "@nuxtjs/color-mode",
-      "version": "4.0.0",
+      "version": "4.2.0",
       "license": "MIT",
       "url": "https://github.com/nuxt-modules/color-mode",
       "kind": "npm"
@@ -44,7 +44,7 @@
     },
     {
       "name": "@tauri-apps/api",
-      "version": "2.11.0",
+      "version": "2.12.4",
       "license": "Apache-2.0 OR MIT",
       "url": "https://github.com/tauri-apps/tauri",
       "kind": "npm"
@@ -86,14 +86,14 @@
     },
     {
       "name": "@vueuse/core",
-      "version": "14.3.0",
+      "version": "14.4.0",
       "license": "MIT",
       "url": "https://github.com/vueuse/vueuse",
       "kind": "npm"
     },
     {
       "name": "@vueuse/nuxt",
-      "version": "14.3.0",
+      "version": "14.4.0",
       "license": "MIT",
       "url": "https://github.com/vueuse/vueuse",
       "kind": "npm"
@@ -107,7 +107,7 @@
     },
     {
       "name": "nuxt",
-      "version": "4.4.7",
+      "version": "4.7.1",
       "license": "MIT",
       "url": "https://github.com/nuxt/nuxt",
       "kind": "npm"
@@ -128,21 +128,21 @@
     },
     {
       "name": "tailwindcss",
-      "version": "4.3.0",
+      "version": "4.3.5",
       "license": "MIT",
       "url": "https://github.com/tailwindlabs/tailwindcss",
       "kind": "npm"
     },
     {
       "name": "vue",
-      "version": "3.5.34",
+      "version": "3.5.48",
       "license": "MIT",
       "url": "https://github.com/vuejs/core",
       "kind": "npm"
     },
     {
       "name": "vue-router",
-      "version": "5.0.6",
+      "version": "5.7.6",
       "license": "MIT",
       "url": "https://github.com/vuejs/router",
       "kind": "npm"
