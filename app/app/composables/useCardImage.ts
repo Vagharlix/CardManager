@@ -10,7 +10,7 @@ type CardImageSize = 'full' | 'small' | 'cropped'
 // Forme : cardimg://localhost/<jeu>%2F<taille>%2F<id> (Linux, macOS),
 // http://cardimg.localhost/… (Android, Windows) — convertFileSrc choisit.
 // ============================================================
-export function cardImageUrl(game: string, id: string, size: CardImageSize = 'small'): string {
+function cardImageUrl(game: string, id: string, size: CardImageSize = 'small'): string {
   return convertFileSrc(`${game}/${size}/${id}`, 'cardimg')
 }
 
