@@ -47,7 +47,7 @@ The suite proves what the unit tests cannot see: the real app starting, the Rust
 - A new or changed scenario is written before its implementation, with a fixed name and its planned assertions.
 - **Own the exact card**: *Dark Magician* has several artworks and the order of results differs between `/search` and the deck's search, so the owned card was not the deck's card (`owned = 0`). A test that needs a precise collection owns the exact `card_id` through `__seedOwned` and never depends on search order.
 - **`UDropdownMenu` and `USelect`** are targeted through the `#item` slot, where the app renders `:data-menu-action` / `:data-select-value`, with `:data-menu-trigger` / an `id` on the trigger. Teleported content (portal) is found with `document.querySelector`.
-- **`USelect` (v4.8) is a Reka combobox** (`<button role="combobox">` + teleported `reka-select-content-*`), not a native `<select>`: open the trigger, then click the teleported option with `data-select-value`.
+- **`USelect` (Nuxt UI 4) is a Reka combobox** (`<button role="combobox">` + teleported `reka-select-content-*`), not a native `<select>`: open the trigger, then click the teleported option with `data-select-value`.
 - Never skip, disable or quarantine a scenario. A timeout too short for the CI runner is lengthened.
 
 ## WebKitWebDriver workarounds
