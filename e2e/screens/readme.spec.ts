@@ -18,7 +18,7 @@ import { browser } from '@wdio/globals'
 
 // ============================================================
 // CAPTURES DU README (docs/assets) : un outil, pas un test (hors de la suite).
-//   python3 ../scripts/readme-prices.py /tmp/prices.json
+//   python3 ../scripts/readme-prices.py > /tmp/prices.json
 //   cd e2e && GDK_SCALE=2 README_PRICES=/tmp/prices.json SCREENS_DIR=/tmp/readme \
 //     xvfb-run -a -s "-screen 0 3000x2600x24" npx wdio run ./wdio.conf.ts --spec ./screens/readme.spec.ts
 // Vraies cartes : la fixture YGO et les échantillons des autres jeux

@@ -20,6 +20,13 @@ android {
     }
 }
 
+// versions des dépendances figées dans gradle.lockfile ; régénéré depuis
+// l'onglet Actions (Release → Run workflow → « Gradle lockfiles ») quand Tauri
+// ou une dépendance du plugin change
+dependencyLocking {
+    lockAllConfigurations()
+}
+
 dependencies {
     implementation("androidx.core:core-ktx:1.9.0")
     implementation(project(":tauri-android"))

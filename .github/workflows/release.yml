@@ -45,6 +45,10 @@ on:
         description: Android (.apk)
         type: boolean
         default: true
+      gradle_locks:
+        description: Régénérer les gradle.lockfile des plugins Android (artefact à commiter)
+        type: boolean
+        default: false
   push:
     tags: ['v*']
     branches: [dev]
@@ -302,6 +306,29 @@ jobs:
 
       - name: Build APK (arm64)
         run: pnpm tauri android build --apk --target aarch64 --ci --config "{\"version\":\"$VERSION\"}"
+
+      # versions figées des dépendances des plugins locaux (dependencyLocking
+      # dans leur build.gradle.kts) : à régénérer quand Tauri ou une dépendance
+      # Android d'un plugin change, puis à commiter depuis l'artefact
+      - name: Write Gradle lockfiles
+        if: inputs.gradle_locks
+        working-directory: src-tauri/gen/android
+        run: |
+          for p in card-scanner google-auth safe-area; do
+            ./gradlew ":tauri-plugin-$p:dependencies" --write-locks --quiet > /dev/null
+          done
+          # aussi dans le journal, lisible sans télécharger l'artefact
+          for f in ../../plugins/*/android/gradle.lockfile; do
+            echo "::group::$f"
+            cat "$f"
+            echo "::endgroup::"
+          done
+      - if: inputs.gradle_locks
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gradle-lockfiles
+          path: src-tauri/plugins/*/android/gradle.lockfile
+          if-no-files-found: error
 
       # Signature : la clé vit dans les secrets du dépôt (jamais dans git, le
       # dépôt est public ; scripts/android-keystore.sh pour en refaire une).

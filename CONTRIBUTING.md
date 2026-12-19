@@ -79,6 +79,8 @@ node scripts/licenses.mjs                       # app/app/data/licenses.json, af
 
 GitHub Actions runs `checks` (lint, typecheck, knip, unit tests, Rust format), `rust` (clippy, Rust tests) and `e2e` on every pull request and push to `dev`; SonarQube Cloud analyses every pull request. Dependabot proposes grouped dependency updates every month; Tauri and its plugins are updated by hand, together (crate and npm package aligned).
 
+The local Android plugins lock their Gradle dependencies (`src-tauri/plugins/*/android/gradle.lockfile`). After updating Tauri or a plugin's Android dependency, regenerate them from the *Release* workflow ([docs/architecture.md](docs/architecture.md#release-pipeline)).
+
 ## Pull requests
 
 - Branch from `dev` and open the pull request against `dev`. Use a conventional title (`feat`, `fix`, `chore`, `docs`, `ci`, `style`, `refactor`, `test`, `perf`).
@@ -112,7 +114,7 @@ then copy the desktop files from `/tmp/icons` to `src-tauri/icons/`. The release
 `e2e/screens/readme.spec.ts` drives the real app with real cards (the end-to-end fixture and each game's test sample) and saves the README screenshots:
 
 ```bash
-python3 scripts/readme-prices.py /tmp/prices.json     # today's prices from YGOPRODeck and Scryfall
+python3 scripts/readme-prices.py > /tmp/prices.json   # today's prices from YGOPRODeck and Scryfall
 cd e2e && GDK_SCALE=2 README_PRICES=/tmp/prices.json SCREENS_DIR=/tmp/readme \
   xvfb-run -a -s "-screen 0 3000x2600x24" npx wdio run ./wdio.conf.ts --spec ./screens/readme.spec.ts
 ```
