@@ -395,11 +395,20 @@ export interface RulingRow {
   url: string | null
 }
 
+// fin de ligne sans espaces ni tabulations
+function trimSpacesEnd(line: string): string {
+  let end = line.length
+  while (end > 0 && (line[end - 1] === ' ' || line[end - 1] === '\t')) end--
+  return line.slice(0, end)
+}
+
 // texte lisible : renvois aux règles « [355.10] » retirés, espaces resserrés
 export function cleanRulingText(text: string): string {
   return text
     .replace(/\[\d{3}(?:\.[0-9a-z]+)*\]/gi, '')
-    .replace(/[ \t]+\n/g, '\n')
+    .split('\n')
+    .map(trimSpacesEnd)
+    .join('\n')
     .replace(/[ \t]{2,}/g, ' ')
     .trim()
 }
@@ -410,7 +419,7 @@ function htmlText(html: string): string {
     .replace(/<sup[^>]*>.*?<\/sup>/gis, '')
     .replace(/<\/(p|li)>/gi, '\n')
     .replace(/<li[^>]*>/gi, '- ')
-    .replace(/<[^>]+>/g, '')
+    .replace(/<[^<>]+>/g, '')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&amp;/g, '&')

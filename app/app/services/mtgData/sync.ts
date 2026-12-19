@@ -368,7 +368,7 @@ async function recomputeDefaults(db: CardDb, oracleIds: string[]) {
 // (Scryfall dans l'appli, tableaux dans les tests)
 export function recentWindowStart(lastSync: string | null, now = new Date()): string {
   const floor = now.getTime() - RECENT_DAYS * DAY_MS
-  const last = lastSync ? Date.parse(lastSync) : NaN
+  const last = lastSync ? Date.parse(lastSync) : Number.NaN
   const from = Number.isFinite(last) ? Math.max(floor, last - MARGIN_DAYS * DAY_MS) : floor
   return new Date(from).toISOString().slice(0, 10)
 }

@@ -61,12 +61,20 @@ export function readableText(text: string | null): string | null {
   })
 }
 
+// texte entre la dernière paire de parenthèses qui termine le nom
+// (« Jinx (Metal) » → « Metal »), sans parenthèse fermante à l'intérieur
+function trailingParenthesis(name: string): string | null {
+  const t = name.trimEnd()
+  if (!t.endsWith(')')) return null
+  const open = t.indexOf('(', t.lastIndexOf(')', t.length - 2) + 1)
+  return open >= 0 && open < t.length - 2 ? t.slice(open + 1, -1) : null
+}
+
 // libellé d'une impression dans le choix d'impression : extension + variante
 function setLabel(p: { set_name: string; variant: string | null; printed_name: string; name: string }) {
   const variant = p.variant && VARIANT_LABELS[p.variant]
   // « (Metal) », « (K/DA Special Art Card) »… : suffixe du nom imprimé
-  const suffix =
-    !variant && p.printed_name !== p.name ? /\(([^)]+)\)\s*$/.exec(p.printed_name)?.[1] : null
+  const suffix = !variant && p.printed_name !== p.name ? trailingParenthesis(p.printed_name) : null
   const extra = variant ?? suffix
   return extra ? `${p.set_name} · ${extra}` : p.set_name
 }

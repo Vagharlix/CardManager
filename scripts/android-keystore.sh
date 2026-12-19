@@ -15,15 +15,15 @@ set -euo pipefail
 KS="${1:-$HOME/.card-manager/release.keystore}"
 ALIAS="card-manager"
 
-if [ -e "$KS" ]; then
+if [[ -e "$KS" ]]; then
   echo "Une clé existe déjà : $KS (rien n'est écrasé)." >&2
 else
   command -v keytool >/dev/null || { echo "keytool introuvable (installer un JDK)." >&2; exit 1; }
   mkdir -p "$(dirname "$KS")"
   read -rsp "Mot de passe de la clé (6 caractères min.) : " PASS; echo
   read -rsp "Confirmer : " PASS2; echo
-  [ "$PASS" = "$PASS2" ] || { echo "Les mots de passe diffèrent." >&2; exit 1; }
-  [ "${#PASS}" -ge 6 ] || { echo "Mot de passe trop court." >&2; exit 1; }
+  [[ "$PASS" = "$PASS2" ]] || { echo "Les mots de passe diffèrent." >&2; exit 1; }
+  [[ "${#PASS}" -ge 6 ]] || { echo "Mot de passe trop court." >&2; exit 1; }
   keytool -genkeypair -storetype PKCS12 -keystore "$KS" -alias "$ALIAS" \
     -keyalg RSA -keysize 4096 -validity 10000 \
     -storepass "$PASS" -dname "CN=card-manager" >/dev/null

@@ -92,7 +92,7 @@ function randomUrlSafe(bytes = 48): string {
 function base64Url(bytes: Uint8Array): string {
   let s = ''
   for (const b of bytes) s += String.fromCharCode(b)
-  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/={1,2}$/, '')
 }
 
 export async function pkceChallenge(verifier: string): Promise<string> {

@@ -14,7 +14,7 @@ export function enhanceForOcr(rgba: Uint8ClampedArray, lowPct = 0.02, highPct = 
   for (let i = 0, p = 0; i < n; i++, p += 4) {
     // luminance (Rec. 601), en entier
     const g = (rgba[p]! * 299 + rgba[p + 1]! * 587 + rgba[p + 2]! * 114) / 1000
-    const v = g | 0
+    const v = Math.trunc(g)
     gray[i] = v
     hist[v]!++
   }

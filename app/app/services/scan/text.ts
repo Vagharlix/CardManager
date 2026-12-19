@@ -107,7 +107,7 @@ export function extractSetCodes(lines: OcrLine[]): SetCodeRef[] {
 // « 1a Edición », « 1a Edição ». Tolère les confusions de l'OCR sur le 1
 // (l, I) et le i d'« edition » (l, 1), et l'absence d'accents.
 const FIRST_EDITION_RE =
-  /(?:^|[^a-z0-9])[1li]\s*(?:st|re|ere|a|o|\.)?\s*(?:edit[il1]on|aufla[gq]e|ediz[il1]one|edic[il1]on|edicao)(?![a-z])/
+  /(?:^|[^a-z0-9])[1li]\s*(?:(?:st|re|ere|a|o|\.)\s*)?(?:edit[il1]on|aufla[gq]e|ediz[il1]one|edic[il1]on|edicao)(?![a-z])/
 
 export function detectFirstEdition(lines: OcrLine[]): boolean {
   return lines.some((l) =>

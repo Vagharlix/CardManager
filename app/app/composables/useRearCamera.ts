@@ -6,6 +6,15 @@
 // ensuite la capture vidéo à la WebView.
 // ============================================================
 
+// zone de l'image vidéo, en fractions (0..1)
+interface Crop {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+const FULL_FRAME: Crop = { x: 0, y: 0, w: 1, h: 1 }
+
 export function useRearCamera(video: Ref<HTMLVideoElement | null>) {
   const error = ref('')
   let stream: MediaStream | null = null
@@ -71,7 +80,7 @@ export function useRearCamera(video: Ref<HTMLVideoElement | null>) {
   function grab(
     canvas: HTMLCanvasElement,
     maxSide: number,
-    crop = { x: 0, y: 0, w: 1, h: 1 },
+    crop: Crop = FULL_FRAME,
     upscale = false
   ): CanvasRenderingContext2D | null {
     const el = video.value

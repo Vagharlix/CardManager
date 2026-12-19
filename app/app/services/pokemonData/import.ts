@@ -258,7 +258,7 @@ const isPromo = (p: PrintRow) => /promo/i.test(p.rarity ?? '') || /p$/.test(p.se
 // impression par défaut : avec image, pas promo, rareté ordinaire, la plus
 // récente (illustration actuelle), plus petit numéro
 function printKey(p: PrintRow): string {
-  const num = parseInt(p.localId, 10)
+  const num = Number.parseInt(p.localId, 10)
   return [
     p.imageHint ? 0 : 1,
     isPromo(p) ? 1 : 0,

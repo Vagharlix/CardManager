@@ -90,7 +90,7 @@ export async function getGlobalSettings(): Promise<GlobalSettings> {
   return {
     favoriteGame: all['favorite_game'] ?? DEFAULTS.favorite_game,
     showGamePicker: (all['show_game_picker'] ?? DEFAULTS.show_game_picker) === 'true',
-    imageCacheLimitMb: parseInt(all['image_cache_limit_mb'] ?? DEFAULTS.image_cache_limit_mb, 10),
+    imageCacheLimitMb: Number.parseInt(all['image_cache_limit_mb'] ?? DEFAULTS.image_cache_limit_mb, 10),
     priceCurrency: decodeCurrency(all['price_currency']),
     enabledGames: decodeEnabledGames(all['enabled_games']),
   }
