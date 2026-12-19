@@ -16,7 +16,7 @@ This page is an index: each suite in `unit/` with what it proves, plus what the 
 - `helpers/seed.ts`: builders (`card`, `owned`, `deck`, `deckCard`, `deckbox`, `binder`, `bulkBox`, `inDeckbox` / `inBinder` / `inBulk`, `softDelete*`, `linkDeck`) and readers (`contentsOf`, `deckboxesOfDeck`, `capacityOf`).
 - `helpers/ygoCards.ts`: complete Yu-Gi-Oh! cards for search tests.
 - `helpers/fakeGame.ts` + `fixtures/fake-game/001_cards.sql`: a fake game (text ids, variants without alias, bans per format, a hero in a commander zone).
-- Real samples of each source, chosen for their traps and also used by the end-to-end tests: `fixtures/scryfall-sample.jsonl` (36 Magic printings), `rifthunt-sample.json` (59 Riftbound printings, bulk and card objects), `lorcast-sample.json` (37 Lorcana printings and every set), `tcgdex-sample.json` (24 Pokémon cards and every set, TCG Pocket included), `tcgdex-asia-sample.json` (19 Asian cards in ja, zh-tw, th, id, zh-cn, ko, including Emonga M4-030, plus French and German names).
+- Real samples of each source, chosen for their traps and also used by the end-to-end `mtg` scenario and the README screenshots: `fixtures/scryfall-sample.jsonl` (36 Magic printings), `rifthunt-sample.json` (59 Riftbound printings, bulk and card objects), `lorcast-sample.json` (37 Lorcana printings and every set), `tcgdex-sample.json` (24 Pokémon cards and every set, TCG Pocket included), `tcgdex-asia-sample.json` (19 Asian cards in ja, zh-tw, th, id, zh-cn, ko, including Emonga M4-030, plus French and German names).
 
 ## Suites
 

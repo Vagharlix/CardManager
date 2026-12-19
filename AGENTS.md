@@ -87,7 +87,7 @@ Run the narrowest existing checks that exercise the change; `CONTRIBUTING.md` li
 - Rust changes: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --lib`.
 - Screens or flows covered by end-to-end tests: the affected spec, then the whole suite on the `CardManager` cloud environment, otherwise the pull request's CI.
 - Data source changes (import, update, prices): the game's unit tests and its live test against the real catalogue (`*_LIVE=1`, `MTG_GZ`).
-- Scan changes: `scan`, `scanScripts` and the game's tests, the `scan` and `scan-languages` scenarios; on a phone when possible, otherwise say it was not checked.
+- Scan changes: `scan`, `scanScripts` and the game's tests, the `scan` scenario; on a phone when possible, otherwise say it was not checked.
 - New dependency: `node scripts/licenses.mjs` (`about.test.ts` fails otherwise). Tauri and its plugins move together, crate and npm package aligned.
 
 Do not claim a check that was not run. Report each command and its exact outcome in the pull request, and each relevant check that did not run with the reason.

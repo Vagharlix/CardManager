@@ -17,7 +17,7 @@ A game plugs in through its **module** (`GameModule`); the rest of the app is ge
 
 - A real sample of the source in `app/test/unit/fixtures/<source>-sample.json` (traps chosen on purpose: variants, promos, cards without an image, languages).
 - `app/test/unit/<game>.test.ts`: import, incremental update (second pass = 0 writes), search, card detail, deck limits and rules, collection and sharing v2, scan (imperfect OCR readings). `<game>Live.test.ts` behind a `<GAME>_LIVE=1` variable.
-- End-to-end `e2e/specs/<game>.spec.ts` with a `window.__seed<Game>(sample)` hook (the real importer, no network); `data-*` selectors only.
+- A `window.__seed<Game>(sample)` test hook (the real importer, no network) for the README screenshots. No end-to-end scenario per game: `mtg` proves the game switch for every game, and the game's rules belong in its unit tests.
 
 ## 2. Implement
 
@@ -41,6 +41,6 @@ A game plugs in through its **module** (`GameModule`); the rest of the app is ge
 
 ## 5. Validate
 
-- `typecheck`, `knip`, `test:unit`, the live test, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --lib`, the game's end-to-end scenario then the whole suite.
+- `typecheck`, `knip`, `test:unit`, the live test, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --lib`, then the whole end-to-end suite.
 - Screenshots of search, card detail and deck (both themes, desktop and phone).
 - What did not run on a real phone (download, images, scan) goes in the game document's *Not verified on a device* section and in the pull request.

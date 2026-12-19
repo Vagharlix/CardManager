@@ -50,7 +50,7 @@ Whole-deck rules through `DeckEngine.deckIssues` (async, reads the game's databa
 
 ## Tests
 
-`riftbound.test.ts` (scan with imperfect OCR and two-line names; import, tools, dated legalities, incremental, daily check / catalogue / force / 30 days, `syncRiftbound` + hints, search and filters, card detail, limits, legal deck and every rule, collection and sharing v2), `riftboundLive.test.ts` (real catalogue when `RB_LIVE=1`), `cardDisplay.test.ts` (shape per game, `fitStyle`, first install in the background), migration `user/011` (`decks.test.ts`), end-to-end `riftbound` (`window.__seedRiftbound(sample)`), `card_sources.rs` (refused hints, MIME).
+`riftbound.test.ts` (scan with imperfect OCR and two-line names; import, tools, dated legalities, incremental, daily check / catalogue / force / 30 days, `syncRiftbound` + hints, search and filters, card detail, limits, legal deck and every rule, collection and sharing v2), `riftboundLive.test.ts` (real catalogue when `RB_LIVE=1`), `cardDisplay.test.ts` (shape per game, `fitStyle`, first install in the background), migration `user/011` (`decks.test.ts`), `window.__seedRiftbound(sample)` for the README screenshots, `card_sources.rs` (refused hints, MIME).
 
 ## Not verified on a device
 
