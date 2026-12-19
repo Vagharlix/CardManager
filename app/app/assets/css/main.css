@@ -37,9 +37,11 @@
 @custom-variant short (@media (max-height: 519.98px));
 
 /* rangées défilantes au doigt (puces de filtres) sans barre visible */
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
 }

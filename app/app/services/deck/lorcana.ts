@@ -1,3 +1,4 @@
+import { byCodeUnit } from '~/utils/sort'
 import { useDatabase } from '~/composables/useDatabase'
 import {
   UNBOUNDED,
@@ -64,7 +65,7 @@ export function lorcanaIssues(deck: DeckForIssues, inks: Map<string, string>): D
   return [
     {
       code: 'inks',
-      message: `${LOR_MAX_INKS} inks at most (this deck uses ${[...weight.keys()].sort().join(', ')})`,
+      message: `${LOR_MAX_INKS} inks at most (this deck uses ${[...weight.keys()].sort(byCodeUnit).join(', ')})`,
       cardIds: outside.map((c) => c.cardId),
     },
   ]

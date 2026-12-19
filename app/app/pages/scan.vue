@@ -295,7 +295,7 @@ async function add(card: Identified) {
       rarity,
       rarities,
     })
-    vibrate()
+    void vibrate()
   } catch {
     toast.add({ title: 'Could not add the card', color: 'error' })
   }
@@ -540,7 +540,7 @@ onMounted(async () => {
   if (!android) return
   if (await camera.start()) {
     running = true
-    tick()
+    void tick()
   }
 })
 

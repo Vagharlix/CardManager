@@ -524,7 +524,7 @@ async function reload() {
 function selectContainer(id: string) {
   selectedId.value = id
   exitSelectMode()
-  loadContent()
+  void loadContent()
 }
 
 function openCard(c: ContainerCard) {
@@ -689,7 +689,7 @@ async function onBinderCardPick(card: ContainerCard) {
 watchDebounced(
   () => [filters.search, filters.sort, filters.onlyTrade],
   () => {
-    if (isAll.value) loadContent()
+    if (isAll.value) void loadContent()
   },
   { debounce: 250 }
 )

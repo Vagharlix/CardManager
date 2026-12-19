@@ -124,8 +124,8 @@ onMounted(async () => {
   // et nettoyage du cache : un peu après l'ouverture, pour que la première
   // page lise ses données avant (même file de requêtes)
   setTimeout(() => {
-    pruneCache()
-    if (import.meta.env.VITE_TEST_MODE !== 'true') deviceSync.run(true)
+    void pruneCache()
+    if (import.meta.env.VITE_TEST_MODE !== 'true') void deviceSync.run(true)
   }, FOREGROUND_DELAY_MS)
   if (import.meta.env.VITE_TEST_MODE !== 'true') deviceSync.watchForeground()
 })

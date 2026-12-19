@@ -101,7 +101,7 @@ async function start() {
     }
     timer = setTimeout(tick, 100)
   }
-  tick()
+  void tick()
 }
 
 function stop() {
@@ -120,7 +120,7 @@ watch(
   async (o) => {
     if (o) {
       await nextTick()
-      start()
+      void start()
     } else stop()
   }
 )

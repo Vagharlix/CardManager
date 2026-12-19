@@ -79,7 +79,9 @@ pub async fn image_sources_set(
         .collect();
     let path = hints_file(&app, &game)?;
     if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+        tokio::fs::create_dir_all(dir)
+            .await
+            .map_err(|e| e.to_string())?;
     }
     let bytes = serde_json::to_vec(&kept).map_err(|e| e.to_string())?;
     cache_store::write_atomic(&path, &bytes).map_err(|e| e.to_string())?;
@@ -144,7 +146,9 @@ async fn cached_image(
     if file_path.exists() {
         return Ok(file_path);
     }
-    std::fs::create_dir_all(&cache_dir).map_err(|e| (500, e.to_string()))?;
+    tokio::fs::create_dir_all(&cache_dir)
+        .await
+        .map_err(|e| (500, e.to_string()))?;
     let resp = crate::http::client()
         .get(&url)
         .send()
