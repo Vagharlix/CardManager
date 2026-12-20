@@ -2,9 +2,9 @@ import { useDatabase } from '~/composables/useDatabase'
 import { pokemonDeckEngine } from '~/services/deck/pokemon'
 import { ASIA_PREFIX, PK_RARITIES } from '~/services/pokemonData/import'
 import {
-  NUMERIC_OPS,
   countPrintings,
   ftsMatch,
+  numericFilter,
   printingQuery,
   searchPrintings,
   type PrintingTables,
@@ -21,6 +21,15 @@ import type { CardSearchEngine, NumericFilter, SearchOptions, SearchParams } fro
 // asiatique) ; filtres communs ; tri.
 // ============================================================
 
+const TABLES: PrintingTables = {
+  game: 'pokemon',
+  cards: 'pk_cards',
+  prints: 'pk_prints',
+  key: 'root',
+  name: 'o.name',
+  shown: 'DESC',
+}
+
 export interface PokemonFilters {
   category?: string // Pokemon | Trainer | Energy
   types?: string[] // 'Fire', 'Water'… (OU)
@@ -34,22 +43,6 @@ export interface PokemonFilters {
 
 export const PK_STAGES = ['Basic', 'Stage1', 'Stage2', 'VSTAR', 'VMAX', 'MEGA', 'BREAK', 'LEVEL-UP', 'V-UNION']
 export const PK_TRAINER_TYPES = ['Supporter', 'Item', 'Tool', 'Stadium']
-
-function numeric(column: string, f: NumericFilter | undefined, out: string[], params: unknown[]) {
-  if (f && NUMERIC_OPS.has(f.op) && Number.isFinite(f.value)) {
-    out.push(`${column} ${f.op} ?`)
-    params.push(f.value)
-  }
-}
-
-const TABLES: PrintingTables = {
-  game: 'pokemon',
-  cards: 'pk_cards',
-  prints: 'pk_prints',
-  key: 'root',
-  name: 'o.name',
-  shown: 'DESC',
-}
 
 function buildQuery(p: SearchParams) {
   const f = (p.filters ?? {}) as PokemonFilters
@@ -100,8 +93,8 @@ function buildQuery(p: SearchParams) {
     conditions.push(`o.trainer_type = ?`)
     params.push(f.trainerType)
   }
-  numeric('o.hp', f.hp, conditions, params)
-  numeric('o.retreat', f.retreat, conditions, params)
+  numericFilter('o.hp', f.hp, conditions, params)
+  numericFilter('o.retreat', f.retreat, conditions, params)
   const printConds: string[] = []
   const printParams: unknown[] = []
   if (f.regulation) {

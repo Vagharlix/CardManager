@@ -2,9 +2,9 @@ import { useDatabase } from '~/composables/useDatabase'
 import { lorcanaDeckEngine } from '~/services/deck/lorcana'
 import { LOR_INKS, LOR_RARITIES } from '~/services/lorcanaData/import'
 import {
-  NUMERIC_OPS,
   countPrintings,
   ftsMatch,
+  numericFilter,
   printingQuery,
   searchPrintings,
   type PrintingTables,
@@ -20,6 +20,15 @@ import type { CardSearchEngine, NumericFilter, SearchOptions, SearchParams } fro
 // classification ; filtres communs : extension, rareté, format ; tri.
 // ============================================================
 
+const TABLES: PrintingTables = {
+  game: 'lorcana',
+  cards: 'lor_cards',
+  prints: 'lor_prints',
+  key: 'root',
+  name: 'o.full_name',
+  shown: 'ASC',
+}
+
 export interface LorcanaFilters {
   inks?: string[] // cartes jouables avec ces encres (leurs encres ⊂ celles-ci)
   types?: string[] // 'Character', 'Song'… (OU)
@@ -29,22 +38,6 @@ export interface LorcanaFilters {
   willpower?: NumericFilter
   lore?: NumericFilter
   classification?: string // 'Hero', 'Princess'…
-}
-
-function numeric(column: string, f: NumericFilter | undefined, out: string[], params: unknown[]) {
-  if (f && NUMERIC_OPS.has(f.op) && Number.isFinite(f.value)) {
-    out.push(`${column} ${f.op} ?`)
-    params.push(f.value)
-  }
-}
-
-const TABLES: PrintingTables = {
-  game: 'lorcana',
-  cards: 'lor_cards',
-  prints: 'lor_prints',
-  key: 'root',
-  name: 'o.full_name',
-  shown: 'ASC',
 }
 
 function buildQuery(p: SearchParams) {
@@ -75,10 +68,10 @@ function buildQuery(p: SearchParams) {
     conditions.push(`(${f.types.map(() => `(',' || o.types || ',') LIKE ?`).join(' OR ')})`)
     params.push(...f.types.map((t) => `%,${t},%`))
   }
-  numeric('o.cost', f.cost, conditions, params)
-  numeric('o.strength', f.strength, conditions, params)
-  numeric('o.willpower', f.willpower, conditions, params)
-  numeric('o.lore', f.lore, conditions, params)
+  numericFilter('o.cost', f.cost, conditions, params)
+  numericFilter('o.strength', f.strength, conditions, params)
+  numericFilter('o.willpower', f.willpower, conditions, params)
+  numericFilter('o.lore', f.lore, conditions, params)
   if (f.inkable === true || f.inkable === false) {
     conditions.push(`o.inkable = ?`)
     params.push(f.inkable ? 1 : 0)

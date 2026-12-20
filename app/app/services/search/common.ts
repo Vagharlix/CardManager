@@ -1,11 +1,19 @@
 import { useDatabase } from '~/composables/useDatabase'
-import type { CardSearchResult, SearchParams, SearchSort } from './types'
+import type { CardSearchResult, NumericFilter, SearchParams, SearchSort } from './types'
 
 // ============================================================
 // Outils communs aux moteurs de recherche.
 // ============================================================
 
-export const NUMERIC_OPS = new Set(['=', '<', '>', '<=', '>='])
+const NUMERIC_OPS = new Set(['=', '<', '>', '<=', '>='])
+
+// filtre numérique (coût, PV…) : ignoré si l'opérateur ou la valeur n'est pas valide
+export function numericFilter(column: string, f: NumericFilter | undefined, out: string[], params: unknown[]) {
+  if (f && NUMERIC_OPS.has(f.op) && Number.isFinite(f.value)) {
+    out.push(`${column} ${f.op} ?`)
+    params.push(f.value)
+  }
+}
 
 // texte libre → requête FTS5 sûre : chaque mot entre guillemets, en préfixe
 // (« light bol » trouve Lightning Bolt ; apostrophes, tirets, guillemets,

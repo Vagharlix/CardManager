@@ -1,9 +1,9 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { riftboundDeckEngine } from '~/services/deck/riftbound'
 import {
-  NUMERIC_OPS,
   countPrintings,
   ftsMatch,
+  numericFilter,
   printingQuery,
   searchPrintings,
   type PrintingTables,
@@ -17,6 +17,15 @@ import type { CardSearchEngine, NumericFilter, SearchOptions, SearchParams } fro
 // ou texte + étiquettes), filtres : domaines, types, supertype, coût en
 // énergie, puissance ; filtres communs : extension, rareté, format ; tri.
 // ============================================================
+
+const TABLES: PrintingTables = {
+  game: 'riftbound',
+  cards: 'rb_cards',
+  prints: 'rb_prints',
+  key: 'oracle_id',
+  name: 'o.name',
+  shown: 'ASC',
+}
 
 export interface RiftboundFilters {
   domains?: string[] // la carte a tous ces domaines
@@ -35,22 +44,6 @@ const DOMAINS = new Set(['Fury', 'Calm', 'Mind', 'Body', 'Chaos', 'Order'])
 // texte libre → requête FTS5 sûre (« kai sa » trouve Kai'Sa ; cf. search/common)
 function rbFtsQuery(text: string, field: 'name' | 'effect'): string | null {
   return ftsMatch(text, field === 'effect' ? '{text tags}' : 'name')
-}
-
-function numeric(column: string, f: NumericFilter | undefined, out: string[], params: unknown[]) {
-  if (f && NUMERIC_OPS.has(f.op) && Number.isFinite(f.value)) {
-    out.push(`${column} ${f.op} ?`)
-    params.push(f.value)
-  }
-}
-
-const TABLES: PrintingTables = {
-  game: 'riftbound',
-  cards: 'rb_cards',
-  prints: 'rb_prints',
-  key: 'oracle_id',
-  name: 'o.name',
-  shown: 'ASC',
 }
 
 function buildQuery(p: SearchParams) {
@@ -79,8 +72,8 @@ function buildQuery(p: SearchParams) {
     conditions.push(`o.supertype = ?`)
     params.push(f.supertype)
   }
-  numeric('o.energy', f.energy, conditions, params)
-  numeric('o.might', f.might, conditions, params)
+  numericFilter('o.energy', f.energy, conditions, params)
+  numericFilter('o.might', f.might, conditions, params)
   const printConds: string[] = []
   const printParams: unknown[] = []
   if (common.set) {

@@ -1,9 +1,9 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { mtgDeckEngine } from '~/services/deck/mtg'
 import {
-  NUMERIC_OPS,
   countPrintings,
   ftsMatch,
+  numericFilter,
   printingQuery,
   searchPrintings,
   type PrintingTables,
@@ -17,6 +17,15 @@ import type { CardSearchEngine, NumericFilter, SearchOptions, SearchParams } fro
 // ou texte de règles), filtres sur couleurs, types, valeur de mana ;
 // filtres communs : extension, rareté, légale dans un format ; tri.
 // ============================================================
+
+const TABLES: PrintingTables = {
+  game: 'mtg',
+  cards: 'mtg_oracle',
+  prints: 'mtg_prints',
+  key: 'oracle_id',
+  name: 'o.name',
+  shown: 'DESC',
+}
 
 export interface MtgFilters {
   colors?: string[] // lettres WUBRG : la carte a toutes ces couleurs
@@ -44,15 +53,6 @@ export function ftsQuery(text: string, column: 'name' | 'oracle_text'): string |
   return ftsMatch(text, column)
 }
 
-const TABLES: PrintingTables = {
-  game: 'mtg',
-  cards: 'mtg_oracle',
-  prints: 'mtg_prints',
-  key: 'oracle_id',
-  name: 'o.name',
-  shown: 'DESC',
-}
-
 function buildQuery(p: SearchParams) {
   const f = (p.filters ?? {}) as MtgFilters
   const common = p.common ?? {}
@@ -75,10 +75,7 @@ function buildQuery(p: SearchParams) {
     conditions.push(`(${f.types.map(() => `o.type_line LIKE ?`).join(' OR ')})`)
     params.push(...f.types.map((t) => `%${t}%`))
   }
-  if (f.cmc && NUMERIC_OPS.has(f.cmc.op) && Number.isFinite(f.cmc.value)) {
-    conditions.push(`o.cmc ${f.cmc.op} ?`)
-    params.push(f.cmc.value)
-  }
+  numericFilter('o.cmc', f.cmc, conditions, params)
   // impressions qui correspondent aux filtres d'extension / de rareté
   const printConds: string[] = []
   const printParams: unknown[] = []
