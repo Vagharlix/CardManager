@@ -8,7 +8,7 @@ The typecheck only sees `app/`. The unit tests' helpers, the end-to-end specs, t
 
 ## Decision
 
-ESLint at the repository root (`eslint.config.mjs`, `pnpm --ignore-workspace lint`, run in the `checks` job) with three rules: undeclared names (`no-undef`, JavaScript only: vue-tsc covers TypeScript, Nuxt auto-imports included), unused bindings, and redeclarations. The unused-binding rule follows the typecheck's exceptions (`_` prefix, siblings of a rest element). No style rules.
+ESLint at the repository root (`eslint.config.mjs`, `pnpm lint`, run in the `checks` job) with three rules: undeclared names (`no-undef`, JavaScript only: vue-tsc covers TypeScript, Nuxt auto-imports included), unused bindings, and redeclarations. The unused-binding rule follows the typecheck's exceptions (`_` prefix, siblings of a rest element). No style rules.
 
 ## Options rejected
 

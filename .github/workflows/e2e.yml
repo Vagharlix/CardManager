@@ -75,18 +75,12 @@ jobs:
           cache: pnpm
           cache-dependency-path: |
             pnpm-lock.yaml
-            app/pnpm-lock.yaml
             e2e/package-lock.json
 
       # ── Dépendances JS ──
-      # racine : fournit le CLI @tauri-apps/cli (commande `tauri`) + concurrently/wait-on.
-      - name: Install root deps
-        run: pnpm install --ignore-workspace --frozen-lockfile
-
-      # app/ : le front Nuxt. --ignore-workspace comme en local.
-      - name: Install app deps
-        working-directory: app
-        run: pnpm install --ignore-workspace --frozen-lockfile
+      # un seul workspace : la racine (CLI @tauri-apps/cli, concurrently/wait-on) et app/ (le front Nuxt)
+      - name: Install JS deps
+        run: pnpm install --frozen-lockfile
 
       # e2e/ : le runner WebdriverIO.
       # sans scripts d'installation : ils ne font que télécharger les pilotes
@@ -98,7 +92,7 @@ jobs:
 
       # ── Lancement des tests ──
       # On NE build PAS séparément : onPrepare (wdio.conf.ts) fait déjà
-      # `pnpm --ignore-workspace generate` (dans app/) puis `pnpm tauri build
+      # `pnpm generate` (dans app/) puis `pnpm tauri build
       # --no-bundle` en VITE_TEST_MODE=true, et copie la fixture
       # cards-ygo.test.db dans ~/.config/com.card-manager.app/. On exécute
       # juste la suite sous xvfb-run pour fournir un display virtuel.

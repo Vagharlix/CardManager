@@ -1,5 +1,5 @@
 # Mises à jour des dépendances : une fois par mois, mineures et correctifs
-# regroupés en une PR par dossier ; une version majeure arrive seule.
+# regroupés en une PR par workspace ; une version majeure arrive seule.
 # Exclues (à monter à la main, ensemble) : Tauri et ses plugins (le CLI refuse
 # un écart entre la crate et le paquet npm d'un même plugin, et dialog / fs
 # restent sur Tauri 2.11), sqlx (même version que celle de tauri-plugin-sql).
@@ -13,20 +13,9 @@ updates:
       actions:
         patterns: ['*']
 
-  # racine : le CLI Tauri (exclu) et ESLint
+  # workspace pnpm : la racine (CLI Tauri, ESLint) et app/, un seul lockfile
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 3
-    ignore:
-      - dependency-name: '@tauri-apps/*'
-    groups:
-      root-minor:
-        update-types: [minor, patch]
-
-  - package-ecosystem: npm
-    directory: /app
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
@@ -39,7 +28,7 @@ updates:
       - dependency-name: '@nuxt/fonts'
         update-types: ['version-update:semver-major']
     groups:
-      app-minor:
+      workspace-minor:
         update-types: [minor, patch]
 
   - package-ecosystem: npm
