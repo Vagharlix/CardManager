@@ -1,16 +1,23 @@
 import { invoke } from '@tauri-apps/api/core'
 import { useDatabase } from '~/composables/useDatabase'
-import {
-  syncProgress,
-  syncStatus,
-  syncError,
-  isSyncing,
-} from '~/services/cardDataProgress'
+import { syncError, isSyncing } from '~/services/cardDataProgress'
 import type { CardDataReport } from '~/services/game/modules'
 import { writePrices } from '~/services/prices'
 import type { PriceWrite } from '~/services/priceRows'
 import { getGameEditions } from '~/services/settings'
 import { hashString } from '~/utils/hash'
+import {
+  deleteIds,
+  insertRows,
+  meta,
+  pushImageUrls,
+  recentEnough,
+  setMeta,
+  setProgress,
+  sleep,
+  withRetries as retried,
+  type CardDb,
+} from '~/services/cardSource'
 import {
   ASIA_EDITION,
   ASIA_PREFIX,
@@ -87,7 +94,6 @@ const CARD_FIELDS = `id localId name category hp types stage regulationMark illu
   resistances { type value }
   retreat`
 
-type CardDb = import('@tauri-apps/plugin-sql').default
 type Scope = 'intl' | 'asia'
 
 // ce qu'il faut lire chez TCGdex (injecté dans les tests) ; names et
@@ -109,47 +115,8 @@ interface PokemonStats {
   catalog: boolean
 }
 
-function setProgress(value: number, status: string) {
-  syncProgress.value = value
-  syncStatus.value = status
-}
-
-async function meta(db: CardDb, key: string): Promise<string | null> {
-  const rows = await db.select<{ value: string }[]>(`SELECT value FROM sync_meta WHERE key = ?`, [
-    key,
-  ])
-  return rows[0]?.value ?? null
-}
-
-async function setMeta(db: CardDb, entries: [string, string][]): Promise<void> {
-  for (const [key, value] of entries)
-    await db.execute(`INSERT OR REPLACE INTO sync_meta (key, value) VALUES (?, ?)`, [key, value])
-}
-
 export async function localPokemonVersion(): Promise<string | null> {
   return meta((await useDatabase()).cards('pokemon'), 'db_version')
-}
-
-async function insertRows(db: CardDb, table: string, columns: string[], rows: unknown[][]) {
-  const one = `(${columns.map(() => '?').join(', ')})`
-  const per = Math.max(1, Math.floor(900 / columns.length))
-  for (let i = 0; i < rows.length; i += per) {
-    const part = rows.slice(i, i + per)
-    await db.execute(
-      `INSERT OR REPLACE INTO ${table} (${columns.join(', ')}) VALUES ${part.map(() => one).join(', ')}`,
-      part.flat()
-    )
-  }
-}
-
-async function deleteIds(db: CardDb, table: string, column: string, ids: string[]) {
-  for (let i = 0; i < ids.length; i += 500) {
-    const part = ids.slice(i, i + 500)
-    await db.execute(
-      `DELETE FROM ${table} WHERE ${column} IN (${part.map(() => '?').join(', ')})`,
-      part
-    )
-  }
 }
 
 // signature des extensions (hors TCG Pocket) : change quand une extension
@@ -167,12 +134,6 @@ function setsSignature(sets: TcgdexSet[]): string {
 
 function asianSignature(catalogs: { lang: string; sets: TcgdexSet[] }[]): string {
   return hashString(JSON.stringify(catalogs.map((c) => [c.lang, setsSignature(c.sets)])))
-}
-
-function recentEnough(at: string | null, now: number, ms: number): boolean {
-  if (!at) return false
-  const t = Date.parse(at)
-  return Number.isFinite(t) && now - t < ms
 }
 
 // lignes d'un catalogue : impressions asiatiques (« asia-… ») ou les autres
@@ -407,36 +368,11 @@ export async function updatePokemon(
 
 // ── images : indices envoyés à Rust ─────────────────────────
 
-async function pushImageSources(db: CardDb, always: boolean): Promise<void> {
-  const rows = await db.select<{ id: string; image_url: string }[]>(
-    `SELECT id, image_url FROM cards WHERE image_url IS NOT NULL`
-  )
-  if (!always) {
-    const known = await invoke<number>('image_sources_count', { game: 'pokemon' }).catch(() => -1)
-    if (known === rows.length) return
-  }
-  await invoke('image_sources_set', {
-    game: 'pokemon',
-    sources: Object.fromEntries(rows.map((r) => [r.id, r.image_url])),
-  })
-}
-
 // ── source réelle (TCGdex, via les commandes Rust) ──────────
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const retryable = (e: unknown) =>
   /\b(429|50[0234])\b|timed? ?out|connection|no available server/i.test(String(e))
-
-async function withRetries<T>(run: () => Promise<T>): Promise<T> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await run()
-    } catch (e) {
-      if (attempt >= RETRIES || !retryable(e)) throw e
-      await sleep(2000 * 2 ** attempt)
-    }
-  }
-}
+const withRetries = <T>(run: () => Promise<T>) => retried(run, RETRIES, retryable)
 
 interface GraphQlAnswer<T> {
   data?: T | null
@@ -558,14 +494,14 @@ export async function syncPokemon(
     !asiaPending &&
     recentEnough(await meta(db, 'checked_at'), Date.now(), AUTO_HOURS * HOUR_MS)
   ) {
-    await pushImageSources(db, false).catch(() => {})
+    await pushImageUrls(db, 'pokemon', false).catch(() => {})
     return null
   }
   isSyncing.value = true
   syncError.value = null
   try {
     const stats = await updatePokemon(db, source, { force: options.force, asia })
-    await pushImageSources(db, stats.changed > 0 || stats.removed > 0 || !!options.force)
+    await pushImageUrls(db, 'pokemon', stats.changed > 0 || stats.removed > 0 || !!options.force)
     setProgress(
       100,
       stats.changed || stats.removed ? `${stats.changed.toLocaleString('en')} card(s) updated` : 'Up to date'
@@ -648,7 +584,7 @@ export async function seedPokemon(
     stats.changed += more.changed
     stats.unchanged += more.unchanged
   }
-  await pushImageSources(db, true).catch(() => {})
+  await pushImageUrls(db, 'pokemon', true).catch(() => {})
   return stats
 }
 

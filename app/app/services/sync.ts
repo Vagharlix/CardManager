@@ -2,13 +2,8 @@ import { useDatabase } from '~/composables/useDatabase'
 import { hashString } from '~/utils/hash'
 import { markPricesRefreshed, writePrices } from '~/services/prices'
 import { priceNumber, type PriceWrite } from '~/services/priceRows'
-type CardDb = import('@tauri-apps/plugin-sql').default
-import {
-  syncProgress,
-  syncStatus,
-  syncError,
-  isSyncing,
-} from '~/services/cardDataProgress'
+import { setProgress, type CardDb } from '~/services/cardSource'
+import { syncError, isSyncing } from '~/services/cardDataProgress'
 
 // ============================================================
 // YGO SYNC SERVICE
@@ -75,11 +70,6 @@ interface SyncMetaRow {
   value: string
 }
 
-
-function setProgress(value: number, status: string) {
-  syncProgress.value = value
-  syncStatus.value = status
-}
 
 async function fetchRemoteVersion(): Promise<string> {
   const res = await fetch(`${BASE_URL}/checkDBVer.php`)

@@ -49,6 +49,7 @@ CardManager/                  # repository Vagharlix/CardManager (formerly card-
 │       │   ├── card/ search/ deck/ scan/   # one file per game per layer, plus the shared layer (meta.ts, common.ts, types.ts…)
 │       │   ├── mtgData/ riftboundData/ lorcanaData/ pokemonData/   # import.ts (pure) + sync.ts per source; sync.ts at the root = Yu-Gi-Oh!
 │       │   ├── cardData.ts, cardDataQueue.ts, cardDataProgress.ts  # card database updates (router, queue, progress)
+│       │   ├── cardSource.ts       # helpers every source's sync.ts uses: sync_meta, batched INSERT/DELETE, retries on 429/50x, card_data_get, image URLs sent to Rust
 │       │   ├── prices.ts, priceRows.ts, rulings.ts                 # prices, rows written by sources (leaf module), rulings
 │       │   ├── collection.ts, containers.ts, deckLink.ts, settings.ts, backup.ts, appInfo.ts
 │       │   ├── share/        # codec.ts (CMSHARE), frames.ts (animated QR), index.ts

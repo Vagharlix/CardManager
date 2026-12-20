@@ -1,12 +1,18 @@
-import { invoke } from '@tauri-apps/api/core'
 import { useDatabase } from '~/composables/useDatabase'
-import {
-  syncProgress,
-  syncStatus,
-  syncError,
-  isSyncing,
-} from '~/services/cardDataProgress'
+import { syncError, isSyncing } from '~/services/cardDataProgress'
 import type { CardDataReport } from '~/services/game/modules'
+import {
+  deleteIds,
+  getJson as getSourceJson,
+  insertRows,
+  meta,
+  pushImageUrls,
+  recentEnough,
+  setMeta,
+  setProgress,
+  sleep,
+  type CardDb,
+} from '~/services/cardSource'
 import {
   CARD_COLS,
   ORACLE_COLS,
@@ -59,10 +65,10 @@ const RULINGS_DAYS = 7
 const PAGE_DELAY_MS = 300
 // réponse 429 (trop de requêtes) : nouvel essai après 2, 4, 8, 16 s
 const RETRIES = 4
+const getJson = <T>(path: string) => getSourceJson<T>(`${API}${path}`, RETRIES)
 const HOUR_MS = 3_600_000
 const DAY_MS = 24 * HOUR_MS
 
-type CardDb = import('@tauri-apps/plugin-sql').default
 
 // ce qu'il faut lire chez RiftHunt (injecté dans les tests)
 interface RiftboundSource {
@@ -82,52 +88,8 @@ interface RiftboundStats {
   catalog: boolean // le catalogue a été relu (sinon : bannissements seuls)
 }
 
-function setProgress(value: number, status: string) {
-  syncProgress.value = value
-  syncStatus.value = status
-}
-
-async function meta(db: CardDb, key: string): Promise<string | null> {
-  const rows = await db.select<{ value: string }[]>(`SELECT value FROM sync_meta WHERE key = ?`, [
-    key,
-  ])
-  return rows[0]?.value ?? null
-}
-
-async function setMeta(db: CardDb, entries: [string, string][]): Promise<void> {
-  for (const [key, value] of entries)
-    await db.execute(`INSERT OR REPLACE INTO sync_meta (key, value) VALUES (?, ?)`, [key, value])
-}
-
 export async function localRiftboundVersion(): Promise<string | null> {
   return meta((await useDatabase()).cards('riftbound'), 'db_version')
-}
-
-async function insertRows(
-  db: CardDb,
-  table: string,
-  columns: string[],
-  rows: unknown[][],
-  chunk = 300
-): Promise<void> {
-  const one = `(${columns.map(() => '?').join(', ')})`
-  for (let i = 0; i < rows.length; i += chunk) {
-    const part = rows.slice(i, i + chunk)
-    await db.execute(
-      `INSERT OR REPLACE INTO ${table} (${columns.join(', ')}) VALUES ${part.map(() => one).join(', ')}`,
-      part.flat()
-    )
-  }
-}
-
-async function deleteIds(db: CardDb, table: string, column: string, ids: string[]): Promise<void> {
-  for (let i = 0; i < ids.length; i += 500) {
-    const part = ids.slice(i, i + 500)
-    await db.execute(
-      `DELETE FROM ${table} WHERE ${column} IN (${part.map(() => '?').join(', ')})`,
-      part
-    )
-  }
 }
 
 // signature de la liste des extensions : change quand une extension sort
@@ -140,12 +102,6 @@ function setsSignature(sets: RiftHuntSet[]): string {
         .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
     )
   )
-}
-
-function recentEnough(at: string | null, now: number, ms: number): boolean {
-  if (!at) return false
-  const t = Date.parse(at)
-  return Number.isFinite(t) && now - t < ms
 }
 
 // écrit le catalogue (seulement ce qui a changé) ; force = tout réécrire
@@ -194,19 +150,21 @@ export async function writeRiftbound(
     if (goneOracles.length) await deleteIds(db, 'rb_cards', 'oracle_id', goneOracles)
     if (changed.length) {
       setProgress(70, `Writing ${changed.length.toLocaleString('en')} card(s)…`)
-      await insertRows(db, 'cards', CARD_COLS, changed.map(({ p }) => cardColumns(p)))
-      await insertRows(db, 'rb_prints', PRINT_COLS, changed.map(({ p }) => printColumns(p)))
+      await insertRows(db, 'cards', CARD_COLS, changed.map(({ p }) => cardColumns(p)), 300)
+      await insertRows(db, 'rb_prints', PRINT_COLS, changed.map(({ p }) => printColumns(p)), 300)
       await insertRows(
         db,
         'card_meta',
         ['card_id', 'root', 'type'],
-        changed.map(({ p }) => [p.id, p.oracle_id, p.meta_type])
+        changed.map(({ p }) => [p.id, p.oracle_id, p.meta_type]),
+        300
       )
       await insertRows(
         db,
         'card_hashes',
         ['card_id', 'hash'],
-        changed.map(({ p, hash }) => [p.id, hash])
+        changed.map(({ p, hash }) => [p.id, hash]),
+        300
       )
     }
     if (rewrite.length) {
@@ -214,7 +172,8 @@ export async function writeRiftbound(
         db,
         'rb_cards',
         ORACLE_COLS,
-        rewrite.map((o) => oracleColumns(data.oracles.get(o)!, data.defaults.get(o)!))
+        rewrite.map((o) => oracleColumns(data.oracles.get(o)!, data.defaults.get(o)!)),
+        300
       )
     }
     // statuts : petite table, réécrite entièrement
@@ -223,7 +182,8 @@ export async function writeRiftbound(
       db,
       'rb_legality',
       ['oracle_id', 'format', 'status', 'since'],
-      data.legality.map((l) => [l.oracle_id, l.format, l.status, l.since])
+      data.legality.map((l) => [l.oracle_id, l.format, l.status, l.since]),
+      300
     )
     if (touched.size) {
       setProgress(90, 'Building the search index…')
@@ -270,7 +230,8 @@ async function writeBans(db: CardDb, rows: LegalityRow[], now = new Date()): Pro
         db,
         'rb_legality',
         ['oracle_id', 'format', 'status', 'since'],
-        rows.map((l) => [l.oracle_id, l.format, l.status, l.since])
+        rows.map((l) => [l.oracle_id, l.format, l.status, l.since]),
+        300
       )
     }
     await setMeta(db, [['checked_at', now.toISOString()]])
@@ -396,34 +357,8 @@ export async function refreshRiftboundPrices(): Promise<number> {
 
 // ── images : indices envoyés à Rust ─────────────────────────
 
-async function pushImageSources(db: CardDb, always: boolean): Promise<void> {
-  const rows = await db.select<{ id: string; image_url: string }[]>(
-    `SELECT id, image_url FROM cards WHERE image_url IS NOT NULL`
-  )
-  if (!always) {
-    const known = await invoke<number>('image_sources_count', { game: 'riftbound' }).catch(() => -1)
-    if (known === rows.length) return
-  }
-  await invoke('image_sources_set', {
-    game: 'riftbound',
-    sources: Object.fromEntries(rows.map((r) => [r.id, r.image_url])),
-  })
-}
-
 // ── source réelle (RiftHunt, via la commande Rust card_data_get) ─────
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
-
-async function getJson<T>(path: string): Promise<T> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return JSON.parse(await invoke<string>('card_data_get', { url: `${API}${path}` })) as T
-    } catch (e) {
-      if (attempt >= RETRIES || !/\b(429|50[234])\b/.test(String(e))) throw e
-      await sleep(2000 * 2 ** attempt)
-    }
-  }
-}
 
 interface SearchPage {
   data?: RiftHuntCard[]
@@ -508,7 +443,7 @@ export async function syncRiftbound(
     local &&
     recentEnough(await meta(db, 'checked_at'), Date.now(), AUTO_HOURS * HOUR_MS)
   ) {
-    await pushImageSources(db, false).catch(() => {})
+    await pushImageUrls(db, 'riftbound', false).catch(() => {})
     return null
   }
 
@@ -516,7 +451,7 @@ export async function syncRiftbound(
   syncError.value = null
   try {
     const stats = await updateRiftbound(db, source, { force: options.force })
-    await pushImageSources(db, stats.changed > 0 || !!options.force)
+    await pushImageUrls(db, 'riftbound', stats.changed > 0 || !!options.force)
     setProgress(
       100,
       stats.changed || stats.removed
@@ -542,6 +477,6 @@ export async function seedRiftbound(
   const stats = await writeRiftbound(db, mapRiftbound(bulk, objects), {
     setsSig: setsSignature(bulk.sets),
   })
-  await pushImageSources(db, true).catch(() => {})
+  await pushImageUrls(db, 'riftbound', true).catch(() => {})
   return stats
 }
