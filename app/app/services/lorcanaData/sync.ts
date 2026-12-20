@@ -5,10 +5,13 @@ import type { CardDataReport } from '~/services/game/modules'
 import { markPricesRefreshed, writePrices } from '~/services/prices'
 import { hashString } from '~/utils/hash'
 import {
+  CARD_COLS,
   deleteIds,
+  fullUpdateMeta,
   getJson as getSourceJson,
   insertRows,
   meta,
+  printChanges,
   recentEnough,
   setMeta,
   setProgress,
@@ -17,7 +20,6 @@ import {
 } from '~/services/cardSource'
 import { supportsAvif } from '~/utils/avif'
 import {
-  CARD_COLS,
   CARD_ROW_COLS,
   PRINT_COLS,
   cardColumns,
@@ -90,28 +92,20 @@ export async function writeLorcana(
   opts: { force?: boolean; setsSig?: string; now?: Date } = {}
 ): Promise<Omit<LorcanaStats, 'catalog'>> {
   const at = (opts.now ?? new Date()).toISOString()
-  const known = new Map(
-    (await db.select<{ card_id: string; hash: string }[]>(`SELECT card_id, hash FROM card_hashes`)).map(
-      (r) => [r.card_id, r.hash]
-    )
+  const { changed, removed, touched, gone, rewrite, stats } = await printChanges(
+    db,
+    `SELECT card_id AS id, root FROM lor_prints`,
+    data.prints,
+    {
+      rootOf: (p) => p.root,
+      hashOf: (p) => {
+        const c = data.cards.get(p.root)
+        return printHash(p, c, c?.defaultPrint === p.id)
+      },
+      hasRoot: (r) => data.cards.has(r),
+      force: opts.force,
+    }
   )
-  const existing = await db.select<{ id: string; root: string }[]>(
-    `SELECT card_id AS id, root FROM lor_prints`
-  )
-  const rootOfExisting = new Map(existing.map((r) => [r.id, r.root]))
-  const incoming = new Set(data.prints.map((p) => p.id))
-  const changed = data.prints
-    .map((p) => {
-      const c = data.cards.get(p.root)
-      return { p, hash: printHash(p, c, c?.defaultPrint === p.id) }
-    })
-    .filter(({ p, hash }) => opts.force || known.get(p.id) !== hash)
-  const removed = existing.map((r) => r.id).filter((id) => !incoming.has(id))
-
-  const touched = new Set(changed.map((c) => c.p.root))
-  for (const id of removed) touched.add(rootOfExisting.get(id)!)
-  const goneRoots = [...touched].filter((r) => !data.cards.has(r))
-  const rewrite = [...touched].filter((r) => data.cards.has(r))
 
   await db.execute('BEGIN TRANSACTION')
   try {
@@ -121,7 +115,7 @@ export async function writeLorcana(
         await deleteIds(db, t, 'card_id', removed)
       await deleteIds(db, 'cards', 'id', removed)
     }
-    if (goneRoots.length) await deleteIds(db, 'lor_cards', 'root', goneRoots)
+    if (gone.length) await deleteIds(db, 'lor_cards', 'root', gone)
     if (changed.length) {
       setProgress(70, `Writing ${changed.length.toLocaleString('en')} card(s)…`)
       await insertRows(
@@ -166,24 +160,13 @@ export async function writeLorcana(
       setProgress(90, 'Building the search index…')
       await db.execute(`INSERT INTO lor_cards_fts(lor_cards_fts) VALUES ('rebuild')`)
     }
-    const entries: [string, string][] = [
-      ['db_version', at],
-      ['synced_at', at],
-      ['checked_at', at],
-      ['full_at', at],
-    ]
-    if (opts.setsSig) entries.push(['sets_sig', opts.setsSig])
-    await setMeta(db, entries)
+    await setMeta(db, fullUpdateMeta(at, at, opts.setsSig))
     await db.execute('COMMIT')
   } catch (err) {
     await db.execute('ROLLBACK').catch(() => {})
     throw err
   }
-  return {
-    changed: changed.length,
-    removed: removed.length,
-    unchanged: data.prints.length - changed.length,
-  }
+  return stats
 }
 
 // mise à jour complète ou vérification seule, selon la source (testé sans réseau)

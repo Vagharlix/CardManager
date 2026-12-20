@@ -1,3 +1,4 @@
+import { columns } from '~/services/cardSource'
 import { byCodeUnit } from '~/utils/sort'
 import { hashString } from '~/utils/hash'
 import { priceNumber, type PriceWrite } from '~/services/priceRows'
@@ -253,6 +254,22 @@ function cardRow(c: TcgdexCard): CardRow {
   }
 }
 
+// champs d'une impression lus de la même façon dans les deux catalogues
+function printFields(c: TcgdexCard, set: TcgdexSet) {
+  return {
+    localId: String(c.localId),
+    rarity: c.rarity && c.rarity !== 'None' ? c.rarity : null,
+    regulationMark: c.regulationMark && c.regulationMark !== 'None' ? c.regulationMark.toUpperCase() : null,
+    illustrator: c.illustrator ?? null,
+    releasedAt: set.releaseDate?.slice(0, 10) ?? null,
+    variants: Object.entries(c.variants ?? {})
+      .filter(([, on]) => on)
+      .map(([k]) => k)
+      .join(','),
+    imageHint: imageHint(c.image),
+  }
+}
+
 const isPromo = (p: PrintRow) => /promo/i.test(p.rarity ?? '') || /p$/.test(p.setId)
 
 // impression par défaut : avec image, pas promo, rareté ordinaire, la plus
@@ -299,17 +316,8 @@ export function mapPokemon(
       setCode: null,
       setId: c.set.id,
       setName: c.set.name ?? set.name,
-      localId: String(c.localId),
       setOfficial: c.set.cardCount?.official ?? set.cardCount?.official ?? null,
-      rarity: c.rarity && c.rarity !== 'None' ? c.rarity : null,
-      regulationMark: c.regulationMark && c.regulationMark !== 'None' ? c.regulationMark.toUpperCase() : null,
-      illustrator: c.illustrator ?? null,
-      releasedAt: set.releaseDate?.slice(0, 10) ?? null,
-      variants: Object.entries(c.variants ?? {})
-        .filter(([, on]) => on)
-        .map(([k]) => k)
-        .join(','),
-      imageHint: imageHint(c.image),
+      ...printFields(c, set),
     }
     prints.push(p)
     const known = logical.get(row.root)
@@ -381,17 +389,8 @@ export function mapPokemonAsia(catalogs: AsianCatalog[]): PokemonData {
         setCode: c.set.id,
         setId: asiaId(c.set.id),
         setName: set.name ?? c.set.name,
-        localId: String(c.localId),
         setOfficial: set.cardCount?.official ?? c.set.cardCount?.official ?? null,
-        rarity: c.rarity && c.rarity !== 'None' ? c.rarity : null,
-        regulationMark: c.regulationMark && c.regulationMark !== 'None' ? c.regulationMark.toUpperCase() : null,
-        illustrator: c.illustrator ?? null,
-        releasedAt: set.releaseDate?.slice(0, 10) ?? null,
-        variants: Object.entries(c.variants ?? {})
-          .filter(([, on]) => on)
-          .map(([k]) => k)
-          .join(','),
-        imageHint: imageHint(c.image),
+        ...printFields(c, set),
       }
       prints.set(id, p)
       const best = logical.get(row.root)
@@ -460,44 +459,15 @@ export function pokemonPriceRows(cardId: string, pricing: TcgdexPricing | null |
   return rows
 }
 
-export const CARD_COLS = ['id', 'name', 'image_url', 'image_url_small', 'image_url_cropped', 'legal_text']
-export const PRINT_COLS = [
-  'card_id',
-  'root',
-  'lang',
-  'tcgdex_id',
-  'set_code',
-  'set_id',
-  'set_name',
-  'local_id',
-  'set_official',
-  'rarity',
-  'regulation_mark',
-  'illustrator',
-  'released_at',
-  'variants',
-  'image_hint',
-]
-export const CARD_ROW_COLS = [
-  'root',
-  'name',
-  'default_print',
-  'category',
-  'stage',
-  'trainer_type',
-  'energy_type',
-  'suffix',
-  'hp',
-  'types',
-  'retreat',
-  'evolve_from',
-  'weaknesses',
-  'resistances',
-  'text',
-  'ace_spec',
-  'radiant',
-  'deck_limit',
-]
+export const PRINT_COLS = columns(`
+  card_id, root, lang, tcgdex_id, set_code, set_id, set_name, local_id, set_official,
+  rarity, regulation_mark, illustrator, released_at, variants, image_hint
+`)
+export const CARD_ROW_COLS = columns(`
+  root, name, default_print, category, stage, trainer_type, energy_type, suffix, hp,
+  types, retreat, evolve_from, weaknesses, resistances, text, ace_spec, radiant,
+  deck_limit
+`)
 
 export function cardColumns(p: PrintRow, c: CardRow | undefined): unknown[] {
   return [p.id, c?.name ?? p.id, p.imageHint, null, null, c?.text ?? null]

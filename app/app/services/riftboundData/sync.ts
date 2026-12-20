@@ -2,10 +2,13 @@ import { useDatabase } from '~/composables/useDatabase'
 import { syncError, isSyncing } from '~/services/cardDataProgress'
 import type { CardDataReport } from '~/services/game/modules'
 import {
+  CARD_COLS,
   deleteIds,
+  fullUpdateMeta,
   getJson as getSourceJson,
   insertRows,
   meta,
+  printChanges,
   pushImageUrls,
   recentEnough,
   setMeta,
@@ -14,7 +17,6 @@ import {
   type CardDb,
 } from '~/services/cardSource'
 import {
-  CARD_COLS,
   ORACLE_COLS,
   PRINT_COLS,
   banRows,
@@ -111,32 +113,18 @@ export async function writeRiftbound(
   opts: { force?: boolean; setsSig?: string; now?: Date } = {}
 ): Promise<Omit<RiftboundStats, 'catalog'>> {
   const at = (opts.now ?? new Date()).toISOString()
-  const known = new Map(
-    (await db.select<{ card_id: string; hash: string }[]>(`SELECT card_id, hash FROM card_hashes`)).map(
-      (r) => [r.card_id, r.hash]
-    )
-  )
   // base remplie sans empreintes (ne devrait pas arriver) : tout réécrire
-  const existing = await db.select<{ id: string; oracle_id: string }[]>(
-    `SELECT card_id AS id, oracle_id FROM rb_prints`
+  const { changed, removed, touched, gone, rewrite, stats } = await printChanges(
+    db,
+    `SELECT card_id AS id, oracle_id AS root FROM rb_prints`,
+    data.prints,
+    {
+      rootOf: (p) => p.oracle_id,
+      hashOf: (p) => printHash(p, data.oracles.get(p.oracle_id), data.defaults.get(p.oracle_id) === p.id),
+      hasRoot: (o) => data.oracles.has(o),
+      force: opts.force,
+    }
   )
-  const oracleOfExisting = new Map(existing.map((r) => [r.id, r.oracle_id]))
-
-  const incoming = new Set(data.prints.map((p) => p.id))
-  const changed = data.prints
-    .map((p) => ({
-      p,
-      hash: printHash(p, data.oracles.get(p.oracle_id), data.defaults.get(p.oracle_id) === p.id),
-    }))
-    .filter(({ p, hash }) => opts.force || known.get(p.id) !== hash)
-  const removed = existing.map((r) => r.id).filter((id) => !incoming.has(id))
-
-  // cartes logiques à réécrire : celles d'une impression nouvelle / modifiée,
-  // et celles dont une impression a disparu (impression par défaut)
-  const touched = new Set(changed.map((c) => c.p.oracle_id))
-  for (const id of removed) touched.add(oracleOfExisting.get(id)!)
-  const goneOracles = [...touched].filter((o) => !data.oracles.has(o))
-  const rewrite = [...touched].filter((o) => data.oracles.has(o))
 
   await db.execute('BEGIN TRANSACTION')
   try {
@@ -147,7 +135,7 @@ export async function writeRiftbound(
       await deleteIds(db, 'card_hashes', 'card_id', removed)
       await deleteIds(db, 'cards', 'id', removed)
     }
-    if (goneOracles.length) await deleteIds(db, 'rb_cards', 'oracle_id', goneOracles)
+    if (gone.length) await deleteIds(db, 'rb_cards', 'oracle_id', gone)
     if (changed.length) {
       setProgress(70, `Writing ${changed.length.toLocaleString('en')} card(s)…`)
       await insertRows(db, 'cards', CARD_COLS, changed.map(({ p }) => cardColumns(p)), 300)
@@ -189,24 +177,13 @@ export async function writeRiftbound(
       setProgress(90, 'Building the search index…')
       await db.execute(`INSERT INTO rb_cards_fts(rb_cards_fts) VALUES ('rebuild')`)
     }
-    const entries: [string, string][] = [
-      ['db_version', data.version],
-      ['synced_at', at],
-      ['checked_at', at],
-      ['full_at', at],
-    ]
-    if (opts.setsSig) entries.push(['sets_sig', opts.setsSig])
-    await setMeta(db, entries)
+    await setMeta(db, fullUpdateMeta(data.version, at, opts.setsSig))
     await db.execute('COMMIT')
   } catch (err) {
     await db.execute('ROLLBACK').catch(() => {})
     throw err
   }
-  return {
-    changed: changed.length,
-    removed: removed.length,
-    unchanged: data.prints.length - changed.length,
-  }
+  return stats
 }
 
 // bannissements seuls (vérification quotidienne) : remplace les statuts

@@ -7,9 +7,12 @@ import type { PriceWrite } from '~/services/priceRows'
 import { getGameEditions } from '~/services/settings'
 import { hashString } from '~/utils/hash'
 import {
+  CARD_COLS,
   deleteIds,
+  fullUpdateMeta,
   insertRows,
   meta,
+  printChanges,
   pushImageUrls,
   recentEnough,
   setMeta,
@@ -21,7 +24,6 @@ import {
 import {
   ASIA_EDITION,
   ASIA_PREFIX,
-  CARD_COLS,
   CARD_ROW_COLS,
   PK_ASIAN_LANGS,
   PK_CATEGORIES,
@@ -151,27 +153,20 @@ export async function writePokemon(
 ): Promise<Omit<PokemonStats, 'catalog'>> {
   const scope = opts.scope ?? 'intl'
   const at = (opts.now ?? new Date()).toISOString()
-  const known = new Map(
-    (await db.select<{ card_id: string; hash: string }[]>(`SELECT card_id, hash FROM card_hashes`)).map(
-      (r) => [r.card_id, r.hash]
-    )
+  const { changed, removed, touched, gone, rewrite, stats } = await printChanges(
+    db,
+    `SELECT card_id AS id, root FROM pk_prints WHERE ${inScope(scope, 'card_id')}`,
+    data.prints,
+    {
+      rootOf: (p) => p.root,
+      hashOf: (p) => {
+        const c = data.cards.get(p.root)
+        return printHash(p, c, c?.defaultPrint === p.id)
+      },
+      hasRoot: (r) => data.cards.has(r),
+      force: opts.force,
+    }
   )
-  const existing = await db.select<{ id: string; root: string }[]>(
-    `SELECT card_id AS id, root FROM pk_prints WHERE ${inScope(scope, 'card_id')}`
-  )
-  const rootOfExisting = new Map(existing.map((r) => [r.id, r.root]))
-  const incoming = new Set(data.prints.map((p) => p.id))
-  const changed = data.prints
-    .map((p) => {
-      const c = data.cards.get(p.root)
-      return { p, hash: printHash(p, c, c?.defaultPrint === p.id) }
-    })
-    .filter(({ p, hash }) => opts.force || known.get(p.id) !== hash)
-  const removed = existing.map((r) => r.id).filter((id) => !incoming.has(id))
-  const touched = new Set(changed.map((c) => c.p.root))
-  for (const id of removed) touched.add(rootOfExisting.get(id)!)
-  const goneRoots = [...touched].filter((r) => !data.cards.has(r))
-  const rewrite = [...touched].filter((r) => data.cards.has(r))
   // noms traduits : réécrits seulement s'ils ont changé
   const namesSig = hashString(JSON.stringify(data.names.map((n) => [n.cardId, n.lang, n.name])))
   const namesKey = `names_sig:${scope}`
@@ -200,7 +195,7 @@ export async function writePokemon(
         await deleteIds(db, t, 'card_id', removed)
       await deleteIds(db, 'cards', 'id', removed)
     }
-    if (goneRoots.length) await deleteIds(db, 'pk_cards', 'root', goneRoots)
+    if (gone.length) await deleteIds(db, 'pk_cards', 'root', gone)
     if (changed.length) {
       setProgress(70, `Writing ${changed.length.toLocaleString('en')} card(s)…`)
       await insertRows(db, 'cards', CARD_COLS, changed.map(({ p }) => cardColumns(p, data.cards.get(p.root))))
@@ -238,12 +233,7 @@ export async function writePokemon(
             ['full_at:asia', at],
             ['checked_at:asia', at],
           ]
-        : [
-            ['db_version', at],
-            ['synced_at', at],
-            ['checked_at', at],
-            ['full_at', at],
-          ]
+        : fullUpdateMeta(at, at)
     if (opts.setsSig) entries.push([scope === 'asia' ? 'sets_sig:asia' : 'sets_sig', opts.setsSig])
     if (namesChanged) entries.push([namesKey, namesSig])
     await setMeta(db, entries)
@@ -252,7 +242,7 @@ export async function writePokemon(
     await db.execute('ROLLBACK').catch(() => {})
     throw err
   }
-  return { changed: changed.length, removed: removed.length, unchanged: data.prints.length - changed.length }
+  return stats
 }
 
 // cartes asiatiques retirées (édition désactivée, aucune possédée)

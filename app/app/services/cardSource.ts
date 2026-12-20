@@ -113,3 +113,62 @@ export async function pushImageUrls(db: CardDb, game: string, always: boolean): 
     sources: Object.fromEntries(rows.map((r) => [r.id, r.image_url])),
   })
 }
+
+// ce qu'une mise à jour doit écrire, d'après les empreintes (card_hashes) :
+// impressions nouvelles ou modifiées (toutes si force), impressions retirées,
+// cartes logiques touchées, à réécrire (rewrite) ou disparues (gone).
+// existingSql liste les impressions locales : SELECT card_id AS id, … AS root
+export async function printChanges<P extends { id: string }>(
+  db: CardDb,
+  existingSql: string,
+  prints: P[],
+  o: {
+    rootOf: (p: P) => string
+    hashOf: (p: P) => string
+    hasRoot: (root: string) => boolean
+    force?: boolean
+  }
+) {
+  const known = new Map(
+    (await db.select<{ card_id: string; hash: string }[]>(`SELECT card_id, hash FROM card_hashes`)).map(
+      (r) => [r.card_id, r.hash]
+    )
+  )
+  const existing = await db.select<{ id: string; root: string }[]>(existingSql)
+  const rootOfExisting = new Map(existing.map((r) => [r.id, r.root]))
+  const incoming = new Set(prints.map((p) => p.id))
+  const changed = prints
+    .map((p) => ({ p, hash: o.hashOf(p) }))
+    .filter(({ p, hash }) => o.force || known.get(p.id) !== hash)
+  const removed = existing.map((r) => r.id).filter((id) => !incoming.has(id))
+  // cartes logiques d'une impression nouvelle / modifiée, et celles dont une
+  // impression a disparu (impression par défaut)
+  const touched = new Set(changed.map(({ p }) => o.rootOf(p)))
+  for (const id of removed) touched.add(rootOfExisting.get(id)!)
+  return {
+    changed,
+    removed,
+    touched,
+    gone: [...touched].filter((r) => !o.hasRoot(r)),
+    rewrite: [...touched].filter((r) => o.hasRoot(r)),
+    stats: { changed: changed.length, removed: removed.length, unchanged: prints.length - changed.length },
+  }
+}
+
+// versions locales après une mise à jour complète réussie
+export function fullUpdateMeta(version: string, at: string, setsSig?: string): [string, string][] {
+  const entries: [string, string][] = [
+    ['db_version', version],
+    ['synced_at', at],
+    ['checked_at', at],
+    ['full_at', at],
+  ]
+  if (setsSig) entries.push(['sets_sig', setsSig])
+  return entries
+}
+
+// liste de colonnes écrite comme en SQL : `card_id, root, lang`
+export const columns = (list: string) => list.split(',').map((c) => c.trim())
+
+// colonnes de la table commune cards, les mêmes pour tous les jeux
+export const CARD_COLS = columns(`id, name, image_url, image_url_small, image_url_cropped, legal_text`)
