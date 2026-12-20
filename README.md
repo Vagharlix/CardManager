@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src-tauri/icons/128x128@2x.png" width="128" alt="Card Manager logo: a fan of three cards on a violet disc">
+  <img src="src-tauri/icons/128x128@2x.png" width="128" alt="CardManager logo: a fan of three cards on a violet disc">
 </p>
 
-<h1 align="center">Card Manager</h1>
+<h1 align="center">CardManager</h1>
 
 <p align="center">
   <b>Your trading card collection on your computer and phone: Yu-Gi-Oh!, Magic: The Gathering, Riftbound, Disney Lorcana and Pokemon.</b><br>
@@ -27,17 +27,17 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/hero.jpg" width="900" alt="Card Manager on desktop: the whole Yu-Gi-Oh! collection with its value, next to the list of binders and boxes">
+  <img src="docs/assets/hero.jpg" width="900" alt="CardManager on desktop: the whole Yu-Gi-Oh! collection with its value, next to the list of binders and boxes">
 </p>
 
 ## Install in 30 seconds
 
 | System | Download from the [latest release](https://github.com/Vagharlix/CardManager/releases/latest) |
 | --- | --- |
-| **Android** | `Card-Manager-vX.Y.Z-android-arm64.apk`, then open it (allow installing unknown apps if your phone asks) |
-| **Windows** | `Card-Manager-vX.Y.Z-windows-x64-setup.exe` |
-| **macOS** (Apple Silicon) | `Card-Manager-vX.Y.Z-macos-arm64.dmg` |
-| **Linux** | `Card-Manager-vX.Y.Z-linux-x86_64` (a single file, for Arch, CachyOS…), or the `.deb`, `.rpm` or `.AppImage` |
+| **Android** | `CardManager-vX.Y.Z-android-arm64.apk`, then open it (allow installing unknown apps if your phone asks) |
+| **Windows** | `CardManager-vX.Y.Z-windows-x64-setup.exe` |
+| **macOS** (Apple Silicon) | `CardManager-vX.Y.Z-macos-arm64.dmg` |
+| **Linux** | `CardManager-vX.Y.Z-linux-x86_64` (a single file, for Arch, CachyOS…), or the `.deb`, `.rpm` or `.AppImage` |
 
 To update, install the new version over the old one: your collection stays.
 
@@ -109,7 +109,7 @@ The same app on Android and on the desktop, with a layout for each screen size, 
 
 ### Sync and backups
 
-- **Sync** your computer and your phone through your own Google Drive, in a hidden app folder only Card Manager can see. Optional.
+- **Sync** your computer and your phone through your own Google Drive, in a hidden app folder only CardManager can see. Optional.
 - **Backups**: save everything to a file and restore it, or export your collection as a CSV file for a spreadsheet.
 
 ### Works offline
@@ -157,20 +157,20 @@ The app is not signed with a paid certificate. Click *More info*, then *Run anyw
 The first time, right-click the app and choose *Open*. If macOS still refuses:
 
 ```bash
-xattr -cr /Applications/card-manager.app
+xattr -cr /Applications/CardManager.app
 ```
 </details>
 
 <details>
 <summary><b>Which Linux file should I use?</b></summary>
 
-- Arch, CachyOS, Manjaro…: the single file `Card-Manager-…-linux-x86_64` (it needs the `webkit2gtk-4.1` package). Make it executable, then run it:
+- Arch, CachyOS, Manjaro…: the single file `CardManager-…-linux-x86_64` (it needs the `webkit2gtk-4.1` package). Make it executable, then run it:
 
   ```bash
-  chmod +x Card-Manager-*-linux-x86_64
+  chmod +x CardManager-*-linux-x86_64
   ```
-- Debian, Ubuntu, Mint…: the `.deb` (`sudo apt install ./Card-Manager-*.deb`).
-- Fedora, openSUSE…: the `.rpm` (`sudo dnf install ./Card-Manager-*.rpm`).
+- Debian, Ubuntu, Mint…: the `.deb` (`sudo apt install ./CardManager-*.deb`).
+- Fedora, openSUSE…: the `.rpm` (`sudo dnf install ./CardManager-*.rpm`).
 - Otherwise: the `.AppImage` (`chmod +x`, then run it).
 
 If the window stays blank, start it with `WEBKIT_DISABLE_DMABUF_RENDERER=1`.
@@ -191,7 +191,7 @@ From free public databases: YGOPRODeck (Yu-Gi-Oh!), Scryfall (Magic), RiftHunt (
 <details>
 <summary><b>What about iPhone?</b></summary>
 
-Not available for now.
+Not planned.
 </details>
 
 ## Report a bug or suggest an idea
@@ -204,11 +204,15 @@ Open an [issue](https://github.com/Vagharlix/CardManager/issues) with a screensh
 
 ## Built with AI
 
-Card Manager was created with the help of AI.
+CardManager was created with the help of AI.
 
 I reviewed every plan and set the direction for how the program works.
 
 The logo is AI-generated. If you are an artist and want to contribute to open source, feel free to make a real logo.
+
+## License
+
+The code is under the [MIT License](LICENSE). Card data, images and trademarks belong to their owners (see below).
 
 ## Credits
 
@@ -220,4 +224,4 @@ The logo is AI-generated. If you are an artist and want to contribute to open so
 
 ---
 
-<sub>For personal use. Card Manager is an unofficial fan project, not affiliated with, sponsored or endorsed by Konami, Wizards of the Coast, Riot Games, Disney, Ravensburger, Nintendo, Creatures, GAME FREAK or The Pokemon Company. Yu-Gi-Oh! is a trademark of Konami. Magic: The Gathering is a trademark of Wizards of the Coast LLC. Riftbound is a trademark of Riot Games. Disney Lorcana is a trademark of Disney and Ravensburger. Pokemon is a trademark of Nintendo, Creatures and GAME FREAK. Card images belong to their owners.</sub>
+<sub>For personal use. CardManager is an unofficial fan project, not affiliated with, sponsored or endorsed by Konami, Wizards of the Coast, Riot Games, Disney, Ravensburger, Nintendo, Creatures, GAME FREAK or The Pokemon Company. Yu-Gi-Oh! is a trademark of Konami. Magic: The Gathering is a trademark of Wizards of the Coast LLC. Riftbound is a trademark of Riot Games. Disney Lorcana is a trademark of Disney and Ravensburger. Pokemon is a trademark of Nintendo, Creatures and GAME FREAK. Card images belong to their owners.</sub>

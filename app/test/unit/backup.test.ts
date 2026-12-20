@@ -89,8 +89,8 @@ describe('export / import', () => {
   })
 
   it('fichier invalide ou d’une version plus récente : refusé', () => {
-    expect(() => backup.parseBackup('pas du json')).toThrow(/not a card-manager backup/)
-    expect(() => backup.parseBackup('{"kind":"autre","tables":{}}')).toThrow(/not a card-manager/)
+    expect(() => backup.parseBackup('pas du json')).toThrow(/not a CardManager backup/)
+    expect(() => backup.parseBackup('{"kind":"autre","tables":{}}')).toThrow(/not a CardManager/)
     const newer = JSON.stringify({
       kind: backup.BACKUP_KIND,
       schema: USER_SCHEMA_VERSION + 1,

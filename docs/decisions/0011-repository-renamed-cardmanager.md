@@ -1,6 +1,6 @@
 # 0011: Repository renamed Vagharlix/CardManager
 
-Status: accepted (3 Dec 2026)
+Status: accepted (3 Dec 2026); the display name part is replaced by [0025](0025-app-named-cardmanager.md)
 
 ## Decision
 

@@ -61,11 +61,11 @@ export function parseBackup(text: string): BackupFile {
   try {
     data = JSON.parse(text)
   } catch {
-    throw new BackupError('INVALID', 'This file is not a card-manager backup')
+    throw new BackupError('INVALID', 'This file is not a CardManager backup')
   }
   const f = data as Partial<BackupFile>
   if (!f || f.kind !== BACKUP_KIND || typeof f.tables !== 'object' || !f.tables)
-    throw new BackupError('INVALID', 'This file is not a card-manager backup')
+    throw new BackupError('INVALID', 'This file is not a CardManager backup')
   if ((f.schema ?? 0) > USER_SCHEMA_VERSION)
     throw new BackupError(
       'NEWER',
