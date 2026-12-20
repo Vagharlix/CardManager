@@ -1,14 +1,20 @@
 import { invoke } from '@tauri-apps/api/core'
 import { useDatabase } from '~/composables/useDatabase'
-import {
-  syncProgress,
-  syncStatus,
-  syncError,
-  isSyncing,
-} from '~/services/cardDataProgress'
+import { syncError, isSyncing } from '~/services/cardDataProgress'
 import type { CardDataReport } from '~/services/game/modules'
 import { markPricesRefreshed, writePrices } from '~/services/prices'
 import { hashString } from '~/utils/hash'
+import {
+  deleteIds,
+  getJson as getSourceJson,
+  insertRows,
+  meta,
+  recentEnough,
+  setMeta,
+  setProgress,
+  sleep,
+  type CardDb,
+} from '~/services/cardSource'
 import { supportsAvif } from '~/utils/avif'
 import {
   CARD_COLS,
@@ -46,10 +52,10 @@ const FULL_DAYS = 7
 // Lorcast : « 50 à 100 ms entre deux requêtes »
 const PAGE_DELAY_MS = 150
 const RETRIES = 4
+const getJson = <T>(path: string) => getSourceJson<T>(`${API}${path}`, RETRIES)
 const HOUR_MS = 3_600_000
 const DAY_MS = 24 * HOUR_MS
 
-type CardDb = import('@tauri-apps/plugin-sql').default
 
 // ce qu'il faut lire chez Lorcast (injecté dans les tests)
 interface LorcanaSource {
@@ -64,53 +70,8 @@ interface LorcanaStats {
   catalog: boolean
 }
 
-function setProgress(value: number, status: string) {
-  syncProgress.value = value
-  syncStatus.value = status
-}
-
-async function meta(db: CardDb, key: string): Promise<string | null> {
-  const rows = await db.select<{ value: string }[]>(`SELECT value FROM sync_meta WHERE key = ?`, [
-    key,
-  ])
-  return rows[0]?.value ?? null
-}
-
-async function setMeta(db: CardDb, entries: [string, string][]): Promise<void> {
-  for (const [key, value] of entries)
-    await db.execute(`INSERT OR REPLACE INTO sync_meta (key, value) VALUES (?, ?)`, [key, value])
-}
-
 export async function localLorcanaVersion(): Promise<string | null> {
   return meta((await useDatabase()).cards('lorcana'), 'db_version')
-}
-
-async function insertRows(
-  db: CardDb,
-  table: string,
-  columns: string[],
-  rows: unknown[][],
-  chunk = 300
-): Promise<void> {
-  const one = `(${columns.map(() => '?').join(', ')})`
-  const per = Math.max(1, Math.min(chunk, Math.floor(900 / columns.length)))
-  for (let i = 0; i < rows.length; i += per) {
-    const part = rows.slice(i, i + per)
-    await db.execute(
-      `INSERT OR REPLACE INTO ${table} (${columns.join(', ')}) VALUES ${part.map(() => one).join(', ')}`,
-      part.flat()
-    )
-  }
-}
-
-async function deleteIds(db: CardDb, table: string, column: string, ids: string[]): Promise<void> {
-  for (let i = 0; i < ids.length; i += 500) {
-    const part = ids.slice(i, i + 500)
-    await db.execute(
-      `DELETE FROM ${table} WHERE ${column} IN (${part.map(() => '?').join(', ')})`,
-      part
-    )
-  }
 }
 
 // signature de la liste des extensions (une nouvelle extension la change)
@@ -120,12 +81,6 @@ function setsSignature(sets: LorcastSet[]): string {
       sets.map((s) => [s.code, s.released_at ?? null]).sort((a, b) => String(a[0]).localeCompare(String(b[0])))
     )
   )
-}
-
-function recentEnough(at: string | null, now: number, ms: number): boolean {
-  if (!at) return false
-  const t = Date.parse(at)
-  return Number.isFinite(t) && now - t < ms
 }
 
 // écrit le catalogue (seulement ce qui a changé) ; force = tout réécrire
@@ -298,18 +253,6 @@ async function pushImageSources(db: CardDb, always: boolean): Promise<void> {
 
 // ── source réelle (Lorcast, via la commande Rust card_data_get) ─────
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
-
-async function getJson<T>(path: string): Promise<T> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return JSON.parse(await invoke<string>('card_data_get', { url: `${API}${path}` })) as T
-    } catch (e) {
-      if (attempt >= RETRIES || !/\b(429|50[234])\b/.test(String(e))) throw e
-      await sleep(2000 * 2 ** attempt)
-    }
-  }
-}
 
 export const lorcastSource: LorcanaSource = {
   async sets() {

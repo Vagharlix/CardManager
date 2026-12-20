@@ -1,12 +1,15 @@
 import { invoke } from '@tauri-apps/api/core'
 import { useDatabase } from '~/composables/useDatabase'
-import {
-  syncProgress,
-  syncStatus,
-  syncError,
-  isSyncing,
-} from '~/services/cardDataProgress'
+import { syncError, isSyncing } from '~/services/cardDataProgress'
 import type { CardDataReport } from '~/services/game/modules'
+import {
+  insertRows,
+  meta,
+  recentEnough as recentWithin,
+  setProgress,
+  sleep,
+  type CardDb,
+} from '~/services/cardSource'
 import { markPricesRefreshed, writePrices, type PriceWrite } from '~/services/prices'
 import {
   SCRYFALL_KEYS,
@@ -59,7 +62,6 @@ const MARGIN_DAYS = 21
 const SEARCH_DELAY_MS = 120
 const DAY_MS = 86_400_000
 
-type CardDb = import('@tauri-apps/plugin-sql').default
 
 interface BulkMeta {
   updated_at: string
@@ -74,37 +76,8 @@ interface Batch {
   done: boolean
 }
 
-function setProgress(value: number, status: string) {
-  syncProgress.value = value
-  syncStatus.value = status
-}
-
-async function meta(db: CardDb, key: string): Promise<string | null> {
-  const rows = await db.select<{ value: string }[]>(`SELECT value FROM sync_meta WHERE key = ?`, [
-    key,
-  ])
-  return rows[0]?.value ?? null
-}
-
 export async function localMtgVersion(): Promise<string | null> {
   return meta((await useDatabase()).cards('mtg'), 'db_version')
-}
-
-async function insertRows(
-  db: CardDb,
-  table: string,
-  columns: string[],
-  rows: unknown[][],
-  chunk: number
-): Promise<void> {
-  const one = `(${columns.map(() => '?').join(', ')})`
-  for (let i = 0; i < rows.length; i += chunk) {
-    const part = rows.slice(i, i + chunk)
-    await db.execute(
-      `INSERT OR REPLACE INTO ${table} (${columns.join(', ')}) VALUES ${part.map(() => one).join(', ')}`,
-      part.flat()
-    )
-  }
 }
 
 const CARD_COLS = ['id', 'name', 'image_url', 'image_url_small', 'image_url_cropped', 'legal_text']
@@ -238,9 +211,7 @@ export async function importMtg(
 
 // date ISO assez récente ? (days jours)
 export function recentEnough(at: string | null, now = Date.now(), days = AUTO_DAYS): boolean {
-  if (!at) return false
-  const t = Date.parse(at)
-  return Number.isFinite(t) && now - t < days * DAY_MS
+  return recentWithin(at, now, days * DAY_MS)
 }
 
 // ── mise à jour incrémentale ────────────────────────────────
@@ -507,7 +478,6 @@ export async function updateMtgIncremental(
 
 // ── sources réelles (Scryfall, via les commandes Rust) ──────
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 interface SearchPage {
   data?: ScryfallCard[]
