@@ -1,6 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "card-manager",
+  "productName": "CardManager",
+  "mainBinaryName": "card-manager",
   "version": "1.1.1",
   "identifier": "com.card-manager.app",
   "build": {
@@ -31,6 +32,14 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "windows": {
+      "wix": {
+        "upgradeCode": "dcb287fe-51b5-5830-b30c-48e0c066c247"
+      },
+      "nsis": {
+        "installerHooks": "./windows/installer-hooks.nsh"
+      }
+    }
   }
 }
