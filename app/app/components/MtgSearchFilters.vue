@@ -49,6 +49,7 @@
 </template>
 
 <script setup lang="ts">
+import { useFilterPanel } from '~/composables/useFilterPanel'
 import { MTG_TYPES, type MtgFilters } from '~/services/search/mtg'
 
 // ============================================================
@@ -59,8 +60,9 @@ import { MTG_TYPES, type MtgFilters } from '~/services/search/mtg'
 const props = defineProps<{ modelValue: MtgFilters }>()
 const emit = defineEmits<{ 'update:modelValue': [value: MtgFilters] }>()
 
-const local = reactive<MtgFilters>({ ...props.modelValue })
-watch(local, () => emit('update:modelValue', { ...local }), { deep: true })
+const { local, toggle, hasActiveFilters, reset } = useFilterPanel(props.modelValue, (v) =>
+  emit('update:modelValue', v)
+)
 
 const COLORS = [
   { id: 'W', label: 'White' },
@@ -84,24 +86,8 @@ function toggleColor(id: string) {
     local.colorless = local.colorless ? undefined : true
     return
   }
-  const list = new Set(local.colors ?? [])
-  if (list.has(id)) list.delete(id)
-  else list.add(id)
-  local.colors = list.size ? [...list] : undefined
+  toggle('colors', id)
 }
 
-function toggleType(t: string) {
-  const list = new Set(local.types ?? [])
-  if (list.has(t)) list.delete(t)
-  else list.add(t)
-  local.types = list.size ? [...list] : undefined
-}
-
-const hasActiveFilters = computed(() =>
-  Object.values(local).some((v) => (Array.isArray(v) ? v.length > 0 : v != null))
-)
-
-function reset() {
-  for (const key of Object.keys(local) as (keyof MtgFilters)[]) delete local[key]
-}
+const toggleType = (t: string) => toggle('types', t)
 </script>

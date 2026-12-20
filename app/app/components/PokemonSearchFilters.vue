@@ -112,6 +112,7 @@
 </template>
 
 <script setup lang="ts">
+import { useFilterPanel } from '~/composables/useFilterPanel'
 import {
   PK_STAGES,
   PK_TRAINER_TYPES,
@@ -129,8 +130,9 @@ import { PK_TYPES } from '~/services/pokemonData/import'
 const props = defineProps<{ modelValue: PokemonFilters }>()
 const emit = defineEmits<{ 'update:modelValue': [value: PokemonFilters] }>()
 
-const local = reactive<PokemonFilters>({ ...props.modelValue })
-watch(local, () => emit('update:modelValue', { ...local }), { deep: true })
+const { local, toggle, hasActiveFilters, reset } = useFilterPanel(props.modelValue, (v) =>
+  emit('update:modelValue', v)
+)
 
 const ANY = '__any__'
 const sections = [
@@ -172,18 +174,5 @@ function toggleCategory(c: string) {
   if (local.category === 'Trainer' || local.category === 'Energy') local.stage = undefined
 }
 
-function toggleType(t: string) {
-  const list = new Set(local.types ?? [])
-  if (list.has(t)) list.delete(t)
-  else list.add(t)
-  local.types = list.size ? [...list] : undefined
-}
-
-const hasActiveFilters = computed(() =>
-  Object.values(local).some((v) => (Array.isArray(v) ? v.length > 0 : v != null))
-)
-
-function reset() {
-  for (const key of Object.keys(local) as (keyof PokemonFilters)[]) delete local[key]
-}
+const toggleType = (t: string) => toggle('types', t)
 </script>

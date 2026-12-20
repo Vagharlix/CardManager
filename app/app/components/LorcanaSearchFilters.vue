@@ -82,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import { useFilterPanel } from '~/composables/useFilterPanel'
 import { lorcanaClassifications, type LorcanaFilters } from '~/services/search/lorcana'
 import { LOR_INKS, LOR_TYPES } from '~/services/lorcanaData/import'
 
@@ -93,8 +94,9 @@ import { LOR_INKS, LOR_TYPES } from '~/services/lorcanaData/import'
 const props = defineProps<{ modelValue: LorcanaFilters }>()
 const emit = defineEmits<{ 'update:modelValue': [value: LorcanaFilters] }>()
 
-const local = reactive<LorcanaFilters>({ ...props.modelValue })
-watch(local, () => emit('update:modelValue', { ...local }), { deep: true })
+const { local, toggle, hasActiveFilters, reset } = useFilterPanel(props.modelValue, (v) =>
+  emit('update:modelValue', v)
+)
 
 const sections = [
   { label: 'Inks', value: 'inks', slot: 'inks' },
@@ -118,24 +120,8 @@ onMounted(async () => {
 })
 
 function toggleInk(ink: string) {
-  const list = new Set(local.inks ?? [])
-  if (list.has(ink)) list.delete(ink)
-  else list.add(ink)
-  local.inks = list.size ? [...list] : undefined
+  toggle('inks', ink)
 }
 
-function toggleType(t: string) {
-  const list = new Set(local.types ?? [])
-  if (list.has(t)) list.delete(t)
-  else list.add(t)
-  local.types = list.size ? [...list] : undefined
-}
-
-const hasActiveFilters = computed(() =>
-  Object.values(local).some((v) => (Array.isArray(v) ? v.length > 0 : v != null))
-)
-
-function reset() {
-  for (const key of Object.keys(local) as (keyof LorcanaFilters)[]) delete local[key]
-}
+const toggleType = (t: string) => toggle('types', t)
 </script>
