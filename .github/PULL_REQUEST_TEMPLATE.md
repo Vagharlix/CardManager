@@ -9,8 +9,8 @@
 
 ## Validation
 <!-- Each check that ran and its exact outcome; relevant checks that did not run, and why. Never tick a check that did not run. -->
-- [ ] Root: `pnpm --ignore-workspace lint`
-- [ ] `app/`: `pnpm --ignore-workspace typecheck`, `knip`, `test:unit`
+- [ ] Root: `pnpm lint`
+- [ ] `app/`: `pnpm typecheck`, `knip`, `test:unit`
 - [ ] `src-tauri/`: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --lib`
 - [ ] E2E: `cd e2e && npm test` (or the targeted spec), or left to the CI
 - [ ] Screenshots of visible changes (light and dark themes, desktop and phone width when both change)

@@ -18,13 +18,12 @@ Requirements:
 - For Android: JDK 17, the Android SDK and NDK.
 
 ```bash
-pnpm install --ignore-workspace                 # root: Tauri CLI
-cd app && pnpm install --ignore-workspace       # front end
-cd .. && pnpm dev                               # desktop app (Nuxt + tauri dev)
+pnpm install                                    # one workspace: root (Tauri CLI) and app/ (front end)
+pnpm dev                                        # desktop app (Nuxt + tauri dev)
 pnpm dev:mobile                                 # Android device over USB
 ```
 
-`--ignore-workspace` is required at the root and in `app/` (otherwise pnpm stops with `packages field missing or empty`). `e2e/` uses npm.
+The root and `app/` form one pnpm workspace (`pnpm-workspace.yaml`, one `pnpm-lock.yaml` at the root). `e2e/` uses npm.
 
 Development databases are separate from the released app's: `*.dev.db` in `~/.config/com.card-manager.app/` on Linux. To start from a blank database, close the app and delete `user.dev.db*` (and `cards-<game>.dev.db*` for a card database). If port 3000 is busy: `lsof -ti:3000 | xargs kill -9`.
 
@@ -33,11 +32,11 @@ Development databases are separate from the released app's: `*.dev.db` in `~/.co
 These are the commands CI runs; [app/test/README.md](app/test/README.md) and [e2e/README.md](e2e/README.md) say what each suite proves.
 
 ```bash
-pnpm --ignore-workspace lint                    # ESLint at the root: undeclared names, unused bindings, redeclarations
-cd app && pnpm --ignore-workspace typecheck     # vue-tsc, 0 errors (unused locals and parameters included)
-cd app && pnpm --ignore-workspace knip          # unused files, exports and dependencies, 0
-cd app && pnpm --ignore-workspace test:unit     # Vitest
-cd app && pnpm --ignore-workspace generate      # front-end build alone
+pnpm lint                                       # ESLint at the root: undeclared names, unused bindings, redeclarations
+cd app && pnpm typecheck                        # vue-tsc, 0 errors (unused locals and parameters included)
+cd app && pnpm knip                             # unused files, exports and dependencies, 0
+cd app && pnpm test:unit                        # Vitest
+cd app && pnpm generate                         # front-end build alone
 ```
 
 ```bash

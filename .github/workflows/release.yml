@@ -190,18 +190,14 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
-          cache-dependency-path: |
-            pnpm-lock.yaml
-            app/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Install JS deps
-        run: |
-          pnpm install --ignore-workspace --frozen-lockfile
-          cd app && pnpm install --ignore-workspace --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Build frontend
         working-directory: app
-        run: pnpm --ignore-workspace generate
+        run: pnpm generate
         # synchro Google Drive : identifiants du client OAuth « bureau »
         # (Google ne considère pas ce secret comme confidentiel pour une appli
         # installée ; il reste hors du dépôt).
@@ -283,18 +279,14 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
-          cache-dependency-path: |
-            pnpm-lock.yaml
-            app/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Install JS deps
-        run: |
-          pnpm install --ignore-workspace --frozen-lockfile
-          cd app && pnpm install --ignore-workspace --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Build frontend
         working-directory: app
-        run: pnpm --ignore-workspace generate
+        run: pnpm generate
 
       # src-tauri/gen/ n'est pas versionné : on génère le projet Android ici,
       # puis les icônes de l'app dans ses ressources (icône adaptative : premier

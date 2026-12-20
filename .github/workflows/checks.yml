@@ -36,32 +36,28 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
-          cache-dependency-path: |
-            pnpm-lock.yaml
-            app/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
+
+      # un seul workspace : la racine (CLI Tauri, ESLint) et app/
+      - name: Install JS deps
+        run: pnpm install --frozen-lockfile
 
       # ESLint à la racine : couvre l'app, les tests, l'E2E et les scripts
       - name: Lint
-        run: |
-          pnpm install --ignore-workspace --frozen-lockfile
-          pnpm --ignore-workspace lint
-
-      - name: Install app deps
-        working-directory: app
-        run: pnpm install --ignore-workspace --frozen-lockfile
+        run: pnpm lint
 
       - name: Typecheck
         working-directory: app
-        run: pnpm --ignore-workspace typecheck
+        run: pnpm typecheck
 
       # fichiers, dépendances et exports que rien n'utilise (app/knip.jsonc)
       - name: Unused code (knip)
         working-directory: app
-        run: pnpm --ignore-workspace knip
+        run: pnpm knip
 
       - name: Unit tests
         working-directory: app
-        run: pnpm --ignore-workspace test:unit
+        run: pnpm test:unit
 
       - name: Rust format
         run: |

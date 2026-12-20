@@ -14,7 +14,7 @@ Guiding principle: everything that is not a rule of one game is **shared** (a fe
 ```
 CardManager/                  # repository Vagharlix/CardManager (formerly card-manager)
 ├── package.json              # root (name "card-manager"): @tauri-apps/cli, concurrently, wait-on;
-│                             #   dev/build/tauri scripts; pnpm-lock.yaml here
+│                             #   dev/build/tauri scripts; pnpm-workspace.yaml (root + app/), the only pnpm-lock.yaml
 ├── AGENTS.md                 # working rules (CLAUDE.md imports it)
 ├── CONTRIBUTING.md           # setup, checks, pull requests, bug reports
 ├── docs/                     # architecture, feature and game docs, decisions/, history/, assets/
@@ -176,9 +176,9 @@ Each game's own schema is described in its document.
 
 On every push to `dev` and every pull request, `ubuntu-22.04`. Node comes from `.node-version` (22, for `node:sqlite`), pnpm from `packageManager`. Every action is pinned to a commit SHA with its version in a comment, checkouts keep no credentials (`persist-credentials: false`), and each workflow reads only (`contents: read`) except the job that publishes a release.
 
-- **`checks.yml`, job `checks`** (~1 min): root install and `lint` (ESLint, `eslint.config.mjs`) → `pnpm install --ignore-workspace --frozen-lockfile` in `app/` → `typecheck` (vue-tsc with `noUnusedLocals` / `noUnusedParameters`) → `knip` (unused exports, files and dependencies, `app/knip.jsonc`) → `test:unit` → `cargo fmt --check` (crate and local plugins).
+- **`checks.yml`, job `checks`** (~1 min): `pnpm install --frozen-lockfile` at the root (the whole workspace) → `lint` (ESLint, `eslint.config.mjs`) → `typecheck` (vue-tsc with `noUnusedLocals` / `noUnusedParameters`) → `knip` (unused exports, files and dependencies, `app/knip.jsonc`) → `test:unit` → `cargo fmt --check` (crate and local plugins).
 - **`checks.yml`, job `rust`**: Tauri's system libraries, `cargo clippy --all-targets --locked -- -D warnings`, then `cargo test --lib --locked`; an empty `app/.output/public` is enough for `generate_context!`.
-- **`e2e.yml`** (~10 min, 30-minute timeout, `concurrency` cancel-in-progress): system packages (`libwebkit2gtk-4.1-dev`, gtk-3, ayatana-appindicator3, rsvg2, xdo, ssl, build-essential, `webkit2gtk-driver`, `xvfb`) → Rust + `Swatinem/rust-cache` → `cargo install tauri-driver --locked` → **root** dependencies (the `tauri` CLI), `app/`, `e2e/` (`npm ci`) → `xvfb-run -a npm test` → logs uploaded on failure. The build is not duplicated: wdio's `onPrepare` runs `nuxt generate` and `tauri build --no-bundle`. A slow apt mirror can hit the 30-minute timeout; run the job again.
+- **`e2e.yml`** (~10 min, 30-minute timeout, `concurrency` cancel-in-progress): system packages (`libwebkit2gtk-4.1-dev`, gtk-3, ayatana-appindicator3, rsvg2, xdo, ssl, build-essential, `webkit2gtk-driver`, `xvfb`) → Rust + `Swatinem/rust-cache` → `cargo install tauri-driver --locked` → the pnpm workspace (root with the `tauri` CLI, and `app/`), `e2e/` (`npm ci --ignore-scripts`) → `xvfb-run -a npm test` → logs uploaded on failure. The build is not duplicated: wdio's `onPrepare` runs `nuxt generate` and `tauri build --no-bundle`. A slow apt mirror can hit the 30-minute timeout; run the job again.
 - **SonarQube Cloud** analyses every pull request automatically (check *SonarCloud Code Analysis*, settings in `.sonarcloud.properties`).
 - **`issue-template.yml`**: closes a new issue whose template section is missing or empty, except the owner's and collaborators' (`.github/scripts/issue-template.mjs`); on pull requests that touch it, runs its tests (`node --test`).
 - **Dependabot** (`.github/dependabot.yml`): monthly grouped minor updates (actions, npm at the root, `app/` and `e2e/`, cargo). Tauri and its plugins (`@tauri-apps/*`, `tauri*`) and `sqlx` are excluded: they move together, by hand ([decision 0016](decisions/0016-stay-on-tauri-2-11.md)).
@@ -200,12 +200,11 @@ On every push to `dev` and every pull request, `ubuntu-22.04`. Node comes from `
 
 ## Cloud sessions
 
-- `.claude/hooks/session-start.sh` (only when `CLAUDE_CODE_REMOTE=true`) installs the dependencies of `app/`, again only when `package.json`, `pnpm-lock.yaml` or the script change.
+- `.claude/hooks/session-start.sh` (only when `CLAUDE_CODE_REMOTE=true`) installs the pnpm workspace, again only when a `package.json`, `pnpm-lock.yaml` or the script change.
 - **Cloud environment `CardManager`** (personal, created in Nov 2026 as `card-manager`, renamed with the repository on 3 Dec 2026): its setup script adds WebKitGTK, `webkit2gtk-driver`, `xvfb`, `tauri-driver` and the dependencies of the three `package.json`. A session there runs **everything**: `cargo check`, typecheck, Vitest and the whole end-to-end suite (`cd e2e && xvfb-run -a npm test`, ~5 min with the build). On the Default environment, rely on the pull request's CI for end-to-end tests. Measurements and screenshots in a container use software rendering (xvfb) and are pessimistic.
 
 ## Known pitfalls
 
-- Forgetting `--ignore-workspace` → `packages field missing or empty`. `tauri` CLI not found in CI → install the **root** dependencies.
 - **Several artworks**: the "first result" differs between `/search` and the deck's search, so a test that needs a precise collection owns the exact `card_id` (`__seedOwned`, see [e2e/README.md](../e2e/README.md)).
 - YGOPRODeck types have varying case (*XYZ Monster*): always compare in lower case.
 - Removing a constraint in SQLite means rebuilding the table in a migration (drop then recreate the views that depend on it, or the `RENAME` fails) and filtering orphan rows.
