@@ -1,6 +1,6 @@
 # Yu-Gi-Oh!
 
-The app's first game. Data: YGOPRODeck. Module: `services/game/modules/ygo.ts`.
+The app's first game. Data: YGOPRODeck. Module: `games/ygo/module.ts`.
 
 ## Card database
 
@@ -13,19 +13,19 @@ The app's first game. Data: YGOPRODeck. Module: `services/game/modules/ygo.ts`.
 
 ## Updates
 
-`services/sync.ts`: every launch, `checkDBVer` (one small request). When the version changed, the full file (~3.5 MB compressed, 14,855 cards, 47,137 printings; YGOPRODeck has no "modified since", its dates are release dates) is **compared card by card**: `cardHash` (cyrb53 of everything written, **except prices**) against `card_hashes` → `planYgoUpdate` → `writeYgoUpdate` writes only new or changed cards (cards, details, printings, rarities) and deletes missing ones (FTS through triggers). `force` rewrites everything. Prices are refreshed weekly (`refreshYgoPrices`, see [prices](prices.md)).
+`games/ygo/sync.ts`: every launch, `checkDBVer` (one small request). When the version changed, the full file (~3.5 MB compressed, 14,855 cards, 47,137 printings; YGOPRODeck has no "modified since", its dates are release dates) is **compared card by card**: `cardHash` (cyrb53 of everything written, **except prices**) against `card_hashes` → `planYgoUpdate` → `writeYgoUpdate` writes only new or changed cards (cards, details, printings, rarities) and deletes missing ones (FTS through triggers). `force` rewrites everything. Prices are refreshed weekly (`refreshYgoPrices`, see [prices](prices.md)).
 
 ## Search
 
-`search/ygo.ts`: one row per logical card (`alias IS NULL`), FTS on name or effect text. Filters (`YgoFilters`, `searchFilters.vue`): category (Monster / Spell / Trap), monster and Spell/Trap types (OR, case-insensitive), attribute, race, archetype, level, ATK, DEF, Pendulum scale and Link rating with comparison operators (an unknown operator is ignored), Link arrows, banlist status.
+`games/ygo/search.ts`: one row per logical card (`alias IS NULL`), FTS on name or effect text. Filters (`YgoFilters`, `games/ygo/SearchFilters.vue`): category (Monster / Spell / Trap), monster and Spell/Trap types (OR, case-insensitive), attribute, race, archetype, level, ATK, DEF, Pendulum scale and Link rating with comparison operators (an unknown operator is ignored), Link arrows, banlist status.
 
 ## Deck
 
-`deck/ygo.ts`: zones Main (40–60), Extra (0–15), Side (0–15); formats TCG, OCG, Casual (no banlist). Limits: three copies, `ygo_details.banlist_tcg/ocg` (Forbidden 0, Limited 1, Semi-Limited 2), per logical card (artworks through `alias`). YGOPRODeck types have varying case (*XYZ Monster*): always compare in lower case (Extra placement, filters).
+`games/ygo/deck.ts`: zones Main (40–60), Extra (0–15), Side (0–15); formats TCG, OCG, Casual (no banlist). Limits: three copies, `ygo_details.banlist_tcg/ocg` (Forbidden 0, Limited 1, Semi-Limited 2), per logical card (artworks through `alias`). YGOPRODeck types have varying case (*XYZ Monster*): always compare in lower case (Extra placement, filters).
 
 ## Scan
 
-- **Identification** (`services/scan/ygo.ts`): 1) the **printing code**, extracted by a tolerant pattern (regions EN/FR/F/…/none; OCR confusions O→0, I/L→1, S→5, B→8 in digits) and looked up in `printings` without the region (the `-EN` printing preferred) → card **and** printing; 2) otherwise the **name** (top lines, mostly letters) → FTS, then Levenshtein similarity ≥ 0.8, brought back to the main artwork (alias). Asian printing codes (JP / KR / SC / TC / AE) and the passcode (identical in OCG) are read too.
+- **Identification** (`games/ygo/scan.ts`): 1) the **printing code**, extracted by a tolerant pattern (regions EN/FR/F/…/none; OCR confusions O→0, I/L→1, S→5, B→8 in digits) and looked up in `printings` without the region (the `-EN` printing preferred) → card **and** printing; 2) otherwise the **name** (top lines, mostly letters) → FTS, then Levenshtein similarity ≥ 0.8, brought back to the main artwork (alias). Asian printing codes (JP / KR / SC / TC / AE) and the passcode (identical in OCG) are read too.
 - **Language**: the printing code's region gives the card's language (`regionLanguage` in `services/scan/text.ts`: EN/E/AE/none → en, FR/F/FC → fr, DE/G → de, IT/I → it, SP/S → es, PT/P → pt, JP → ja, KR → ko, SC → zh, TC → zh-tw; otherwise null). `Identified.language` is passed to `addCard`. Passcode and name are the same in every language, so they give no language.
 
 ## Tests

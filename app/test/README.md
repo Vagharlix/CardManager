@@ -35,7 +35,7 @@ This page is an index: each suite in `unit/` with what it proves, plus what the 
 
 ### Games
 
-- `multiGame.test.ts`: the fake game end to end (collection, storage, decks, deck → deck box, search, card detail, rarities, sharing v2 and animated QR, CSV, device sync) and the **guard** that no `'ygo'`, `ygo_details` or `ygoprodeck` appears outside the Yu-Gi-Oh! files (`YGO_FILES`).
+- `multiGame.test.ts`: the fake game end to end (collection, storage, decks, deck → deck box, search, card detail, rarities, sharing v2 and animated QR, CSV, device sync) and the **guard** that no game's name or tables (`'ygo'`, `ygo_details`, `scryfall`, `rb_prints`…) appear outside its `games/<game>/` folder and the few shared files listed in `SHARED_FILES`.
 - `ygoSync.test.ts`: nothing written when nothing changed, prices ignored, errata / banlist / new rarity, card removed everywhere, `force`, database without fingerprints, `syncYgo` with a mocked `fetch`.
 - `mtgImport.test.ts`: mapping, import, replacement, error → previous database kept, spaced updates; **incremental database = full import**, row for row; nothing new; duplicates; bans through `oracle_cards`; window; URLs; migration `mtg/002`; full / incremental routing.
 - `mtg.test.ts`: search, filters, card detail, per-format rules, Commander, collection, sharing, scan (multilingual cases included).

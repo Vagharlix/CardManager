@@ -1,6 +1,6 @@
 # Riftbound
 
-The third game (Nov 2026), requested by the owner. Data: RiftHunt. Module: `services/game/modules/riftbound.ts`.
+The third game (Nov 2026), requested by the owner. Data: RiftHunt. Module: `games/riftbound/module.ts`.
 
 ## Card database
 
@@ -23,7 +23,7 @@ The third game (Nov 2026), requested by the owner. Data: RiftHunt. Module: `serv
 
 ## Import and updates
 
-- `services/riftboundData/import.ts` (pure): default printing = the `base` variant (RiftHunt marks one per card), otherwise not promo, not variant, the oldest; number from the Riot id when the API lacks it (`collectorFromRiotId`); image hint = `images.small` without the prefix `https://images.rifthunt.com/cards/small/front/` (`imageHint`, the same characters as `card_sources::is_safe_hint`).
+- `games/riftbound/import.ts` (pure): default printing = the `base` variant (RiftHunt marks one per card), otherwise not promo, not variant, the oldest; number from the Riot id when the API lacks it (`collectorFromRiotId`); image hint = `images.small` without the prefix `https://images.rifthunt.com/cards/small/front/` (`imageHint`, the same characters as `card_sources::is_safe_hint`).
 - `sync.ts`: at launch at most every `AUTO_HOURS` = 24 h. `/sets` unchanged and catalogue read less than `FULL_DAYS` = 30 days ago → bans only (`writeBans`, keeps the tokens' `not_legal`); otherwise the full catalogue compared printing by printing (`printHash` = printing + logical card + default) → `writeRiftbound` writes only what is new or changed, deletes what disappeared, rewrites the logical cards touched and rebuilds the FTS. Real catalogue (Nov 2026): 1,732 printings, 1,112 cards, ~13 s (mostly the waits between pages), 41 SQL queries; second pass: 0 writes.
 
 ## Images
@@ -32,21 +32,21 @@ The URL cannot be derived from the id (set / number / name / `?v=`), so the app 
 
 ## Deck
 
-`deck/riftbound.ts`, official rules 103: zones `legend` (1), `champion` (1, `pickable`: menu *Move to Chosen Champion*), `main` (39+: 40 with the champion), `runes` (12), `battlefields` (3), `side` (≤ 8). Automatic placement by `card_meta.type` (Legend / Rune / Battlefield). Limits: three per name (all zones), `deck_limit` (rune 12, legend / battlefield 1), banned → 0 (except in `casual`), token → 0 always. Formats standard (default), 2v2, casual.
+`games/riftbound/deck.ts`, official rules 103: zones `legend` (1), `champion` (1, `pickable`: menu *Move to Chosen Champion*), `main` (39+: 40 with the champion), `runes` (12), `battlefields` (3), `side` (≤ 8). Automatic placement by `card_meta.type` (Legend / Rune / Battlefield). Limits: three per name (all zones), `deck_limit` (rune 12, legend / battlefield 1), banned → 0 (except in `casual`), token → 0 always. Formats standard (default), 2v2, casual.
 
 Whole-deck rules through `DeckEngine.deckIssues` (async, reads the game's database; `getDeckState().issues`, alert `[data-deck-issues]` with `[data-deck-issue=<code>]`, offending cards framed `[data-warned]`): `legend`, `champion` (champion of another legend, or not a Champion unit), `main`, `runes`, `battlefields`, `side`, `zone` (card in the wrong zone), `signatures` (> 3), `signature-tag` (signature of another legend), `identity` (domains outside the legend's; multi-domain = all required; colourless everywhere). Battlefields are shown landscape.
 
 ## Search
 
-`search/riftbound.ts`: one row per logical card, FTS on name (or text + tags), exact name then *Name, …* first; filters on domains (all required), colourless, types (OR), supertype, energy, power, set, legal in a format (`RiftboundSearchFilters.vue`, `[data-rb-filters]`, `[data-rb-domain]`, `[data-rb-type]`, `#rb-supertype-filter`, `#rb-set-filter`, `#rb-format-filter`).
+`games/riftbound/search.ts`: one row per logical card, FTS on name (or text + tags), exact name then *Name, …* first; filters on domains (all required), colourless, types (OR), supertype, energy, power, set, legal in a format (`games/riftbound/SearchFilters.vue`, `[data-rb-filters]`, `[data-rb-domain]`, `[data-rb-type]`, `#rb-supertype-filter`, `#rb-set-filter`, `#rb-format-filter`).
 
 ## Card detail
 
-`card/riftbound.ts`: every printing (`CardPrinting.cardId`), labelled *Origins · Alternate Art* / *· Metal*; title = printed name; text with readable symbols (`readableText`: `[2]`, `[Fury]`, `[Any rune]`, `[Might]`); badges *Banned in Standard / 2v2*, an announced ban (*from <date>*), token.
+`games/riftbound/card.ts`: every printing (`CardPrinting.cardId`), labelled *Origins · Alternate Art* / *· Metal*; title = printed name; text with readable symbols (`readableText`: `[2]`, `[Fury]`, `[Any rune]`, `[Might]`); badges *Banned in Standard / 2v2*, an announced ban (*from <date>*), token.
 
 ## Scan
 
-`scan/riftbound.ts`: bottom of the card *UNL • 131/219* (*007a/298*, *299\*/298*, ★ read). The text is tiny, so reading is tolerant and leans on the database (`knownSets`: set codes and sizes taken from Riot ids, cached one minute): a `/` read as 1 / l / I / | is accepted **only** before a known size, `•` skipped, O/I/l/S/B → 0/1/1/5/8, size kept on three digits (*024*: Proving Grounds). The Riot id (`unl-131-219`) holds number **and** size, so the printing is found even without a readable set code; unreadable size → set code + number, accepted only when the name read looks right; several (Metal promos that share the id) → set code read, name read, not promo, default printing. Otherwise the name: top lines **and neighbouring lines joined** (`nameGuesses`: champions print *Jinx* / *REBEL* on two lines), the part before the comma tolerated (penalized). Chinese cards print the same bottom line; the language follows the script.
+`games/riftbound/scan.ts`: bottom of the card *UNL • 131/219* (*007a/298*, *299\*/298*, ★ read). The text is tiny, so reading is tolerant and leans on the database (`knownSets`: set codes and sizes taken from Riot ids, cached one minute): a `/` read as 1 / l / I / | is accepted **only** before a known size, `•` skipped, O/I/l/S/B → 0/1/1/5/8, size kept on three digits (*024*: Proving Grounds). The Riot id (`unl-131-219`) holds number **and** size, so the printing is found even without a readable set code; unreadable size → set code + number, accepted only when the name read looks right; several (Metal promos that share the id) → set code read, name read, not promo, default printing. Otherwise the name: top lines **and neighbouring lines joined** (`nameGuesses`: champions print *Jinx* / *REBEL* on two lines), the part before the comma tolerated (penalized). Chinese cards print the same bottom line; the language follows the script.
 
 ## Tests
 

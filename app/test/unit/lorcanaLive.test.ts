@@ -26,7 +26,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   },
 }))
 
-const { updateLorcana, lorcastSource } = await import('~/services/lorcanaData/sync')
+const { updateLorcana, lorcastSource } = await import('~/games/lorcana/sync')
 
 describe.skipIf(!process.env.LOR_LIVE)('Lorcast réel', () => {
   const dbs = createTestDatabases()

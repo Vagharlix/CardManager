@@ -278,87 +278,37 @@ describe('sauvegarde et synchro', () => {
 })
 
 // ============================================================
-// GARDE : les couches génériques ne nomment jamais YGO. Seuls les
-// fichiers propres à YGO (et le registre qui l'enregistre) le peuvent.
+// GARDE : les couches génériques ne nomment jamais un jeu. Seuls son
+// dossier games/<jeu>/ et les quelques fichiers partagés listés ici le peuvent.
 // ============================================================
 
 const APP = fileURLToPath(new URL('../../app', import.meta.url))
-const YGO_FILES = new Set([
-  'services/game/ygo.ts', // définition du jeu
-  'services/game/index.ts', // registre (jeu de base)
-  'services/game/modules/ygo.ts', // module YGO
-  'services/deck/ygo.ts',
-  'services/search/ygo.ts',
-  'services/search/types.ts', // YgoFilters (filtres propres à YGO)
-  'services/search/index.ts', // ré-export des options de filtres YGO
-  'services/card/ygo.ts',
-  'services/card/detail.ts', // type YgoCardDetail
-  'services/scan/ygo.ts',
-  'services/scan/text.ts', // codes d'impression YGO (OCR)
-  'services/sync.ts', // source de données YGOPRODeck
-  'components/searchFilters.vue', // filtres YGO
+// fichiers partagés qui nomment chaque jeu : registres et outils de test
+const EVERY_GAME = [
+  'services/game/index.ts', // registre des définitions
   'utils/gameUi.ts', // panneau de filtres par jeu
-  'plugins/test-reset.client.ts', // helpers E2E (fixture YGO)
-])
-const MTG_FILES = new Set([
-  'services/game/mtg.ts',
-  'services/game/index.ts',
-  'services/game/modules/mtg.ts',
-  'services/deck/mtg.ts',
-  'services/search/mtg.ts',
-  'services/card/mtg.ts',
-  'services/scan/mtg.ts',
-  'services/mtgData/import.ts',
-  'services/mtgData/sync.ts',
-  'services/mtgData/rulings.ts',
-  'components/MtgSearchFilters.vue',
-  'utils/gameUi.ts',
-  'plugins/test-reset.client.ts', // helpers E2E (import d'un échantillon)
-])
-const RIFTBOUND_FILES = new Set([
-  'services/game/riftbound.ts',
-  'services/game/index.ts',
-  'services/game/modules/riftbound.ts',
-  'services/deck/riftbound.ts',
-  'services/search/riftbound.ts',
-  'services/card/riftbound.ts',
-  'services/scan/riftbound.ts',
-  'services/riftboundData/import.ts',
-  'services/riftboundData/sync.ts',
-  'components/RiftboundSearchFilters.vue',
-  'utils/gameUi.ts',
-  'plugins/test-reset.client.ts', // helpers E2E (import d'un échantillon)
-])
-
-const LORCANA_FILES = new Set([
-  'services/game/lorcana.ts',
-  'services/game/index.ts',
-  'services/game/modules/lorcana.ts',
-  'services/deck/lorcana.ts',
-  'services/search/lorcana.ts',
-  'services/card/lorcana.ts',
-  'services/scan/lorcana.ts',
-  'services/lorcanaData/import.ts',
-  'services/lorcanaData/sync.ts',
-  'components/LorcanaSearchFilters.vue',
-  'utils/gameUi.ts',
-  'plugins/test-reset.client.ts', // helpers E2E (import d'un échantillon)
-])
-
-const POKEMON_FILES = new Set([
-  'services/game/pokemon.ts',
-  'services/game/index.ts',
-  'services/game/modules/pokemon.ts',
-  'services/deck/pokemon.ts',
-  'services/search/pokemon.ts',
-  'services/card/pokemon.ts',
-  'services/scan/pokemon.ts',
-  'services/pokemonData/import.ts',
-  'services/pokemonData/sync.ts',
-  'components/PokemonSearchFilters.vue',
-  'utils/gameUi.ts',
-  'plugins/test-reset.client.ts', // helpers E2E (import d'un échantillon)
-])
+  'plugins/test-reset.client.ts', // helpers E2E (fixture YGO, échantillons importés)
+]
+const SHARED_FILES: Record<string, Set<string>> = {
+  ygo: new Set([
+    ...EVERY_GAME,
+    'services/search/types.ts', // YgoFilters (filtres propres à YGO)
+    'services/search/index.ts', // ré-export des options de filtres YGO
+    'services/card/detail.ts', // type YgoCardDetail
+    'services/scan/text.ts', // codes d'impression YGO (OCR)
+  ]),
+  mtg: new Set(EVERY_GAME),
+  riftbound: new Set(EVERY_GAME),
+  lorcana: new Set(EVERY_GAME),
+  pokemon: new Set(EVERY_GAME),
+}
+const NAMES: Record<string, RegExp> = {
+  ygo: /['"`]ygo['"`]|ygo_details|ygoprodeck/i,
+  mtg: /['"`]mtg['"`]|mtg_(oracle|prints)|scryfall/i,
+  riftbound: /['"`]riftbound['"`]|rb_(cards|prints|legality)|rifthunt/i,
+  lorcana: /['"`]lorcana['"`]|lor_(cards|prints|legality)|lorcast/i,
+  pokemon: /['"`]pokemon['"`]|pk_(cards|prints|legality|sets)|tcgdex/i,
+}
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -378,16 +328,10 @@ describe('garde : aucun jeu nommé en dur hors de ses fichiers', () => {
         .filter((l) => !/^\s*(\/\/|\*|<!--)/.test(l)) // commentaires
         .map((l) => l.replace(/\s\/\/.*$/, '')) // commentaire en fin de ligne
         .join('\n')
-      if (!YGO_FILES.has(rel) && /['"`]ygo['"`]|ygo_details|ygoprodeck/i.test(code))
-        offenders.push(rel)
-      if (!MTG_FILES.has(rel) && /['"`]mtg['"`]|mtg_(oracle|prints)|scryfall/i.test(code))
-        offenders.push(rel)
-      if (!RIFTBOUND_FILES.has(rel) && /['"`]riftbound['"`]|rb_(cards|prints|legality)|rifthunt/i.test(code))
-        offenders.push(rel)
-      if (!LORCANA_FILES.has(rel) && /['"`]lorcana['"`]|lor_(cards|prints|legality)|lorcast/i.test(code))
-        offenders.push(rel)
-      if (!POKEMON_FILES.has(rel) && /['"`]pokemon['"`]|pk_(cards|prints|legality|sets)|tcgdex/i.test(code))
-        offenders.push(rel)
+      for (const [game, name] of Object.entries(NAMES)) {
+        const own = rel.startsWith(`games/${game}/`) || SHARED_FILES[game]!.has(rel)
+        if (!own && name.test(code)) offenders.push(rel)
+      }
     }
     expect(offenders).toEqual([])
   })

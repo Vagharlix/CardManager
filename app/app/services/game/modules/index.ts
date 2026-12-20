@@ -5,11 +5,11 @@ import type { Identified, ScanZone } from '~/services/scan/types'
 import type { OcrLine } from '~/services/scan/text'
 import { registerGame, unregisterGame, type GameDefinition } from '~/services/game'
 import type { Currency } from '~/utils/currency'
-import { ygoModule } from './ygo'
-import { mtgModule } from './mtg'
-import { riftboundModule } from './riftbound'
-import { lorcanaModule } from './lorcana'
-import { pokemonModule } from './pokemon'
+import { ygoModule } from '~/games/ygo/module'
+import { mtgModule } from '~/games/mtg/module'
+import { riftboundModule } from '~/games/riftbound/module'
+import { lorcanaModule } from '~/games/lorcana/module'
+import { pokemonModule } from '~/games/pokemon/module'
 
 // ============================================================
 // MODULES DE JEU — point d'entrée unique de chaque jeu.

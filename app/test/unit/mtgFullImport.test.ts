@@ -21,8 +21,8 @@ const FILE = process.env.MTG_GZ
 
 describe.skipIf(!FILE)('import Scryfall complet', () => {
   it('importe, cherche, identifie', { timeout: 600_000 }, async () => {
-    const { importMtg } = await import('~/services/mtgData/sync')
-    const { SCRYFALL_KEYS } = await import('~/services/mtgData/import')
+    const { importMtg } = await import('~/games/mtg/sync')
+    const { SCRYFALL_KEYS } = await import('~/games/mtg/import')
     const { searchCards } = await import('~/services/search')
     const { identifyCard } = await import('~/services/scan')
     h.dbs = createTestDatabases()

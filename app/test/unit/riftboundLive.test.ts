@@ -26,7 +26,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   },
 }))
 
-const { updateRiftbound, riftHuntSource } = await import('~/services/riftboundData/sync')
+const { updateRiftbound, riftHuntSource } = await import('~/games/riftbound/sync')
 
 describe.skipIf(!process.env.RB_LIVE)('RiftHunt réel', () => {
   const dbs = createTestDatabases()

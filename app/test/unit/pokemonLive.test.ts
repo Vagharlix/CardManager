@@ -35,7 +35,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   },
 }))
 
-const { updatePokemon, tcgdexSource, fetchPokemonPrices } = await import('~/services/pokemonData/sync')
+const { updatePokemon, tcgdexSource, fetchPokemonPrices } = await import('~/games/pokemon/sync')
 
 describe.skipIf(!process.env.PKM_LIVE)('TCGdex réel', () => {
   const dbs = createTestDatabases()

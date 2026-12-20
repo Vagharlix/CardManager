@@ -14,17 +14,17 @@ vi.mock('~/composables/useDatabase', () => ({
   resetDatabaseInstance: () => {},
 }))
 
-const { importMtg } = await import('~/services/mtgData/sync')
+const { importMtg } = await import('~/games/mtg/sync')
 const { searchCards, countCards } = await import('~/services/search')
 const { getCardDetail } = await import('~/services/card/detail')
 const decks = await import('~/services/decks')
 const collection = await import('~/services/collection')
 const share = await import('~/services/share')
 const { identifyCard, canScan } = await import('~/services/scan')
-const { extractCollectorRefs, collectorNumbers } = await import('~/services/scan/mtg')
-const { ftsQuery } = await import('~/services/search/mtg')
+const { extractCollectorRefs, collectorNumbers } = await import('~/games/mtg/scan')
+const { ftsQuery } = await import('~/games/mtg/search')
 const { searchOptions } = await import('~/services/search')
-const { pairOk, canBeCommander, mtgIssues } = await import('~/services/deck/mtg')
+const { pairOk, canBeCommander, mtgIssues } = await import('~/games/mtg/deck')
 
 const SAMPLE = readFileSync(new URL('./fixtures/scryfall-sample.jsonl', import.meta.url), 'utf8')
   .split('\n')

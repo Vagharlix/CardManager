@@ -6,11 +6,11 @@
 // ============================================================
 
 import type { GameDefinition } from './types'
-import { ygoGame } from './ygo'
-import { mtgGame } from './mtg'
-import { riftboundGame } from './riftbound'
-import { lorcanaGame } from './lorcana'
-import { pokemonGame } from './pokemon'
+import { ygoGame } from '~/games/ygo/definition'
+import { mtgGame } from '~/games/mtg/definition'
+import { riftboundGame } from '~/games/riftbound/definition'
+import { lorcanaGame } from '~/games/lorcana/definition'
+import { pokemonGame } from '~/games/pokemon/definition'
 import { CARD_ASPECT_STANDARD, DEFAULT_CONDITION, DEFAULT_LANGUAGE } from './common'
 
 const GAMES: Record<string, GameDefinition> = {
