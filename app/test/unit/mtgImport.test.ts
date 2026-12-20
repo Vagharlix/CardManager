@@ -20,7 +20,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   invoke: (cmd: string, args?: Record<string, unknown>) => h.invoke(cmd, args),
 }))
 
-const { mapCard, deckLimitOf, betterPrint } = await import('~/services/mtgData/import')
+const { mapCard, deckLimitOf, betterPrint } = await import('~/games/mtg/import')
 const {
   importMtg,
   syncMtg,
@@ -28,7 +28,7 @@ const {
   updateMtgIncremental,
   recentPrintsUrl,
   recentWindowStart,
-} = await import('~/services/mtgData/sync')
+} = await import('~/games/mtg/sync')
 const { TestDatabase } = await import('./helpers/testDb')
 const { cardMetaOf, legalityOf, variantsOfRoots, printingRarities } =
   await import('~/services/card/meta')

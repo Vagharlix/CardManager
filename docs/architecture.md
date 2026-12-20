@@ -44,10 +44,11 @@ CardManager/                  # repository Vagharlix/CardManager (formerly card-
 │       ├── pages/            # collection.vue (storage too), search.vue, decks/, scan.vue, share.vue, settings.vue, index.vue → /collection
 │       ├── components/
 │       ├── composables/      # useDatabase.ts (not in services/), useSettings.ts, useCurrentGame.ts, useDeviceSync.ts, useCardImage.ts, useFilterPanel.ts (state of every game's search filter panel)…
+│       ├── games/            # one folder per game: ygo/ mtg/ riftbound/ lorcana/ pokemon/, each with definition.ts, module.ts,
+│       │                     #   card.ts, deck.ts, search.ts, scan.ts, sync.ts (+ import.ts, pure), SearchFilters.vue (+ mtg/rulings.ts)
 │       ├── services/
-│       │   ├── game/         # game definitions (types, common, one per game) and modules/ (one module per game; index.ts = registry)
-│       │   ├── card/ search/ deck/ scan/   # one file per game per layer, plus the shared layer (meta.ts, search/common.ts with the per-printing search, deck/limits.ts, types.ts…)
-│       │   ├── mtgData/ riftboundData/ lorcanaData/ pokemonData/   # import.ts (pure) + sync.ts per source; sync.ts at the root = Yu-Gi-Oh!
+│       │   ├── game/         # shared game types (types, common), index.ts = definition registry, modules/index.ts = module registry
+│       │   ├── card/ search/ deck/ scan/   # shared layers (meta.ts, detail.ts, search/common.ts with the per-printing search, deck/limits.ts, types.ts…); each game's part is in games/<game>/
 │       │   ├── cardData.ts, cardDataQueue.ts, cardDataProgress.ts  # card database updates (router, queue, progress)
 │       │   ├── cardSource.ts       # helpers every source uses: sync_meta, column lists, batched INSERT/DELETE, print diff by fingerprint, retries on 429/50x, card_data_get, image URLs sent to Rust
 │       │   ├── prices.ts, priceRows.ts, rulings.ts                 # prices, rows written by sources (leaf module), rulings
@@ -212,7 +213,7 @@ On every push to `dev` and every pull request, `ubuntu-22.04`. Node comes from `
 - Unit tests use one connection and cannot see pool problems: the `db-transaction` and `db-connection` end-to-end scenarios guard them.
 - Older migrations say *Pas de PRAGMA ici (règle §3.3 de CLAUDE.md)*: that is the no-PRAGMA rule now in [AGENTS.md](../AGENTS.md#transaction-boundaries). Applied migrations cannot be edited, so the comments stay.
 - A new `user/` migration → bump `USER_SCHEMA_VERSION`; a device still on the old version then refuses to sync, so every device must update.
-- **Circular imports** (`services/prices` ↔ `game/modules` ↔ importers): a value imported from a module that is still loading is `undefined`, so never use one **at load time** (a module constant computed from an import). A pure importer imports `services/priceRows`; settings import `utils/currency`; a constant read while a game module loads comes from a pure module (`*Data/import.ts`), never from `sync.ts`. Real bug: `new Set(LOR_INKS)` empty at load.
+- **Circular imports** (`services/prices` ↔ `game/modules` ↔ importers): a value imported from a module that is still loading is `undefined`, so never use one **at load time** (a module constant computed from an import). A pure importer imports `services/priceRows`; settings import `utils/currency`; a constant read while a game module loads comes from a pure module (`games/<game>/import.ts`), never from `sync.ts`. Real bug: `new Set(LOR_INKS)` empty at load.
 - A card slot's shape: `aspect-card` / `aspect-card-landscape`, never a hard-coded value; a landscape card in a portrait slot is turned by `useCardFit`.
 - TCGdex GraphQL: a **required** schema field missing from the data turns the **whole** card into null, so do not request an unreliable required field in the main query; `@locale(lang: …)` goes on the field.
 - Pokémon: the four-copy limit is per **name**; basic Energy is unlimited (`deck_limit` -1).

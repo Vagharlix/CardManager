@@ -28,23 +28,23 @@ vi.mock('@tauri-apps/api/core', () => ({
 }))
 
 const { mapRiftbound, imageHint, collectorFromRiotId, banRows } = await import(
-  '~/services/riftboundData/import'
+  '~/games/riftbound/import'
 )
-const rbSync = await import('~/services/riftboundData/sync')
+const rbSync = await import('~/games/riftbound/sync')
 const { searchCards, countCards, searchOptions } = await import('~/services/search')
 const { getCardDetail } = await import('~/services/card/detail')
-const { readableText } = await import('~/services/card/riftbound')
+const { readableText } = await import('~/games/riftbound/card')
 const decks = await import('~/services/decks')
 const collection = await import('~/services/collection')
 const share = await import('~/services/share')
 const { identifyCard, canScan, scanZones, withZoneLines } = await import('~/services/scan')
 const { rbCollectorNumbers, resetRiftboundScanCache, nameGuesses } = await import(
-  '~/services/scan/riftbound'
+  '~/games/riftbound/scan'
 )
-const { riftboundDeckEngine } = await import('~/services/deck/riftbound')
+const { riftboundDeckEngine } = await import('~/games/riftbound/deck')
 
-type Bulk = import('~/services/riftboundData/import').RiftHuntBulk
-type ApiCard = import('~/services/riftboundData/import').RiftHuntCard
+type Bulk = import('~/games/riftbound/import').RiftHuntBulk
+type ApiCard = import('~/games/riftbound/import').RiftHuntCard
 
 const SAMPLE = JSON.parse(
   readFileSync(new URL('./fixtures/rifthunt-sample.json', import.meta.url), 'utf8')

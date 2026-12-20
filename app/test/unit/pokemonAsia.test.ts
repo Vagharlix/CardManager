@@ -31,18 +31,18 @@ vi.mock('@tauri-apps/api/core', () => ({
   convertFileSrc: (p: string) => p,
 }))
 
-const imp = await import('~/services/pokemonData/import')
-const sync = await import('~/services/pokemonData/sync')
+const imp = await import('~/games/pokemon/import')
+const sync = await import('~/games/pokemon/sync')
 const { searchCards } = await import('~/services/search')
 const { getCardDetail } = await import('~/services/card/detail')
 const { identifyCard, scanEditionHint } = await import('~/services/scan')
-const { resetPokemonScanCache } = await import('~/services/scan/pokemon')
+const { resetPokemonScanCache } = await import('~/games/pokemon/scan')
 const { invalidateSettingsCache, setGameEditions } = await import('~/services/settings')
 const collection = await import('~/services/collection')
 
-type Sets = import('~/services/pokemonData/import').TcgdexSet[]
-type Card = import('~/services/pokemonData/import').TcgdexCard
-type Catalog = import('~/services/pokemonData/import').AsianCatalog & { cards: Card[] }
+type Sets = import('~/games/pokemon/import').TcgdexSet[]
+type Card = import('~/games/pokemon/import').TcgdexCard
+type Catalog = import('~/games/pokemon/import').AsianCatalog & { cards: Card[] }
 
 const SAMPLE = JSON.parse(
   readFileSync(new URL('./fixtures/tcgdex-sample.json', import.meta.url), 'utf8')
@@ -55,7 +55,7 @@ const intlNames = () =>
   new Map(Object.entries(ASIA.names).map(([lang, byId]) => [lang, new Map(Object.entries(byId))]))
 
 // source TCGdex simulée : international + noms + asiatique
-function source(opts: { asian?: Catalog[] } = {}): import('~/services/pokemonData/sync').PokemonSource {
+function source(opts: { asian?: Catalog[] } = {}): import('~/games/pokemon/sync').PokemonSource {
   const asian = opts.asian ?? clone(ASIA.catalogs)
   return {
     sets: async () => clone(SAMPLE.sets),

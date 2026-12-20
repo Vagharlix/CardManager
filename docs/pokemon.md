@@ -1,6 +1,6 @@
 # Pokémon TCG
 
-The fifth game (v1.0), with an optional Asian catalogue since v1.1. Data: TCGdex. Module: `services/game/modules/pokemon.ts`.
+The fifth game (v1.0), with an optional Asian catalogue since v1.1. Data: TCGdex. Module: `games/pokemon/module.ts`.
 
 ## Card database
 
@@ -22,7 +22,7 @@ The fifth game (v1.0), with an optional Asian catalogue since v1.1. Data: TCGdex
 
 ## Updates
 
-`pokemonData/sync.ts`: at launch at most every 24 h, the set list (signature: ids, total count, dates); the catalogue on install, *Force*, a new or completed set, or every `FULL_DAYS` = 30 days; incremental through fingerprints. Per catalogue (`updatePokemon(db, source, { asia })`, `writePokemon(…, { scope: 'intl' | 'asia' })`: deletions, sets, legalities and names limited to the catalogue). Translated names of international cards: `{ sets @locale(lang) { id cards { id name } } }`, one request per language (~850 KB); a database from before `002` read the catalogue again once (fingerprints changed).
+`games/pokemon/sync.ts`: at launch at most every 24 h, the set list (signature: ids, total count, dates); the catalogue on install, *Force*, a new or completed set, or every `FULL_DAYS` = 30 days; incremental through fingerprints. Per catalogue (`updatePokemon(db, source, { asia })`, `writePokemon(…, { scope: 'intl' | 'asia' })`: deletions, sets, legalities and names limited to the catalogue). Translated names of international cards: `{ sets @locale(lang) { id cards { id name } } }`, one request per language (~850 KB); a database from before `002` read the catalogue again once (fingerprints changed).
 
 ## Import
 
@@ -50,11 +50,11 @@ Category, types (OR), stage, Trainer type, HP, retreat, regulation mark; `[data-
 
 ## Deck
 
-`deck/pokemon.ts`: one zone of **exactly 60**, **four per name** (different cards with the same name included: `pokemonIssues` code `name`; the limit per logical card stays four), basic Energy unlimited, `ace-spec` (one), `radiant` (one), `basic` (at least one Basic Pokémon); formats standard (default), expanded, casual.
+`games/pokemon/deck.ts`: one zone of **exactly 60**, **four per name** (different cards with the same name included: `pokemonIssues` code `name`; the limit per logical card stays four), basic Energy unlimited, `ace-spec` (one), `radiant` (one), `basic` (at least one Basic Pokémon); formats standard (default), expanded, casual.
 
 ## Scan
 
-`scan/pokemon.ts`: *025/165* (+ TG / GG / SV / RC) → printings with that number in a set of that printed size, international **and** Asian. Tie-break: printed set code read (*M4*, among known codes, `pkSetCodesIn`), the name read **in the printing's script** (CJK for an Asian printing, Latin for an international or Indonesian one, none for a Thai one), consistency with the script of the text; never a random add (*025/165* without a name or code: nothing). Language: the script, otherwise the language of the recognized name (zh-tw / zh-cn), otherwise the catalogue's. Name only: `pk_cards_fts` + `pk_names_fts` (start of the name for CJK). An Asian card read without the catalogue → `scanHint` → `ScanEditionHint.vue` → `setEditionEnabled` (`services/cardData.ts`). The printed set code (*MEW*) of recent international cards is not used: TCGdex only provides it through REST, set by set.
+`games/pokemon/scan.ts`: *025/165* (+ TG / GG / SV / RC) → printings with that number in a set of that printed size, international **and** Asian. Tie-break: printed set code read (*M4*, among known codes, `pkSetCodesIn`), the name read **in the printing's script** (CJK for an Asian printing, Latin for an international or Indonesian one, none for a Thai one), consistency with the script of the text; never a random add (*025/165* without a name or code: nothing). Language: the script, otherwise the language of the recognized name (zh-tw / zh-cn), otherwise the catalogue's. Name only: `pk_cards_fts` + `pk_names_fts` (start of the name for CJK). An Asian card read without the catalogue → `scanHint` → `ScanEditionHint.vue` → `setEditionEnabled` (`services/cardData.ts`). The printed set code (*MEW*) of recent international cards is not used: TCGdex only provides it through REST, set by set.
 
 ## Tests
 

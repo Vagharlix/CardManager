@@ -1,6 +1,6 @@
 # Magic: The Gathering
 
-The second game (Nov 2026), chosen by the owner. Data: Scryfall. Module: `services/game/modules/mtg.ts`.
+The second game (Nov 2026), chosen by the owner. Data: Scryfall. Module: `games/mtg/module.ts`.
 
 ## Card database
 
@@ -13,8 +13,8 @@ The second game (Nov 2026), chosen by the owner. Data: Scryfall. Module: `servic
 
 ## Import
 
-- `services/mtgData/import.ts` (pure): digital-only cards (`digital` / no `paper`) and Art Series are dropped; faces joined with ` // `; restrictions of the followed formats (banned / restricted / not_legal); `deck_limit` (-1 for basic lands and "any number of cards named", 7 Seven Dwarves, 9 Nazgûl); default printing = normal set, plain number, not promo or variant, English, most recent.
-- `services/mtgData/sync.ts`: one transaction (DELETE then INSERT by batches; the previous database stays readable until the `COMMIT`, `ROLLBACK` on error), logical cards and legalities at the end, FTS `rebuild`. Real file (Nov 2026): 108,000 printings, 36,000 cards, ~12 s in Node, ~1,060 queries.
+- `games/mtg/import.ts` (pure): digital-only cards (`digital` / no `paper`) and Art Series are dropped; faces joined with ` // `; restrictions of the followed formats (banned / restricted / not_legal); `deck_limit` (-1 for basic lands and "any number of cards named", 7 Seven Dwarves, 9 Nazgûl); default printing = normal set, plain number, not promo or variant, English, most recent.
+- `games/mtg/sync.ts`: one transaction (DELETE then INSERT by batches; the previous database stays readable until the `COMMIT`, `ROLLBACK` on error), logical cards and legalities at the end, FTS `rebuild`. Real file (Nov 2026): 108,000 printings, 36,000 cards, ~12 s in Node, ~1,060 queries.
 
 ## Updates
 
@@ -22,7 +22,7 @@ The second game (Nov 2026), chosen by the owner. Data: Scryfall. Module: `servic
 - Then **incremental** (`updateMtgIncremental`, injected sources): 1) new printings through Scryfall search (`recentPrintsUrl`: `date>=… game:paper`, `unique=prints`, extras and variants, pages of 175, 120 ms between pages, 404 = nothing new; window `recentWindowStart` = last update − 21 days, at most 60 days; ~1,600 printings over four weeks); 2) rules and legalities (errata, bans, rotations) from `oracle_cards` (~25 MB, Rust stream) every `ORACLE_DAYS` = 30 days; 3) default printing recomputed (`recomputeDefaults`, hence `promo` / `variation` in the database, migration `mtg/002`) and FTS rebuilt.
 - **Full** (`importMtg`, `default_cards`): on install, *Force*, `needs_full` (set by migration `mtg/002` on a filled database) and every `FULL_DAYS` = 90 days (printings added late or only in a foreign language, deletions).
 - Prices: every printing on a full import; owned cards by batches of 75 (see [prices](prices.md)).
-- **Rulings**: Scryfall `/cards/<id>/rulings` on demand, kept 30 days; offline = what is stored (`services/mtgData/rulings.ts`).
+- **Rulings**: Scryfall `/cards/<id>/rulings` on demand, kept 30 days; offline = what is stored (`games/mtg/rulings.ts`).
 
 ## Images
 
@@ -30,19 +30,19 @@ The second game (Nov 2026), chosen by the owner. Data: Scryfall. Module: `servic
 
 ## Search
 
-`search/mtg.ts`: one row per logical card (default printing), FTS on name or text (quoted words, prefix), exact name first; filters on colours (*has all these colours*), colourless, types (OR), mana value, legal in a format (`MtgSearchFilters.vue`, `[data-mtg-filters]`, `[data-mtg-color]`, `#mtg-format-filter`).
+`games/mtg/search.ts`: one row per logical card (default printing), FTS on name or text (quoted words, prefix), exact name first; filters on colours (*has all these colours*), colourless, types (OR), mana value, legal in a format (`games/mtg/SearchFilters.vue`, `[data-mtg-filters]`, `[data-mtg-color]`, `#mtg-format-filter`).
 
 ## Card detail
 
-`card/mtg.ts`: every printing of the card, each a card (`CardPrinting.cardId`) → `cardDetail.vue` shows `#card-printing-select`: choosing a printing changes the image, the copies counted and what is added. The counter and *My copies* cover **the whole logical card** (`entriesForCards`, `[data-owned-count]` = total, `[data-owned-here]` = the printing shown; a copy of another printing is `[data-entry-variant]`, clickable). No *1st edition* (`GameDefinition.firstEdition` is Yu-Gi-Oh! only). *Banned / Restricted in …* and *Reserved List* badges.
+`games/mtg/card.ts`: every printing of the card, each a card (`CardPrinting.cardId`) → `cardDetail.vue` shows `#card-printing-select`: choosing a printing changes the image, the copies counted and what is added. The counter and *My copies* cover **the whole logical card** (`entriesForCards`, `[data-owned-count]` = total, `[data-owned-here]` = the printing shown; a copy of another printing is `[data-entry-variant]`, clickable). No *1st edition* (`GameDefinition.firstEdition` is Yu-Gi-Oh! only). *Banned / Restricted in …* and *Reserved List* badges.
 
 ## Deck
 
-`deck/mtg.ts`: zones main (60+), side (15), commander (0–2, `pickable`: placed by hand, menu *Move to Commander*); formats casual (default, four copies), standard, pioneer, modern, legacy, vintage, pauper, commander (one copy); banned / not_legal → 0, restricted → 1, `deck_limit` first. Messages through `DeckEngine.limitLabel` / `limitMessage`. **Commander** (`mtgIssues`): one or two commanders (`canBeCommander`, `pairOk`: Partner, Partner with, Friends forever, Background, Doctor's companion), 100 cards, **colour identity** (`identity`, offending cards framed), commander zone empty outside Commander (`zone`).
+`games/mtg/deck.ts`: zones main (60+), side (15), commander (0–2, `pickable`: placed by hand, menu *Move to Commander*); formats casual (default, four copies), standard, pioneer, modern, legacy, vintage, pauper, commander (one copy); banned / not_legal → 0, restricted → 1, `deck_limit` first. Messages through `DeckEngine.limitLabel` / `limitMessage`. **Commander** (`mtgIssues`): one or two commanders (`canBeCommander`, `pairOk`: Partner, Partner with, Friends forever, Background, Doctor's companion), 100 cards, **colour identity** (`identity`, offending cards framed), commander zone empty outside Commander (`zone`).
 
 ## Scan
 
-`scan/mtg.ts`: bottom left of recent cards, *BLB • EN* (set + language, the dot often misread; also JA, KO, RU, CS, CT…) + number (*0280*, *280/281*) → exact printing and its language; several plausible numbers → the one whose name looks like the name read; otherwise the name (faces included) → default printing. `Identified.printingLabel` (*BLB #280*) is shown in the session.
+`games/mtg/scan.ts`: bottom left of recent cards, *BLB • EN* (set + language, the dot often misread; also JA, KO, RU, CS, CT…) + number (*0280*, *280/281*) → exact printing and its language; several plausible numbers → the one whose name looks like the name read; otherwise the name (faces included) → default printing. `Identified.printingLabel` (*BLB #280*) is shown in the session.
 
 **Known limit**: cards from before 2014 without a *BLB • FR* line in a foreign language are recognized only by their English name (translated names = MTGJSON, 52 MB, set aside for now).
 

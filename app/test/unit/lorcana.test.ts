@@ -29,20 +29,20 @@ vi.mock('@tauri-apps/api/core', () => ({
   convertFileSrc: (p: string) => p,
 }))
 
-const imp = await import('~/services/lorcanaData/import')
-const sync = await import('~/services/lorcanaData/sync')
+const imp = await import('~/games/lorcana/import')
+const sync = await import('~/games/lorcana/sync')
 const { searchCards, countCards, searchOptions } = await import('~/services/search')
 const { getCardDetail } = await import('~/services/card/detail')
 const decks = await import('~/services/decks')
 const collection = await import('~/services/collection')
 const { identifyCard } = await import('~/services/scan')
-const { lorCollectorNumbers } = await import('~/services/scan/lorcana')
-const { lorcanaIssues } = await import('~/services/deck/lorcana')
+const { lorCollectorNumbers } = await import('~/games/lorcana/scan')
+const { lorcanaIssues } = await import('~/games/lorcana/deck')
 const prices = await import('~/services/prices')
 const { invalidateSettingsCache, setPriceCurrency } = await import('~/services/settings')
 
-type Sets = import('~/services/lorcanaData/import').LorcastSet[]
-type Card = import('~/services/lorcanaData/import').LorcastCard
+type Sets = import('~/games/lorcana/import').LorcastSet[]
+type Card = import('~/games/lorcana/import').LorcastCard
 
 const SAMPLE = JSON.parse(
   readFileSync(new URL('./fixtures/lorcast-sample.json', import.meta.url), 'utf8')
