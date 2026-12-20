@@ -1,14 +1,15 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { lorcanaDeckEngine } from '~/services/deck/lorcana'
 import { LOR_INKS, LOR_RARITIES } from '~/services/lorcanaData/import'
-import { NUMERIC_OPS, ftsMatch, orderClause, resolvedSort } from './common'
-import type {
-  CardSearchEngine,
-  CardSearchResult,
-  NumericFilter,
-  SearchOptions,
-  SearchParams,
-} from './types'
+import {
+  NUMERIC_OPS,
+  countPrintings,
+  ftsMatch,
+  printingQuery,
+  searchPrintings,
+  type PrintingTables,
+} from './common'
+import type { CardSearchEngine, NumericFilter, SearchOptions, SearchParams } from './types'
 
 // ============================================================
 // RECHERCHE LORCANA — une ligne par carte logique (lor_cards : nom complet),
@@ -37,6 +38,15 @@ function numeric(column: string, f: NumericFilter | undefined, out: string[], pa
   }
 }
 
+const TABLES: PrintingTables = {
+  game: 'lorcana',
+  cards: 'lor_cards',
+  prints: 'lor_prints',
+  key: 'root',
+  name: 'o.full_name',
+  shown: 'ASC',
+}
+
 function buildQuery(p: SearchParams) {
   const f = (p.filters ?? {}) as LorcanaFilters
   const common = p.common ?? {}
@@ -45,6 +55,7 @@ function buildQuery(p: SearchParams) {
   let ftsJoin = ''
 
   const match = ftsMatch(p.query, p.field === 'effect' ? '{text classifications}' : 'full_name')
+  const exact = (p.query ?? '').trim()
   if (match) {
     ftsJoin = `JOIN lor_cards_fts ON lor_cards_fts.rowid = o.rowid AND lor_cards_fts MATCH ?`
     params.push(match)
@@ -86,59 +97,22 @@ function buildQuery(p: SearchParams) {
     printConds.push(`p.rarity = ? COLLATE NOCASE`)
     printParams.push(common.rarity)
   }
-  if (printConds.length) {
-    conditions.push(`EXISTS (SELECT 1 FROM lor_prints p WHERE p.root = o.root AND ${printConds.join(' AND ')})`)
-    params.push(...printParams)
-  }
-  if (common.format) {
-    conditions.push(`NOT EXISTS (SELECT 1 FROM card_legality l
-      WHERE l.card_id = o.root AND l.format = ? AND l.status IN ('banned', 'not_legal'))`)
-    params.push(common.format)
-  }
-  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
-  return { ftsJoin, where, params, ranked: !!match, exact: (p.query ?? '').trim(), printConds, printParams }
-}
-
-const FIRST_RELEASE = `(SELECT MIN(r.released_at) FROM lor_prints r WHERE r.root = o.root)`
-
-async function search(p: SearchParams): Promise<CardSearchResult[]> {
-  const db = (await useDatabase()).cards('lorcana')
-  const { ftsJoin, where, params, ranked, exact, printConds, printParams } = buildQuery(p)
   // nom complet exact d'abord, puis le nom seul (« Ariel » → « Ariel - … »)
-  const sort = resolvedSort(p, ranked)
-  const order = orderClause(sort, {
-    name: 'o.full_name',
-    released: FIRST_RELEASE,
-    rank: ranked ? 'lor_cards_fts.rank' : undefined,
-    exactFirst: ranked ? `(o.full_name = ? COLLATE NOCASE) DESC, (o.name = ? COLLATE NOCASE) DESC` : undefined,
+  return printingQuery(TABLES, {
+    ftsJoin,
+    conditions,
+    params,
+    rank: match ? 'lor_cards_fts.rank' : undefined,
+    exactFirst: match ? `(o.full_name = ? COLLATE NOCASE) DESC, (o.name = ? COLLATE NOCASE) DESC` : undefined,
+    exactParams: [exact, exact],
+    printConds,
+    printParams,
+    format: common.format,
   })
-  const shown = printConds.length
-    ? `COALESCE((SELECT p.card_id FROM lor_prints p WHERE p.root = o.root AND ${printConds.join(' AND ')}
-         ORDER BY (p.card_id = o.default_print) DESC, p.released_at ASC LIMIT 1), o.default_print)`
-    : 'o.default_print'
-  const rows = await db.select<{ id: string; name: string }[]>(
-    `SELECT ${shown} AS id, o.full_name AS name FROM lor_cards o ${ftsJoin} ${where}
-     ORDER BY ${order} LIMIT ? OFFSET ?`,
-    [
-      ...(printConds.length ? printParams : []),
-      ...params,
-      ...(sort === 'relevance' && ranked ? [exact, exact] : []),
-      p.limit ?? 48,
-      p.offset ?? 0,
-    ]
-  )
-  return rows.map((r) => ({ game: 'lorcana', id: r.id, name: r.name, imageUrl: '' }))
 }
 
-async function count(p: SearchParams): Promise<number> {
-  const db = (await useDatabase()).cards('lorcana')
-  const { ftsJoin, where, params } = buildQuery(p)
-  const rows = await db.select<{ n: number }[]>(
-    `SELECT COUNT(*) AS n FROM lor_cards o ${ftsJoin} ${where}`,
-    params
-  )
-  return rows[0]?.n ?? 0
-}
+const search = (p: SearchParams) => searchPrintings(TABLES, buildQuery(p), p)
+const count = (p: SearchParams) => countPrintings(TABLES, buildQuery(p))
 
 // classifications présentes (filtre « Classification »), les plus courantes d'abord
 export async function lorcanaClassifications(): Promise<string[]> {

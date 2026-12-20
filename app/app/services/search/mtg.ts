@@ -1,13 +1,14 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { mtgDeckEngine } from '~/services/deck/mtg'
-import { NUMERIC_OPS, ftsMatch, orderClause, resolvedSort } from './common'
-import type {
-  CardSearchEngine,
-  CardSearchResult,
-  NumericFilter,
-  SearchOptions,
-  SearchParams,
-} from './types'
+import {
+  NUMERIC_OPS,
+  countPrintings,
+  ftsMatch,
+  printingQuery,
+  searchPrintings,
+  type PrintingTables,
+} from './common'
+import type { CardSearchEngine, NumericFilter, SearchOptions, SearchParams } from './types'
 
 // ============================================================
 // RECHERCHE MAGIC — une ligne par carte logique (mtg_oracle), montrée
@@ -41,6 +42,15 @@ const MTG_RARITIES = ['common', 'uncommon', 'rare', 'mythic', 'special', 'bonus'
 // texte libre → requête FTS5 sûre (cf. search/common)
 export function ftsQuery(text: string, column: 'name' | 'oracle_text'): string | null {
   return ftsMatch(text, column)
+}
+
+const TABLES: PrintingTables = {
+  game: 'mtg',
+  cards: 'mtg_oracle',
+  prints: 'mtg_prints',
+  key: 'oracle_id',
+  name: 'o.name',
+  shown: 'DESC',
 }
 
 function buildQuery(p: SearchParams) {
@@ -80,69 +90,22 @@ function buildQuery(p: SearchParams) {
     printConds.push(`p.rarity = ?`)
     printParams.push(common.rarity.toLowerCase())
   }
-  if (printConds.length) {
-    conditions.push(`EXISTS (SELECT 1 FROM mtg_prints p WHERE p.oracle_id = o.oracle_id AND ${printConds.join(' AND ')})`)
-    params.push(...printParams)
-  }
-  if (common.format) {
-    conditions.push(`NOT EXISTS (SELECT 1 FROM card_legality l
-      WHERE l.card_id = o.oracle_id AND l.format = ? AND l.status IN ('banned', 'not_legal'))`)
-    params.push(common.format)
-  }
-  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
-  return {
+  // nom exact d'abord (« Lightning Bolt » avant « Lightning Bolt // … »)
+  return printingQuery(TABLES, {
     ftsJoin,
-    where,
+    conditions,
     params,
-    ranked: !!match,
-    exact: (p.query ?? '').trim(),
+    rank: match ? 'mtg_oracle_fts.rank' : undefined,
+    exactFirst: match ? '(o.name = ? COLLATE NOCASE) DESC' : undefined,
+    exactParams: [(p.query ?? '').trim()],
     printConds,
     printParams,
-  }
-}
-
-// 1re sortie de la carte logique
-const FIRST_RELEASE = `(SELECT MIN(r.released_at) FROM mtg_prints r WHERE r.oracle_id = o.oracle_id)`
-
-async function search(p: SearchParams): Promise<CardSearchResult[]> {
-  const db = (await useDatabase()).cards('mtg')
-  const { ftsJoin, where, params, ranked, exact, printConds, printParams } = buildQuery(p)
-  // nom exact d'abord (« Lightning Bolt » avant « Lightning Bolt // … »)
-  const sort = resolvedSort(p, ranked)
-  const order = orderClause(sort, {
-    name: 'o.name',
-    released: FIRST_RELEASE,
-    rank: ranked ? 'mtg_oracle_fts.rank' : undefined,
-    exactFirst: ranked ? '(o.name = ? COLLATE NOCASE) DESC' : undefined,
+    format: common.format,
   })
-  // impression montrée : par défaut, ou la plus récente qui correspond aux filtres
-  const shown = printConds.length
-    ? `COALESCE((SELECT p.card_id FROM mtg_prints p WHERE p.oracle_id = o.oracle_id AND ${printConds.join(' AND ')}
-         ORDER BY (p.card_id = o.default_print) DESC, p.released_at DESC LIMIT 1), o.default_print)`
-    : 'o.default_print'
-  const rows = await db.select<{ id: string; name: string }[]>(
-    `SELECT ${shown} AS id, o.name FROM mtg_oracle o ${ftsJoin} ${where}
-     ORDER BY ${order} LIMIT ? OFFSET ?`,
-    [
-      ...(printConds.length ? printParams : []),
-      ...params,
-      ...(sort === 'relevance' && ranked ? [exact] : []),
-      p.limit ?? 48,
-      p.offset ?? 0,
-    ]
-  )
-  return rows.map((r) => ({ game: 'mtg', id: r.id, name: r.name, imageUrl: '' }))
 }
 
-async function count(p: SearchParams): Promise<number> {
-  const db = (await useDatabase()).cards('mtg')
-  const { ftsJoin, where, params } = buildQuery(p)
-  const rows = await db.select<{ n: number }[]>(
-    `SELECT COUNT(*) AS n FROM mtg_oracle o ${ftsJoin} ${where}`,
-    params
-  )
-  return rows[0]?.n ?? 0
-}
+const search = (p: SearchParams) => searchPrintings(TABLES, buildQuery(p), p)
+const count = (p: SearchParams) => countPrintings(TABLES, buildQuery(p))
 
 async function options(): Promise<SearchOptions> {
   const db = (await useDatabase()).cards('mtg')

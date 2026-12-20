@@ -1,14 +1,15 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { pokemonDeckEngine } from '~/services/deck/pokemon'
 import { ASIA_PREFIX, PK_RARITIES } from '~/services/pokemonData/import'
-import { NUMERIC_OPS, ftsMatch, orderClause, resolvedSort } from './common'
-import type {
-  CardSearchEngine,
-  CardSearchResult,
-  NumericFilter,
-  SearchOptions,
-  SearchParams,
-} from './types'
+import {
+  NUMERIC_OPS,
+  countPrintings,
+  ftsMatch,
+  printingQuery,
+  searchPrintings,
+  type PrintingTables,
+} from './common'
+import type { CardSearchEngine, NumericFilter, SearchOptions, SearchParams } from './types'
 
 // ============================================================
 // RECHERCHE POKÉMON — une ligne par carte logique (pk_cards), montrée avec
@@ -39,6 +40,15 @@ function numeric(column: string, f: NumericFilter | undefined, out: string[], pa
     out.push(`${column} ${f.op} ?`)
     params.push(f.value)
   }
+}
+
+const TABLES: PrintingTables = {
+  game: 'pokemon',
+  cards: 'pk_cards',
+  prints: 'pk_prints',
+  key: 'root',
+  name: 'o.name',
+  shown: 'DESC',
 }
 
 function buildQuery(p: SearchParams) {
@@ -106,54 +116,21 @@ function buildQuery(p: SearchParams) {
     printConds.push(`p.rarity = ? COLLATE NOCASE`)
     printParams.push(common.rarity)
   }
-  if (printConds.length) {
-    conditions.push(`EXISTS (SELECT 1 FROM pk_prints p WHERE p.root = o.root AND ${printConds.join(' AND ')})`)
-    params.push(...printParams)
-  }
-  if (common.format) {
-    conditions.push(`NOT EXISTS (SELECT 1 FROM card_legality l
-      WHERE l.card_id = o.root AND l.format = ? AND l.status IN ('banned', 'not_legal'))`)
-    params.push(common.format)
-  }
-  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
-  return { ftsJoin, where, params, ranked: !!match, rank, exactFirst, exactParams, printConds, printParams }
+  return printingQuery(TABLES, {
+    ftsJoin,
+    conditions,
+    params,
+    rank,
+    exactFirst,
+    exactParams,
+    printConds,
+    printParams,
+    format: common.format,
+  })
 }
 
-const FIRST_RELEASE = `(SELECT MIN(r.released_at) FROM pk_prints r WHERE r.root = o.root)`
-
-async function search(p: SearchParams): Promise<CardSearchResult[]> {
-  const db = (await useDatabase()).cards('pokemon')
-  const { ftsJoin, where, params, ranked, rank, exactFirst, exactParams, printConds, printParams } =
-    buildQuery(p)
-  const sort = resolvedSort(p, ranked)
-  const order = orderClause(sort, { name: 'o.name', released: FIRST_RELEASE, rank, exactFirst })
-  const shown = printConds.length
-    ? `COALESCE((SELECT p.card_id FROM pk_prints p WHERE p.root = o.root AND ${printConds.join(' AND ')}
-         ORDER BY (p.card_id = o.default_print) DESC, p.released_at DESC LIMIT 1), o.default_print)`
-    : 'o.default_print'
-  const rows = await db.select<{ id: string; name: string }[]>(
-    `SELECT ${shown} AS id, o.name FROM pk_cards o ${ftsJoin} ${where}
-     ORDER BY ${order} LIMIT ? OFFSET ?`,
-    [
-      ...(printConds.length ? printParams : []),
-      ...params,
-      ...(sort === 'relevance' && ranked ? exactParams : []),
-      p.limit ?? 48,
-      p.offset ?? 0,
-    ]
-  )
-  return rows.map((r) => ({ game: 'pokemon', id: r.id, name: r.name, imageUrl: '' }))
-}
-
-async function count(p: SearchParams): Promise<number> {
-  const db = (await useDatabase()).cards('pokemon')
-  const { ftsJoin, where, params } = buildQuery(p)
-  const rows = await db.select<{ n: number }[]>(
-    `SELECT COUNT(*) AS n FROM pk_cards o ${ftsJoin} ${where}`,
-    params
-  )
-  return rows[0]?.n ?? 0
-}
+const search = (p: SearchParams) => searchPrintings(TABLES, buildQuery(p), p)
+const count = (p: SearchParams) => countPrintings(TABLES, buildQuery(p))
 
 // cartes asiatiques installées (filtre d'édition)
 export async function pokemonHasAsianCards(): Promise<boolean> {
