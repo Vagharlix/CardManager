@@ -1,10 +1,10 @@
 import { byCodeUnit } from '~/utils/sort'
 import { useDatabase } from '~/composables/useDatabase'
+import { banListLimits } from './limits'
 import {
   UNBOUNDED,
   type DeckEngine,
   type DeckRules,
-  type CardForPlacement,
   type DeckForIssues,
   type DeckIssue,
 } from './types'
@@ -33,13 +33,6 @@ const RULES: DeckRules = {
 
 const LOR_MAX_INKS = 2
 
-function deckLimit(card: CardForPlacement): number | null {
-  const raw = card.banlist?.deck_limit
-  if (raw === undefined || raw === null) return null
-  const n = Number(raw)
-  if (!Number.isFinite(n)) return null
-  return n < 0 ? UNBOUNDED : n
-}
 
 const inksOf = (s: string) =>
   s
@@ -91,23 +84,7 @@ export const lorcanaDeckEngine: DeckEngine = {
 
   boardForCard: () => 'main',
 
-  maxCopiesForCard(card, format) {
-    const status = format === 'casual' ? undefined : card.banlist?.[format]
-    if (status === 'banned' || status === 'not_legal') return 0
-    return deckLimit(card) ?? RULES.defaultMaxCopies
-  },
-
-  limitLabel(limit, status) {
-    if (status === 'banned') return 'banned'
-    if (status === 'not_legal') return 'not legal'
-    return `max ${limit}`
-  },
-
-  limitMessage(limit, status) {
-    if (status === 'banned') return 'Card banned in this format'
-    if (status === 'not_legal') return 'Card not legal in this format'
-    return limit === 1 ? 'Only 1 copy allowed' : `${limit}-copy limit reached`
-  },
+  ...banListLimits(RULES.defaultMaxCopies, 'Only 1 copy allowed'),
 
   async deckIssues(deck) {
     const roots = new Set<string>()

@@ -1,5 +1,6 @@
 import { useDatabase } from '~/composables/useDatabase'
-import type { DeckEngine, DeckRules, CardForPlacement, DeckForIssues, DeckIssue } from './types'
+import { banListLimits } from './limits'
+import type { DeckEngine, DeckRules, DeckForIssues, DeckIssue } from './types'
 
 // ============================================================
 // POKÉMON DECK ENGINE — règles de construction :
@@ -24,14 +25,7 @@ const RULES: DeckRules = {
 }
 
 const PK_SAME_NAME = 4
-const UNLIMITED = 999
 
-function deckLimit(card: CardForPlacement): number | null {
-  const raw = card.banlist?.deck_limit
-  if (raw === undefined || raw === null) return null
-  const n = Number(raw)
-  return Number.isFinite(n) ? (n < 0 ? UNLIMITED : n) : null
-}
 
 // ce que les règles lisent d'une carte logique
 interface PkDeckCard {
@@ -113,23 +107,7 @@ export const pokemonDeckEngine: DeckEngine = {
 
   boardForCard: () => 'main',
 
-  maxCopiesForCard(card, format) {
-    const status = format === 'casual' ? undefined : card.banlist?.[format]
-    if (status === 'banned' || status === 'not_legal') return 0
-    return deckLimit(card) ?? RULES.defaultMaxCopies
-  },
-
-  limitLabel(limit, status) {
-    if (status === 'banned') return 'banned'
-    if (status === 'not_legal') return 'not legal'
-    return `max ${limit}`
-  },
-
-  limitMessage(limit, status) {
-    if (status === 'banned') return 'Card banned in this format'
-    if (status === 'not_legal') return 'Card not legal in this format'
-    return `${limit}-copy limit reached`
-  },
+  ...banListLimits(RULES.defaultMaxCopies, '1-copy limit reached'),
 
   async deckIssues(deck) {
     const roots = new Set<string>()
