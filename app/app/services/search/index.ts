@@ -22,7 +22,7 @@ export function searchOptions(game: string): Promise<SearchOptions> {
 }
 
 // filtres propres à YGO (composant searchFilters)
-export { getYgoFilterOptions, type YgoFilterOptions } from './ygo'
+export { getYgoFilterOptions, type YgoFilterOptions } from '~/games/ygo/search'
 
 export type {
   CardSearchResult,

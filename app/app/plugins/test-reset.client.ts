@@ -92,7 +92,7 @@ export default defineNuxtPlugin(() => {
   // base Magic : importe des objets Scryfall (échantillon du spec) avec le
   // vrai importeur, sans réseau
   ;(window as any).__seedMtg = async (items: unknown[]) => {
-    const { importMtg } = await import('~/services/mtgData/sync')
+    const { importMtg } = await import('~/games/mtg/sync')
     const db = (await useDatabase()).cards('mtg')
     let done = false
     return importMtg(
@@ -108,14 +108,14 @@ export default defineNuxtPlugin(() => {
   // base Riftbound : écrit un échantillon RiftHunt (fichier en masse +
   // objets « carte ») avec le vrai importeur, sans réseau
   ;(window as any).__seedRiftbound = async (sample: { bulk: unknown; prints: unknown[] }) => {
-    const { seedRiftbound } = await import('~/services/riftboundData/sync')
+    const { seedRiftbound } = await import('~/games/riftbound/sync')
     return seedRiftbound(sample.bulk as never, sample.prints as never)
   }
 
   // base Lorcana : écrit un échantillon Lorcast (extensions + cartes) avec le
   // vrai importeur, sans réseau
   ;(window as any).__seedLorcana = async (sample: { sets: unknown[]; cards: unknown[] }) => {
-    const { seedLorcana } = await import('~/services/lorcanaData/sync')
+    const { seedLorcana } = await import('~/games/lorcana/sync')
     return seedLorcana(sample.sets as never, sample.cards as never)
   }
 
@@ -127,7 +127,7 @@ export default defineNuxtPlugin(() => {
     cards: unknown[]
     asia?: unknown[]
   }) => {
-    const { seedPokemon, removeAsian } = await import('~/services/pokemonData/sync')
+    const { seedPokemon, removeAsian } = await import('~/games/pokemon/sync')
     if (!sample.asia) await removeAsian((await useDatabase()).cards('pokemon') as never)
     return seedPokemon(sample.sets as never, sample.cards as never, sample.asia as never)
   }

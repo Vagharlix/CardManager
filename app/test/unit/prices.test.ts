@@ -33,14 +33,14 @@ const { listContainerCards, listUnrangedCards, listBinderSlots } = await import(
 )
 const { invalidateSettingsCache, setPriceCurrency, getGlobalSettings, setEnabledGames } =
   await import('~/services/settings')
-const { ygoPriceRows } = await import('~/services/sync')
-const { mtgPriceRows } = await import('~/services/mtgData/import')
-const { fetchMtgPrices } = await import('~/services/mtgData/sync')
-const { mapScryfallRulings, mtgRulings } = await import('~/services/mtgData/rulings')
+const { ygoPriceRows } = await import('~/games/ygo/sync')
+const { mtgPriceRows } = await import('~/games/mtg/import')
+const { fetchMtgPrices } = await import('~/games/mtg/sync')
+const { mapScryfallRulings, mtgRulings } = await import('~/games/mtg/rulings')
 const { riftboundPriceRows, rulingRows, cleanRulingText } = await import(
-  '~/services/riftboundData/import'
+  '~/games/riftbound/import'
 )
-const rbSync = await import('~/services/riftboundData/sync')
+const rbSync = await import('~/games/riftbound/sync')
 const { registerGameModule, unregisterGameModule, gameModule } = await import(
   '~/services/game/modules'
 )

@@ -1,6 +1,6 @@
 # Disney Lorcana
 
-The fourth game (v1.0). Data: Lorcast. Module: `services/game/modules/lorcana.ts`.
+The fourth game (v1.0). Data: Lorcast. Module: `games/lorcana/module.ts`.
 
 ## Card database
 
@@ -13,8 +13,8 @@ The fourth game (v1.0). Data: Lorcast. Module: `services/game/modules/lorcana.ts
 ## Source and updates
 
 - **Lorcast** (`api.lorcast.com/v0`, free, no key, 50–100 ms between requests): `/sets` + `/sets/<code>/cards` (~30 requests, ~5 MB). Real catalogue (Nov 2026): 3,519 printings, 2,741 cards, ~7 s; second pass: 0 writes.
-- `lorcanaData/sync.ts`: at launch at most every 24 h, `/sets` (signature); the catalogue on install, *Force*, a new set, or every `FULL_DAYS` = 7 days (legalities, prices); incremental through fingerprints; prices rewritten with the catalogue (USD only). `refreshLorcanaPrices`: *Update prices now*.
-- `lorcanaData/import.ts`: logical card = normalized full name (typographic dashes and apostrophes unified); default printing = main set, not Enchanted / Epic / Iconic / promo, the oldest; logical-card legality: banned if one printing is, legal if one is (reprints), Infinity missing = legal; `deck_limit` from the text (*up to 99 copies* → 99, *any number of cards named* → -1); rarities *Super_rare* → *Super Rare*.
+- `games/lorcana/sync.ts`: at launch at most every 24 h, `/sets` (signature); the catalogue on install, *Force*, a new set, or every `FULL_DAYS` = 7 days (legalities, prices); incremental through fingerprints; prices rewritten with the catalogue (USD only). `refreshLorcanaPrices`: *Update prices now*.
+- `games/lorcana/import.ts`: logical card = normalized full name (typographic dashes and apostrophes unified); default printing = main set, not Enchanted / Epic / Iconic / promo, the oldest; logical-card legality: banned if one printing is, legal if one is (reprints), Infinity missing = legal; `deck_limit` from the text (*up to 99 copies* → 99, *any number of cards named* → -1); rarities *Super_rare* → *Super Rare*.
 
 ## Images
 
@@ -30,11 +30,11 @@ Full name, printings (Enchanted… named), readable symbols (`{I}` → [Ink], `{
 
 ## Deck
 
-`deck/lorcana.ts`: one zone (60+), four per full name (all printings), `deck_limit`, **at most two inks** (`lorcanaIssues`, code `inks`: the two most present inks are kept, ties in alphabetical order); formats core (default), infinity, casual.
+`games/lorcana/deck.ts`: one zone (60+), four per full name (all printings), `deck_limit`, **at most two inks** (`lorcanaIssues`, code `inks`: the two most present inks are kept, ties in alphabetical order); formats core (default), infinity, casual.
 
 ## Scan
 
-`scan/lorcana.ts`: *205/204 • EN • 1* (also *JA-1*, ZH) → exact printing and language (EN / FR / DE / IT / JA / ZH); otherwise name + version on two lines.
+`games/lorcana/scan.ts`: *205/204 • EN • 1* (also *JA-1*, ZH) → exact printing and language (EN / FR / DE / IT / JA / ZH); otherwise name + version on two lines.
 
 ## Tests
 

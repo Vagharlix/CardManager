@@ -1,9 +1,9 @@
 import type { Component } from 'vue'
-import SearchFilters from '~/components/searchFilters.vue'
-import MtgSearchFilters from '~/components/MtgSearchFilters.vue'
-import RiftboundSearchFilters from '~/components/RiftboundSearchFilters.vue'
-import LorcanaSearchFilters from '~/components/LorcanaSearchFilters.vue'
-import PokemonSearchFilters from '~/components/PokemonSearchFilters.vue'
+import SearchFilters from '~/games/ygo/SearchFilters.vue'
+import MtgSearchFilters from '~/games/mtg/SearchFilters.vue'
+import RiftboundSearchFilters from '~/games/riftbound/SearchFilters.vue'
+import LorcanaSearchFilters from '~/games/lorcana/SearchFilters.vue'
+import PokemonSearchFilters from '~/games/pokemon/SearchFilters.vue'
 
 // ============================================================
 // Morceaux d'interface propres à un jeu (le reste de l'interface est

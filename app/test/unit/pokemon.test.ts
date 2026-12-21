@@ -28,18 +28,18 @@ vi.mock('@tauri-apps/api/core', () => ({
   convertFileSrc: (p: string) => p,
 }))
 
-const imp = await import('~/services/pokemonData/import')
-const sync = await import('~/services/pokemonData/sync')
+const imp = await import('~/games/pokemon/import')
+const sync = await import('~/games/pokemon/sync')
 const { searchCards, countCards, searchOptions } = await import('~/services/search')
 const { getCardDetail } = await import('~/services/card/detail')
 const decks = await import('~/services/decks')
 const collection = await import('~/services/collection')
 const { identifyCard } = await import('~/services/scan')
-const { pkCollectorNumbers, pkNameGuesses } = await import('~/services/scan/pokemon')
+const { pkCollectorNumbers, pkNameGuesses } = await import('~/games/pokemon/scan')
 const { invalidateSettingsCache } = await import('~/services/settings')
 
-type Sets = import('~/services/pokemonData/import').TcgdexSet[]
-type Card = import('~/services/pokemonData/import').TcgdexCard
+type Sets = import('~/games/pokemon/import').TcgdexSet[]
+type Card = import('~/games/pokemon/import').TcgdexCard
 
 const SAMPLE = JSON.parse(
   readFileSync(new URL('./fixtures/tcgdex-sample.json', import.meta.url), 'utf8')

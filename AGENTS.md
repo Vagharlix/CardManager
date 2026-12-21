@@ -40,7 +40,7 @@ CardManager is a trading card collection manager for Yu-Gi-Oh!, Magic: The Gathe
 
 ## Multi-game contract
 
-- Everything that is not a rule of one game is shared by all games: a feature exists for every game or for none. What belongs to one game goes through its module (`app/app/services/game/modules/`). Nothing specific to Yu-Gi-Oh! lives outside its files (`multiGame.test.ts` guards this).
+- Everything that is not a rule of one game is shared by all games: a feature exists for every game or for none. What belongs to one game lives in its folder (`app/app/games/<game>/`) and goes through its module. Nothing specific to Yu-Gi-Oh! lives outside its files (`multiGame.test.ts` guards this).
 - Each game's contract is its document: [Yu-Gi-Oh!](docs/yu-gi-oh.md), [Magic](docs/magic.md), [Riftbound](docs/riftbound.md), [Lorcana](docs/lorcana.md), [Pokémon](docs/pokemon.md). The shared features have theirs: [card data updates](docs/card-data-updates.md), [prices](docs/prices.md), [scan](docs/scan.md), [sharing](docs/sharing.md), [device sync](docs/sync.md), [backups](docs/backup-format.md). Extending a contract needs the owner's approval.
 - Card ids stay stable across card data updates: the collection, decks, storage and shares reference them. A source that changes its ids needs a migration of the references in `user.db`.
 - Magic, Riftbound, Lorcana and Pokémon store one card per printing; the logical card (`card_meta.root`) carries deck limits, collection grouping and share matching.
@@ -68,7 +68,7 @@ The games, the editions of a game and the settings each have one registry: `serv
 
 ## Repository map
 
-- `app/app/` is the front end's source (note the double `app/`): `pages/`, `components/`, `composables/` (`useDatabase.ts`), `services/` (shared services, `game/modules/` with one module per game, the `card/`, `search/`, `deck/`, `scan/` layers and one `*Data/` folder per game's data source), `utils/`, `plugins/test-reset.client.ts` (test hooks). [docs/architecture.md](docs/architecture.md) maps it.
+- `app/app/` is the front end's source (note the double `app/`): `pages/`, `components/`, `composables/` (`useDatabase.ts`), `games/<game>/` (everything one game owns: definition, module, card, deck, search, scan, import and sync, filters), `services/` (shared services, the registries `game/index.ts` and `game/modules/index.ts`, the shared `card/`, `search/`, `deck/`, `scan/` layers), `utils/`, `plugins/test-reset.client.ts` (test hooks). [docs/architecture.md](docs/architecture.md) maps it.
 - `app/test/unit/` holds the Vitest suites on an in-memory SQLite built from the real migrations; [its README](app/test/README.md) says what each proves.
 - `src-tauri/` holds the Rust side: commands, the image cache and its `cardimg` protocol, bulk downloads, the one-connection pool, Google sign-in, `migrations/` (`user/` and one folder per game), and the local Android plugins in `plugins/`.
 - `e2e/` holds the WebdriverIO suite on the real app (npm, not pnpm), with tools outside the suite in `perf/` and `screens/`; [its README](e2e/README.md) says what each scenario proves.

@@ -21,12 +21,12 @@ A game plugs in through its **module** (`GameModule`); the rest of the app is ge
 
 ## 2. Implement
 
-1. **Definition** `services/game/<game>.ts`: vocabulary, `cardDb`, conditions (a subset of NM/LP/MP/HP/DMG), languages, `cardAspect`, `shortLabel`, `foilLabel` if needed; deck zones declared in the `Board` type (`deck/types.ts`).
+1. **Definition** `games/<game>/definition.ts` (one folder `app/app/games/<game>/` holds everything below), registered in `services/game/index.ts`: vocabulary, `cardDb`, conditions (a subset of NM/LP/MP/HP/DMG), languages, `cardAspect`, `shortLabel`, `foilLabel` if needed; deck zones declared in the `Board` type (`deck/types.ts`).
 2. **Card database**: `src-tauri/migrations/<game>/001_initial.sql` providing the shared contract (`cards`, `printings`, `printing_rarities`, `card_meta`, `card_legality`, `card_prices`, `sync_meta`, `card_hashes`, FTS), registered in `src-tauri/src/lib.rs`.
-3. **Data** `services/<game>Data/import.ts` (pure: mapping, logical card, default printing, legalities, fingerprints) + `sync.ts` (download, one transaction, incremental, `sync_meta` inside the transaction); built on `services/cardSource.ts` (`meta`/`setMeta`, `columns`/`CARD_COLS`, `insertRows`, `deleteIds`, `printChanges`, `fullUpdateMeta`, `getJson`/`withRetries`, `pushImageUrls`) rather than copies; requests through `card_data_get` / `card_data_post`, hosts added to `card_sources::card_data_url_allowed` (exact URL in `card_data_post_allowed` for a POST).
-4. **Module** `services/game/modules/<game>.ts` + one line in `modules/index.ts`: `deck` (`deck/<game>.ts`, `deckIssues` for whole-deck rules), `search` (`search/<game>.ts`, on `searchPrintings` for a game stored per printing), `detail` (`card/<game>.ts`), `scan` + `scanZones` (`scan/<game>.ts`), `cardData`, `prices`, `rulings` if the source has them.
+3. **Data** `games/<game>/import.ts` (pure: mapping, logical card, default printing, legalities, fingerprints) + `games/<game>/sync.ts` (download, one transaction, incremental, `sync_meta` inside the transaction); built on `services/cardSource.ts` (`meta`/`setMeta`, `columns`/`CARD_COLS`, `insertRows`, `deleteIds`, `printChanges`, `fullUpdateMeta`, `getJson`/`withRetries`, `pushImageUrls`) rather than copies; requests through `card_data_get` / `card_data_post`, hosts added to `card_sources::card_data_url_allowed` (exact URL in `card_data_post_allowed` for a POST).
+4. **Module** `games/<game>/module.ts` + one line in `services/game/modules/index.ts`: `deck` (`games/<game>/deck.ts`, `deckIssues` for whole-deck rules), `search` (`games/<game>/search.ts`, on `searchPrintings` for a game stored per printing), `detail` (`games/<game>/card.ts`), `scan` + `scanZones` (`games/<game>/scan.ts`), `cardData`, `prices`, `rulings` if the source has them.
 5. **Images**: a branch in `src-tauri/src/card_sources.rs` (`image_source`; an address not derivable from the id → `needs_hint` + hints through `image_sources_set`); a Rust test for refused hints.
-6. **Search filters** (optional): `components/<Game>SearchFilters.vue` on `useFilterPanel`, wired in `utils/gameUi.ts`.
+6. **Search filters** (optional): `games/<game>/SearchFilters.vue` on `useFilterPanel`, wired in `utils/gameUi.ts`.
 7. **Credits**: the source and the trademark in Settings → About (`[data-card-data-credits]`).
 
 ## 3. Wire the tools
