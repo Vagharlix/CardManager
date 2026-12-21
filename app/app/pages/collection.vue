@@ -127,72 +127,15 @@
           </UButtonGroup>
         </div>
 
-        <!-- MOBILE : recherche + filtres en puces -->
-        <div v-if="isAll && isMobile" class="space-y-2 mb-3 shrink-0">
-          <UInput
-            v-model="filters.search"
-            icon="i-lucide-search"
-            placeholder="Search my collection"
-            size="lg"
-            class="w-full"
-            data-mobile-collection-search
-          />
-          <div class="flex gap-2 overflow-x-auto no-scrollbar">
-            <UButton
-              :variant="filters.onlyTrade ? 'solid' : 'outline'"
-              color="neutral"
-              icon="i-lucide-repeat"
-              label="For trade"
-              class="rounded-full shrink-0"
-              data-mobile-only-trade
-              @click="toggleOnlyTrade"
-            />
-            <UButton
-              variant="outline"
-              color="neutral"
-              icon="i-lucide-inbox"
-              :label="`Unsorted · ${unsortedCount}`"
-              class="rounded-full shrink-0"
-              @click="selectContainer(UNSORTED_ID)"
-            />
-            <USelect
-              v-model="filters.sort"
-              :items="sortItems"
-              icon="i-lucide-arrow-up-down"
-              variant="outline"
-              class="rounded-full shrink-0 w-40"
-            />
-          </div>
-        </div>
-
         <!-- filtres de « toute ma collection » -->
-        <div v-if="isAll && !isMobile" class="flex flex-wrap items-center gap-2 mb-4 shrink-0">
-          <UInput
-            id="collection-search"
-            v-model="filters.search"
-            icon="i-lucide-search"
-            placeholder="Search by name"
-            size="sm"
-            class="w-56"
-          />
-          <USelect
-            id="collection-sort"
-            v-model="filters.sort"
-            :items="sortItems"
-            size="sm"
-            class="w-44"
-          >
-            <template #item="{ item }">
-              <span :data-select-value="item.value">{{ item.label }}</span>
-            </template>
-          </USelect>
-          <USwitch
-            id="collection-only-trade"
-            v-model="filters.onlyTrade"
-            size="sm"
-            label="For trade only"
-          />
-        </div>
+        <CollectionFilters
+          v-if="isAll"
+          v-model:search="filters.search"
+          v-model:sort="filters.sort"
+          v-model:only-trade="filters.onlyTrade"
+          :unsorted-count="unsortedCount"
+          @unsorted="selectContainer(UNSORTED_ID)"
+        />
 
         <!-- contenu -->
         <div id="container-content" class="flex-1 min-h-0 overflow-hidden">
@@ -208,74 +151,22 @@
             @add="onBinderSlotClick"
           />
 
-          <!-- vue grille / liste (non rangées + deckbox + bulk box) : seules les
-               lignes visibles sont dessinées (VirtualGrid). Clé = ce qui est
-               affiché : changer de rangement ou de filtre repart du haut, un
-               rechargement (ajout, retrait) garde la position. -->
-          <div
-            v-else-if="!loading && !cards.length"
-            class="flex flex-col items-center justify-center text-center py-20 text-muted"
-          >
-            <UIcon name="i-lucide-inbox" class="text-4xl mb-3" />
-            <p>{{ emptyMessage }}</p>
-          </div>
-
-          <VirtualGrid
-            v-else-if="view === 'grid'"
-            :key="`grid:${listKey}`"
-            class="h-full"
-            :items="cards"
-            :item-key="cardKey"
-            :columns="GRID_COLUMNS"
-            :gap="12"
-          >
-            <template #default="{ item: c }">
-              <CollectionCard
-                view="grid"
-                :game="c.game"
-                :display-id="c.displayId"
-                :name="c.name"
-                :total-qty="c.totalQty"
-                :trade-qty="c.tradeQty"
-                :value="priceLabel(c.value)"
-                :select-mode="selectMode"
-                :selected="selectedCards.has(c.displayId)"
-                :removable="!isVirtual"
-                :always-show-actions="isMobile"
-                @open="openCard(c)"
-                @toggle="toggleCard(c)"
-                @unassign="askUnassign(c)"
-              />
-            </template>
-          </VirtualGrid>
-
-          <VirtualGrid
+          <!-- vue grille / liste (non rangées + deckbox + bulk box) -->
+          <CollectionCardList
             v-else
-            :key="`list:${listKey}`"
-            class="h-full"
-            :items="cards"
-            :item-key="cardKey"
-            :gap="4"
-            :estimate="() => 64"
-          >
-            <template #default="{ item: c }">
-              <CollectionCard
-                view="list"
-                :game="c.game"
-                :display-id="c.displayId"
-                :name="c.name"
-                :total-qty="c.totalQty"
-                :trade-qty="c.tradeQty"
-                :value="priceLabel(c.value)"
-                :select-mode="false"
-                :selected="false"
-                :removable="!isVirtual"
-                :always-show-actions="isMobile"
-                @open="openCard(c)"
-                @unassign="askUnassign(c)"
-              />
-            </template>
-          </VirtualGrid>
+            :cards="cards"
+            :view="view"
+            :list-key="listKey"
+            :loading="loading"
+            :empty-message="emptyMessage"
+            :select-mode="selectMode"
+            :selected-cards="selectedCards"
+            :removable="!isVirtual"
+            :price-label="priceLabel"
+            @open="openCard"
+            @toggle="toggleCard"
+            @unassign="askUnassign"
+          />
         </div>
       </template>
     </div>
@@ -295,40 +186,14 @@
     <!-- sélecteur de carte non rangée pour un slot de binder -->
     <UnsortedCardPicker v-model:open="binderPickerOpen" :game="GAME" @pick="onBinderCardPick" />
 
-    <UModal v-model:open="unassignOpen" title="Remove from this storage?">
-      <template #body>
-        <div class="space-y-3">
-          <p class="text-sm text-muted">
-            Remove “{{ pendingUnassign?.name }}” from this storage. The card(s) will become unsorted
-            again.
-          </p>
-          <div v-if="(pendingUnassign?.totalQty ?? 0) > 1">
-            <p class="text-sm text-muted mb-1">Quantity to remove</p>
-            <UInput
-              v-model.number="unassignQty"
-              type="number"
-              min="1"
-              :max="pendingUnassign?.totalQty"
-              size="sm"
-              class="w-32"
-            />
-          </div>
-        </div>
-      </template>
-      <template #footer="{ close }">
-        <div class="flex gap-2 justify-end w-full">
-          <UButton label="Cancel" color="neutral" variant="ghost" @click="close" />
-          <UButton
-            id="unassign-confirm"
-            label="Remove"
-            color="error"
-            icon="i-lucide-folder-minus"
-            :loading="unassignBusy"
-            @click="confirmUnassign"
-          />
-        </div>
-      </template>
-    </UModal>
+    <CollectionUnassignModal
+      v-model:open="unassignOpen"
+      :game="GAME"
+      :card="pendingUnassign"
+      :container-id="selectedId"
+      :container-type="currentType"
+      @removed="reload"
+    />
   </AppPage>
 </template>
 
@@ -343,7 +208,6 @@ import {
   clearBinderSlotById,
   assignCardToBinderSlot,
   assignCardToContainer,
-  unassignCardFromContainer,
   type ContainerListItem,
   type ContainerWithCapacity,
   type ContainerCard,
@@ -372,15 +236,8 @@ function selectFromMobileList(id: string) {
   mobileTab.value = 'cards'
   selectContainer(id)
 }
-function toggleOnlyTrade() {
-  filters.onlyTrade = !filters.onlyTrade
-}
 
 const view = ref<'grid' | 'list'>('grid')
-// colonnes de la grille selon la largeur de la fenêtre (anciennes classes
-// grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8)
-const GRID_COLUMNS = { base: 3, sm: 4, md: 5, lg: 6, xl: 8 }
-const cardKey = (c: ContainerCard) => c.rootId
 function setView(v: 'grid' | 'list') {
   view.value = v
 }
@@ -398,12 +255,6 @@ const cards = shallowRef<(ContainerCard & { tradeQty?: number })[]>([])
 
 // filtres de la vue « toute ma collection »
 const filters = reactive({ search: '', sort: 'name' as CollectionSort, onlyTrade: false })
-const sortItems = [
-  { label: 'Name', value: 'name' },
-  { label: 'Quantity', value: 'quantity' },
-  { label: 'Recently added', value: 'recent' },
-  { label: 'Value', value: 'value' },
-]
 const binderSlots = shallowRef<BinderSlotCard[]>([])
 
 const detailOpen = ref(false)
@@ -420,8 +271,6 @@ const containersWithCap = ref<ContainerWithCapacity[]>([])
 // retrait
 const unassignOpen = ref(false)
 const pendingUnassign = ref<ContainerCard | null>(null)
-const unassignQty = ref(1)
-const unassignBusy = ref(false)
 
 // placement dans un slot de binder
 const binderPickerOpen = ref(false)
@@ -614,35 +463,7 @@ async function onBatchRange(payload: {
 // ── retrait (deckbox / bulk box) ──
 function askUnassign(c: ContainerCard) {
   pendingUnassign.value = c
-  unassignQty.value = c.totalQty
   unassignOpen.value = true
-}
-
-async function confirmUnassign() {
-  const c = pendingUnassign.value
-  if (!c || !currentType.value) return
-  unassignBusy.value = true
-  try {
-    const removed = await unassignCardFromContainer(
-      GAME,
-      c.displayId,
-      selectedId.value,
-      currentType.value,
-      unassignQty.value
-    )
-    unassignOpen.value = false
-    toast.add({
-      title: removed > 0 ? `${removed} card(s) removed` : 'Nothing to remove',
-      icon: 'i-lucide-check',
-      color: removed > 0 ? 'success' : 'warning',
-    })
-    await reload()
-  } catch {
-    toast.add({ title: 'Could not remove the card', color: 'error' })
-  } finally {
-    unassignBusy.value = false
-    pendingUnassign.value = null
-  }
 }
 
 // ── binder ──
