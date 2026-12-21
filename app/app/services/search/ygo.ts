@@ -1,6 +1,6 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { ygoDeckEngine } from '~/services/deck/ygo'
-import { NUMERIC_OPS, ftsMatch, orderClause, resolvedSort } from './common'
+import { ftsMatch, numericFilter, orderClause, resolvedSort } from './common'
 import type {
   CardSearchEngine,
   CardSearchResult,
@@ -102,11 +102,7 @@ function buildQuery(p: SearchParams): QueryParts {
     ['linkRating', 'link_value'],
   ]
   for (const [key, column] of numerics) {
-    const nf = f[key] as NumericFilter | undefined
-    if (nf && NUMERIC_OPS.has(nf.op) && Number.isFinite(nf.value)) {
-      params.push(nf.value)
-      conditions.push(`d.${column} ${nf.op} ?`)
-    }
+    numericFilter(`d.${column}`, f[key] as NumericFilter | undefined, conditions, params)
   }
 
   // ── link markers (must have all selected) ─────────────────

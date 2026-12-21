@@ -67,6 +67,7 @@
 </template>
 
 <script setup lang="ts">
+import { useFilterPanel } from '~/composables/useFilterPanel'
 import { RB_SUPERTYPES, type RiftboundFilters } from '~/services/search/riftbound'
 import { RB_DOMAINS, RB_TYPES } from '~/services/riftboundData/import'
 
@@ -78,8 +79,9 @@ import { RB_DOMAINS, RB_TYPES } from '~/services/riftboundData/import'
 const props = defineProps<{ modelValue: RiftboundFilters }>()
 const emit = defineEmits<{ 'update:modelValue': [value: RiftboundFilters] }>()
 
-const local = reactive<RiftboundFilters>({ ...props.modelValue })
-watch(local, () => emit('update:modelValue', { ...local }), { deep: true })
+const { local, toggle, hasActiveFilters, reset } = useFilterPanel(props.modelValue, (v) =>
+  emit('update:modelValue', v)
+)
 
 const DOMAIN_ITEMS = [...RB_DOMAINS, 'Colorless']
 const sections = [
@@ -97,24 +99,8 @@ function toggleDomain(d: string) {
     local.colorless = local.colorless ? undefined : true
     return
   }
-  const list = new Set(local.domains ?? [])
-  if (list.has(d)) list.delete(d)
-  else list.add(d)
-  local.domains = list.size ? [...list] : undefined
+  toggle('domains', d)
 }
 
-function toggleType(t: string) {
-  const list = new Set(local.types ?? [])
-  if (list.has(t)) list.delete(t)
-  else list.add(t)
-  local.types = list.size ? [...list] : undefined
-}
-
-const hasActiveFilters = computed(() =>
-  Object.values(local).some((v) => (Array.isArray(v) ? v.length > 0 : v != null))
-)
-
-function reset() {
-  for (const key of Object.keys(local) as (keyof RiftboundFilters)[]) delete local[key]
-}
+const toggleType = (t: string) => toggle('types', t)
 </script>

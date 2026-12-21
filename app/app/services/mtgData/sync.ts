@@ -3,6 +3,8 @@ import { useDatabase } from '~/composables/useDatabase'
 import { syncError, isSyncing } from '~/services/cardDataProgress'
 import type { CardDataReport } from '~/services/game/modules'
 import {
+  CARD_COLS,
+  columns,
   insertRows,
   meta,
   recentEnough as recentWithin,
@@ -80,43 +82,15 @@ export async function localMtgVersion(): Promise<string | null> {
   return meta((await useDatabase()).cards('mtg'), 'db_version')
 }
 
-const CARD_COLS = ['id', 'name', 'image_url', 'image_url_small', 'image_url_cropped', 'legal_text']
-const PRINT_COLS = [
-  'card_id',
-  'oracle_id',
-  'set_code',
-  'set_name',
-  'set_type',
-  'collector_number',
-  'rarity',
-  'released_at',
-  'lang',
-  'layout',
-  'finishes',
-  'artist',
-  'illustration_id',
-  'promo',
-  'variation',
-]
+const PRINT_COLS = columns(`
+  card_id, oracle_id, set_code, set_name, set_type, collector_number, rarity, released_at,
+  lang, layout, finishes, artist, illustration_id, promo, variation
+`)
 const META_COLS = ['card_id', 'root', 'type']
-const ORACLE_COLS = [
-  'oracle_id',
-  'name',
-  'default_print',
-  'mana_cost',
-  'cmc',
-  'type_line',
-  'oracle_text',
-  'power',
-  'toughness',
-  'loyalty',
-  'defense',
-  'colors',
-  'color_identity',
-  'keywords',
-  'reserved',
-  'deck_limit',
-]
+const ORACLE_COLS = columns(`
+  oracle_id, name, default_print, mana_cost, cmc, type_line, oracle_text, power,
+  toughness, loyalty, defense, colors, color_identity, keywords, reserved, deck_limit
+`)
 
 interface ImportStats {
   prints: number

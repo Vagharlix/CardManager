@@ -1,3 +1,4 @@
+import { columns } from '~/services/cardSource'
 import { hashString } from '~/utils/hash'
 import { priceNumber, type PriceWrite } from '~/services/priceRows'
 
@@ -289,42 +290,14 @@ export function readableText(text: string | null): string | null {
   return text.replace(/\{([A-Z0-9]+)\}/g, (_all, code: string) => SYMBOLS[code] ?? `[${code}]`)
 }
 
-export const CARD_COLS = ['id', 'name', 'image_url', 'image_url_small', 'image_url_cropped', 'legal_text']
-export const PRINT_COLS = [
-  'card_id',
-  'root',
-  'set_code',
-  'set_name',
-  'collector_number',
-  'rarity',
-  'lang',
-  'artist',
-  'flavor',
-  'tcgplayer_id',
-  'released_at',
-  'layout',
-  'image_hint',
-]
-export const CARD_ROW_COLS = [
-  'root',
-  'name',
-  'version',
-  'full_name',
-  'default_print',
-  'type',
-  'types',
-  'inks',
-  'cost',
-  'inkable',
-  'strength',
-  'willpower',
-  'lore',
-  'move_cost',
-  'classifications',
-  'keywords',
-  'text',
-  'deck_limit',
-]
+export const PRINT_COLS = columns(`
+  card_id, root, set_code, set_name, collector_number, rarity, lang, artist, flavor,
+  tcgplayer_id, released_at, layout, image_hint
+`)
+export const CARD_ROW_COLS = columns(`
+  root, name, version, full_name, default_print, type, types, inks, cost, inkable,
+  strength, willpower, lore, move_cost, classifications, keywords, text, deck_limit
+`)
 
 export function cardColumns(p: PrintRow, c: CardRow | undefined): unknown[] {
   return [p.id, c?.fullName ?? p.root, p.imageHint, null, null, c?.text ?? null]

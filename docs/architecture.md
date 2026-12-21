@@ -43,13 +43,13 @@ CardManager/                  # repository Vagharlix/CardManager (formerly card-
 │   └── app/                  # ⚠️ DOUBLE app/: THE REAL SOURCE is here
 │       ├── pages/            # collection.vue (storage too), search.vue, decks/, scan.vue, share.vue, settings.vue, index.vue → /collection
 │       ├── components/
-│       ├── composables/      # useDatabase.ts (not in services/), useSettings.ts, useCurrentGame.ts, useDeviceSync.ts, useCardImage.ts…
+│       ├── composables/      # useDatabase.ts (not in services/), useSettings.ts, useCurrentGame.ts, useDeviceSync.ts, useCardImage.ts, useFilterPanel.ts (state of every game's search filter panel)…
 │       ├── services/
 │       │   ├── game/         # game definitions (types, common, one per game) and modules/ (one module per game; index.ts = registry)
-│       │   ├── card/ search/ deck/ scan/   # one file per game per layer, plus the shared layer (meta.ts, common.ts, types.ts…)
+│       │   ├── card/ search/ deck/ scan/   # one file per game per layer, plus the shared layer (meta.ts, search/common.ts with the per-printing search, deck/limits.ts, types.ts…)
 │       │   ├── mtgData/ riftboundData/ lorcanaData/ pokemonData/   # import.ts (pure) + sync.ts per source; sync.ts at the root = Yu-Gi-Oh!
 │       │   ├── cardData.ts, cardDataQueue.ts, cardDataProgress.ts  # card database updates (router, queue, progress)
-│       │   ├── cardSource.ts       # helpers every source's sync.ts uses: sync_meta, batched INSERT/DELETE, retries on 429/50x, card_data_get, image URLs sent to Rust
+│       │   ├── cardSource.ts       # helpers every source uses: sync_meta, column lists, batched INSERT/DELETE, print diff by fingerprint, retries on 429/50x, card_data_get, image URLs sent to Rust
 │       │   ├── prices.ts, priceRows.ts, rulings.ts                 # prices, rows written by sources (leaf module), rulings
 │       │   ├── collection.ts, containers.ts, deckLink.ts, settings.ts, backup.ts, appInfo.ts
 │       │   ├── share/        # codec.ts (CMSHARE), frames.ts (animated QR), index.ts

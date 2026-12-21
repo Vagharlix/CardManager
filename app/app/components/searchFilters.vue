@@ -116,6 +116,7 @@
 </template>
 
 <script setup lang="ts">
+import { useFilterPanel } from '~/composables/useFilterPanel'
 import { getYgoFilterOptions, type YgoFilters, type YgoFilterOptions } from '~/services/search'
 
 // ============================================================
@@ -140,10 +141,9 @@ onMounted(async () => {
 
 const emit = defineEmits<{ 'update:modelValue': [value: YgoFilters] }>()
 
-// copie locale modifiable, synchronisée vers le parent
-const local = reactive<YgoFilters>({ ...props.modelValue })
-
-watch(local, () => emit('update:modelValue', { ...local }), { deep: true })
+const { local, toggle, hasActiveFilters, reset } = useFilterPanel(props.modelValue, (v) =>
+  emit('update:modelValue', v)
+)
 
 const categoryItems = ['Monster', 'Spell', 'Trap']
 const BANLIST = ['Forbidden', 'Limited', 'Semi-Limited']
@@ -153,23 +153,4 @@ const sections = [
   { label: 'Properties', value: 'props', slot: 'props' },
   { label: 'Stats', value: 'stats', slot: 'stats' },
 ]
-
-// coche/décoche une valeur dans un filtre tableau (monsterTypes, spellTrapTypes)
-function toggle(key: 'monsterTypes' | 'spellTrapTypes', value: string) {
-  const arr = local[key] ? [...local[key]!] : []
-  const i = arr.indexOf(value)
-  if (i >= 0) arr.splice(i, 1)
-  else arr.push(value)
-  local[key] = arr.length ? arr : undefined
-}
-
-const hasActiveFilters = computed(() =>
-  Object.values(local).some((v) => (Array.isArray(v) ? v.length > 0 : v != null))
-)
-
-function reset() {
-  for (const key of Object.keys(local) as (keyof YgoFilters)[]) {
-    delete local[key]
-  }
-}
 </script>

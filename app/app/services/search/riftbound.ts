@@ -1,13 +1,14 @@
 import { useDatabase } from '~/composables/useDatabase'
 import { riftboundDeckEngine } from '~/services/deck/riftbound'
-import { NUMERIC_OPS, ftsMatch, orderClause, resolvedSort } from './common'
-import type {
-  CardSearchEngine,
-  CardSearchResult,
-  NumericFilter,
-  SearchOptions,
-  SearchParams,
-} from './types'
+import {
+  countPrintings,
+  ftsMatch,
+  numericFilter,
+  printingQuery,
+  searchPrintings,
+  type PrintingTables,
+} from './common'
+import type { CardSearchEngine, NumericFilter, SearchOptions, SearchParams } from './types'
 
 // ============================================================
 // RECHERCHE RIFTBOUND — une ligne par carte logique (rb_cards), montrée
@@ -16,6 +17,15 @@ import type {
 // ou texte + étiquettes), filtres : domaines, types, supertype, coût en
 // énergie, puissance ; filtres communs : extension, rareté, format ; tri.
 // ============================================================
+
+const TABLES: PrintingTables = {
+  game: 'riftbound',
+  cards: 'rb_cards',
+  prints: 'rb_prints',
+  key: 'oracle_id',
+  name: 'o.name',
+  shown: 'ASC',
+}
 
 export interface RiftboundFilters {
   domains?: string[] // la carte a tous ces domaines
@@ -34,13 +44,6 @@ const DOMAINS = new Set(['Fury', 'Calm', 'Mind', 'Body', 'Chaos', 'Order'])
 // texte libre → requête FTS5 sûre (« kai sa » trouve Kai'Sa ; cf. search/common)
 function rbFtsQuery(text: string, field: 'name' | 'effect'): string | null {
   return ftsMatch(text, field === 'effect' ? '{text tags}' : 'name')
-}
-
-function numeric(column: string, f: NumericFilter | undefined, out: string[], params: unknown[]) {
-  if (f && NUMERIC_OPS.has(f.op) && Number.isFinite(f.value)) {
-    out.push(`${column} ${f.op} ?`)
-    params.push(f.value)
-  }
 }
 
 function buildQuery(p: SearchParams) {
@@ -69,8 +72,8 @@ function buildQuery(p: SearchParams) {
     conditions.push(`o.supertype = ?`)
     params.push(f.supertype)
   }
-  numeric('o.energy', f.energy, conditions, params)
-  numeric('o.might', f.might, conditions, params)
+  numericFilter('o.energy', f.energy, conditions, params)
+  numericFilter('o.might', f.might, conditions, params)
   const printConds: string[] = []
   const printParams: unknown[] = []
   if (common.set) {
@@ -81,67 +84,23 @@ function buildQuery(p: SearchParams) {
     printConds.push(`p.rarity = ? COLLATE NOCASE`)
     printParams.push(common.rarity)
   }
-  if (printConds.length) {
-    conditions.push(`EXISTS (SELECT 1 FROM rb_prints p WHERE p.oracle_id = o.oracle_id AND ${printConds.join(' AND ')})`)
-    params.push(...printParams)
-  }
-  if (common.format) {
-    conditions.push(`NOT EXISTS (SELECT 1 FROM card_legality l
-      WHERE l.card_id = o.oracle_id AND l.format = ? AND l.status IN ('banned', 'not_legal'))`)
-    params.push(common.format)
-  }
-  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
-  return {
+  // nom exact d'abord, puis le nom avant la virgule (« Jinx » → « Jinx, … »)
+  const exact = (p.query ?? '').trim()
+  return printingQuery(TABLES, {
     ftsJoin,
-    where,
+    conditions,
     params,
-    ranked: !!match,
-    exact: (p.query ?? '').trim(),
+    rank: match ? 'rb_cards_fts.rank' : undefined,
+    exactFirst: match ? `(o.name = ? COLLATE NOCASE) DESC, (o.name LIKE ? || ',%') DESC` : undefined,
+    exactParams: [exact, exact],
     printConds,
     printParams,
-  }
-}
-
-const FIRST_RELEASE = `(SELECT MIN(r.released_at) FROM rb_prints r WHERE r.oracle_id = o.oracle_id)`
-
-async function search(p: SearchParams): Promise<CardSearchResult[]> {
-  const db = (await useDatabase()).cards('riftbound')
-  const { ftsJoin, where, params, ranked, exact, printConds, printParams } = buildQuery(p)
-  // nom exact d'abord, puis le nom avant la virgule (« Jinx » → « Jinx, … »)
-  const sort = resolvedSort(p, ranked)
-  const order = orderClause(sort, {
-    name: 'o.name',
-    released: FIRST_RELEASE,
-    rank: ranked ? 'rb_cards_fts.rank' : undefined,
-    exactFirst: ranked ? `(o.name = ? COLLATE NOCASE) DESC, (o.name LIKE ? || ',%') DESC` : undefined,
+    format: common.format,
   })
-  const shown = printConds.length
-    ? `COALESCE((SELECT p.card_id FROM rb_prints p WHERE p.oracle_id = o.oracle_id AND ${printConds.join(' AND ')}
-         ORDER BY (p.card_id = o.default_print) DESC, p.released_at ASC LIMIT 1), o.default_print)`
-    : 'o.default_print'
-  const rows = await db.select<{ id: string; name: string }[]>(
-    `SELECT ${shown} AS id, o.name FROM rb_cards o ${ftsJoin} ${where}
-     ORDER BY ${order} LIMIT ? OFFSET ?`,
-    [
-      ...(printConds.length ? printParams : []),
-      ...params,
-      ...(sort === 'relevance' && ranked ? [exact, exact] : []),
-      p.limit ?? 48,
-      p.offset ?? 0,
-    ]
-  )
-  return rows.map((r) => ({ game: 'riftbound', id: r.id, name: r.name, imageUrl: '' }))
 }
 
-async function count(p: SearchParams): Promise<number> {
-  const db = (await useDatabase()).cards('riftbound')
-  const { ftsJoin, where, params } = buildQuery(p)
-  const rows = await db.select<{ n: number }[]>(
-    `SELECT COUNT(*) AS n FROM rb_cards o ${ftsJoin} ${where}`,
-    params
-  )
-  return rows[0]?.n ?? 0
-}
+const search = (p: SearchParams) => searchPrintings(TABLES, buildQuery(p), p)
+const count = (p: SearchParams) => countPrintings(TABLES, buildQuery(p))
 
 // extensions présentes dans la base (filtre « Set »), les plus récentes d'abord
 async function riftboundSets(): Promise<{ code: string; name: string }[]> {

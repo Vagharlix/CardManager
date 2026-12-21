@@ -1,3 +1,4 @@
+import { columns } from '~/services/cardSource'
 import { hashString } from '~/utils/hash'
 
 // ============================================================
@@ -261,37 +262,14 @@ export function printHash(p: PrintRow, o: OracleRow | undefined, isDefault: bool
 
 // ── colonnes écrites (sync.ts) ──────────────────────────────
 
-export const CARD_COLS = ['id', 'name', 'image_url', 'image_url_small', 'image_url_cropped', 'legal_text']
-export const PRINT_COLS = [
-  'card_id',
-  'oracle_id',
-  'set_code',
-  'set_name',
-  'collector_number',
-  'riftbound_id',
-  'rarity',
-  'variant',
-  'printed_name',
-  'artist',
-  'flavour',
-  'finishes',
-  'released_at',
-  'orientation',
-]
-export const ORACLE_COLS = [
-  'oracle_id',
-  'name',
-  'default_print',
-  'type',
-  'supertype',
-  'domains',
-  'energy',
-  'power',
-  'might',
-  'tags',
-  'keywords',
-  'text',
-]
+export const PRINT_COLS = columns(`
+  card_id, oracle_id, set_code, set_name, collector_number, riftbound_id, rarity, variant,
+  printed_name, artist, flavour, finishes, released_at, orientation
+`)
+export const ORACLE_COLS = columns(`
+  oracle_id, name, default_print, type, supertype, domains, energy, power, might, tags,
+  keywords, text
+`)
 
 export function cardColumns(p: PrintRow): unknown[] {
   return [p.id, p.name, p.image, p.image, null, p.text]
