@@ -29,48 +29,15 @@
     </template>
     <!-- panneau de recherche dans la sidebar -->
     <template #sidebar>
-      <div class="flex flex-col h-full">
-        <div class="flex gap-2 mb-3 shrink-0">
-          <UInput
-            id="deck-search-input"
-            v-model="query"
-            placeholder="Card name…"
-            icon="i-lucide-search"
-            class="flex-1"
-            size="sm"
-          />
-        </div>
-        <div class="flex-1 min-h-0 overflow-y-auto">
-          <CardDataPending v-if="!results.length" :game="GAME" />
-          <div v-if="searching" class="text-center text-xs text-muted py-4">Searching…</div>
-          <div v-else-if="!results.length && query" class="text-center text-xs text-dimmed py-4">
-            No results
-          </div>
-          <div v-else class="grid grid-cols-3 gap-2">
-            <div v-for="r in results" :key="r.id" class="relative group">
-              <button
-                :data-search-card-id="r.id"
-                class="deck-search-result block w-full"
-                @click="addCard(r)"
-                @contextmenu.prevent="showInfo(r.id)"
-              >
-                <div
-                  class="aspect-card rounded overflow-hidden border border-transparent group-hover:border-primary transition-colors"
-                >
-                  <ArtThumb :passcode="r.id" class="w-full h-full object-cover" />
-                </div>
-              </button>
-              <div
-                v-if="ownedIds.has(r.id)"
-                class="absolute top-0.5 left-0.5 size-4 rounded-full bg-success text-inverted flex items-center justify-center"
-                title="You own this card"
-              >
-                <UIcon name="i-lucide-check" class="text-[10px]" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <DeckSearchPanel
+        v-model:query="query"
+        :game="GAME"
+        :results="results"
+        :searching="searching"
+        :owned-ids="ownedIds"
+        @add="addCard"
+        @info="showInfo"
+      />
     </template>
 
     <!-- zones du deck + panneau d'aperçu -->
@@ -152,42 +119,12 @@
         </div>
 
         <div class="flex-1 min-h-0 overflow-y-auto space-y-5 pr-1">
-          <!-- bandeau récapitulatif des infractions banlist -->
-          <UAlert
-            v-if="!validation.valid"
-            color="error"
-            variant="soft"
-            icon="i-lucide-ban"
-            data-banlist-alert
-            :title="`${validation.violations.length} card(s) over the ${format.toUpperCase()} limits`"
-          >
-            <template #description>
-              <ul class="text-xs mt-1 space-y-0.5">
-                <li v-for="v in validation.violations" :key="v.rootId">
-                  {{ v.name }} — {{ v.quantity }} in deck, {{ statusLabel(v) }}
-                </li>
-              </ul>
-            </template>
-          </UAlert>
-
-          <!-- règles du deck entier (moteur du jeu : identité, zones…) -->
-          <UAlert
-            v-if="issues.length"
-            color="warning"
-            variant="soft"
-            icon="i-lucide-triangle-alert"
-            data-deck-issues
-            :data-issue-count="issues.length"
-            :title="issues.length === 1 ? 'This deck is not legal yet' : `${issues.length} deck rules not met`"
-          >
-            <template #description>
-              <ul class="text-xs mt-1 space-y-0.5">
-                <li v-for="i in issues" :key="i.code + i.message" :data-deck-issue="i.code">
-                  {{ i.message }}
-                </li>
-              </ul>
-            </template>
-          </UAlert>
+          <DeckAlerts
+            :game="GAME"
+            :format="format"
+            :validation="validation"
+            :issues="issues"
+          />
 
           <!-- une zone par board du moteur de deck du jeu -->
           <template v-for="b in engine.rules.boards" :key="b.id">
@@ -254,12 +191,11 @@
 </template>
 
 <script setup lang="ts">
-import { searchCards, type CardSearchResult } from '~/services/search'
+import type { CardSearchResult } from '~/services/search'
 import { ownedCardIds } from '~/services/collection'
 import {
   getDeck,
   getDeckState,
-  deckSearchMeta,
   addCardToDeck,
   removeCardFromDeck,
   updateDeckMeta,
@@ -273,7 +209,6 @@ import {
   type DeckCard,
   type DeckValidation,
   type RootLimit,
-  type SearchCardMeta,
   type AddResult,
 } from '~/services/decks'
 import {
@@ -322,9 +257,8 @@ let limits = new Map<string, RootLimit>()
 const format = ref<string>(engine.rules.defaultFormat)
 const formatItems = engine.rules.formats.map((f) => ({ label: f.label, value: f.id }))
 
-const query = ref('')
-const results = ref<CardSearchResult[]>([])
-const searching = ref(false)
+// recherche de cartes à ajouter (panneau latéral / panneau du bas)
+const { query, results, searching, metaOf } = useDeckCardSearch(GAME)
 
 // aperçu desktop
 const showPreview = ref(true)
@@ -458,30 +392,6 @@ async function refreshOwned() {
   await refreshContents()
 }
 
-// ce qu'il faut savoir des résultats de recherche pour les ajouter sur place
-let searchMeta = new Map<string, SearchCardMeta>()
-
-watchDebounced(
-  query,
-  async () => {
-    if (!query.value.trim()) {
-      results.value = []
-      return
-    }
-    searching.value = true
-    try {
-      results.value = await searchCards(GAME, { query: query.value, field: 'name', limit: 30 })
-    } finally {
-      searching.value = false
-    }
-    const ids = results.value.map((r) => r.id)
-    deckSearchMeta(GAME, ids)
-      .then((m) => (searchMeta = m))
-      .catch(() => {})
-  },
-  { debounce: 300 }
-)
-
 // clic gauche sur une carte (deck ou recherche) :
 // desktop → panneau d'aperçu ; mobile → slideover détail
 function onCardClick(cardId: string) {
@@ -499,13 +409,8 @@ function showInfo(cardId: string) {
   onCardClick(cardId)
 }
 
-// libellé de la limite pour une infraction
-function statusLabel(v: { formatStatus: string | null; limit: number }): string {
-  return engine.limitLabel(v.limit, v.formatStatus)
-}
-
 async function addCard(r: CardSearchResult) {
-  const meta = searchMeta.get(r.id)
+  const meta = metaOf(r.id)
   if (!meta) {
     // pas encore d'informations sur ce résultat : ajout classique
     const res = await addCardToDeck(deckId.value, GAME, r.id, undefined, undefined, {
