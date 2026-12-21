@@ -1,0 +1,9 @@
+{
+  // tests unitaires vérifiés avec la même rigueur que l'app (pnpm typecheck)
+  "extends": "../.nuxt/tsconfig.app.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "tsBuildInfoFile": "../.nuxt/cache/typecheck/tsconfig.test.tsbuildinfo"
+  },
+  "include": ["../.nuxt/nuxt.d.ts", "../app/**/*", "./**/*.ts"]
+}

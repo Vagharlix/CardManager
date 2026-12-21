@@ -55,7 +55,7 @@ const intlNames = () =>
   new Map(Object.entries(ASIA.names).map(([lang, byId]) => [lang, new Map(Object.entries(byId))]))
 
 // source TCGdex simulée : international + noms + asiatique
-function source(opts: { asian?: Catalog[] } = {}): import('~/games/pokemon/sync').PokemonSource {
+function source(opts: { asian?: Catalog[] } = {}): typeof import('~/games/pokemon/sync').tcgdexSource {
   const asian = opts.asian ?? clone(ASIA.catalogs)
   return {
     sets: async () => clone(SAMPLE.sets),

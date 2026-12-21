@@ -15,7 +15,7 @@ vi.mock('~/composables/useDatabase', () => ({
 }))
 
 const { writeYgoUpdate, syncYgo, cardHash } = await import('~/games/ygo/sync')
-type YgoApiCard = import('~/games/ygo/sync').YgoApiCard
+type YgoApiCard = Parameters<typeof cardHash>[0]
 
 function card(
   id: number,

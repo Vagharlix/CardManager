@@ -9,8 +9,7 @@
     "@nuxt/fonts",
     "@nuxt/icon",
     "@nuxtjs/color-mode",
-    // outils : vue-tsc sert à `nuxt typecheck`, prettier à l'éditeur (.prettierrc)
-    "vue-tsc",
+    // outil : prettier sert à l'éditeur (.prettierrc)
     "prettier"
   ]
 }

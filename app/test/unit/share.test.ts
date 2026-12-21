@@ -191,7 +191,7 @@ describe('QR animé', () => {
     const code = encodeShare(bigCollection(1000))
     const frames = toFrames(code)
     const a = new FrameAssembler()
-    let last: ReturnType<FrameAssembler['add']> = { status: 'ignored' }
+    let last: ReturnType<InstanceType<typeof FrameAssembler>['add']> = { status: 'ignored' }
     for (const frame of frames) {
       // rendu en pixels (module = 4 px, marge de 4 modules), comme une image à l'écran
       const qr = QRCode.create(frame, { errorCorrectionLevel: 'M' })
