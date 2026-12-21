@@ -33,7 +33,7 @@ These are the commands CI runs; [app/test/README.md](app/test/README.md) and [e2
 
 ```bash
 pnpm lint                                       # ESLint at the root: undeclared names, unused bindings, redeclarations
-cd app && pnpm typecheck                        # vue-tsc, 0 errors (unused locals and parameters included)
+cd app && pnpm typecheck                        # vue-tsc on the app and its tests, 0 errors (unused locals and parameters included)
 cd app && pnpm knip                             # unused files, exports and dependencies, 0
 cd app && pnpm test:unit                        # Vitest
 cd app && pnpm generate                         # front-end build alone

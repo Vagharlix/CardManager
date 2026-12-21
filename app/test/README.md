@@ -8,7 +8,7 @@ This page is an index: each suite in `unit/` with what it proves, plus what the 
 - A real in-memory SQLite through `node:sqlite` (built into Node 22, no native module). The schema is **the real migrations** of `src-tauri/migrations/` applied in order, so tests cannot drift from production.
 - `useDatabase` is replaced with `vi.mock('~/composables/useDatabase')`, so services run unchanged. To test another service, copy the `vi.hoisted` + `vi.mock` + `createTestDatabases()` / `createSeeder()` pattern at the top of `deckLink.test.ts`.
 - Unit tests use one connection and cannot see connection-pool problems; the `db-transaction` and `db-connection` end-to-end scenarios guard those ([e2e/README.md](../../e2e/README.md)).
-- `nuxt typecheck` does not cover `test/`.
+- `pnpm typecheck` also checks `test/` with the app's strictness (`test/tsconfig.json`, which extends the generated Nuxt config and adds the Node types).
 
 ## Helpers and fixtures
 
