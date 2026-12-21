@@ -42,8 +42,8 @@ CardManager/                  # repository Vagharlix/CardManager (formerly card-
 │   ├── test/                 # README.md (what each suite proves), unit/ (Vitest), unit/fixtures/, unit/helpers/
 │   └── app/                  # ⚠️ DOUBLE app/: THE REAL SOURCE is here
 │       ├── pages/            # collection.vue (storage too), search.vue, decks/, scan.vue, share.vue, settings.vue, index.vue → /collection
-│       ├── components/       # PascalCase; settings/ = the larger Settings sections (DeviceSync, Backup, CardDatabase, ImageCache), card/ = the parts of the card detail (Locations, CopyEditForm, Facts, Rulings, Printings), collection/ = the collection page's filters, card list and removal dialog
-│       ├── composables/      # useDatabase.ts (not in services/), useSettings.ts, useCurrentGame.ts, useDeviceSync.ts, useCardImage.ts, useFilterPanel.ts (state of every game's search filter panel)…
+│       ├── components/       # PascalCase; settings/ = the larger Settings sections (DeviceSync, Backup, CardDatabase, ImageCache), card/ = the parts of the card detail (Locations, CopyEditForm, Facts, Rulings, Printings), collection/ = the collection page's filters, card list and removal dialog, deck/ = the deck page's card search panel and alerts
+│       ├── composables/      # useDatabase.ts (not in services/), useSettings.ts, useCurrentGame.ts, useDeviceSync.ts, useCardImage.ts, useFilterPanel.ts (state of every game's search filter panel), useDeckCardSearch.ts (the deck page's card search, kept while its phone panel is closed)…
 │       ├── games/            # one folder per game: ygo/ mtg/ riftbound/ lorcana/ pokemon/, each with definition.ts, module.ts,
 │       │                     #   card.ts, deck.ts, search.ts, scan.ts, sync.ts (+ import.ts, pure), SearchFilters.vue (+ mtg/rulings.ts)
 │       ├── services/
