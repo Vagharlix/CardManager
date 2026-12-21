@@ -237,34 +237,7 @@
         />
 
         <!-- ── où est cette carte ── -->
-        <div v-if="locations.length" class="border-t border-default pt-4">
-          <p class="text-muted text-xs mb-2">STORAGE</p>
-          <div class="space-y-1.5">
-            <div
-              v-for="(loc, i) in locations"
-              :key="i"
-              class="flex items-center gap-2 text-sm rounded-lg border border-default p-2"
-            >
-              <UIcon :name="locationIcon(loc.locationType)" class="text-muted shrink-0" />
-              <span class="flex-1 truncate">{{ loc.locationName }}</span>
-              <span
-                v-if="loc.locationType === 'binder' && loc.page !== null"
-                class="text-xs text-muted"
-              >
-                p.{{ loc.page + 1 }} · L{{ (loc.row ?? 0) + 1 }}C{{ (loc.col ?? 0) + 1 }}
-              </span>
-              <span
-                v-else-if="loc.locationType === 'deck' && loc.extraInfo"
-                class="text-xs text-muted"
-              >
-                {{ loc.extraInfo }}
-              </span>
-              <UBadge v-if="loc.locationType !== 'binder'" color="neutral" variant="soft" size="xs"
-                >×{{ loc.quantity }}</UBadge
-              >
-            </div>
-          </div>
-        </div>
+        <CardLocations v-if="locations.length" :locations="locations" />
 
         <!-- ── mes exemplaires ── -->
         <div v-if="entries.length" class="border-t border-default pt-4">
@@ -340,160 +313,30 @@
                 />
               </div>
 
-              <div v-if="editingId === entry.id" class="border-t border-default p-2 space-y-2">
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <p class="text-xs text-muted mb-1">Quantity</p>
-                    <UInput v-model.number="editForm.quantity" type="number" min="1" size="sm" />
-                  </div>
-                  <div>
-                    <p class="text-xs text-muted mb-1">Condition</p>
-                    <USelect v-model="editForm.condition" :items="conditionItems" size="sm" />
-                  </div>
-                  <div>
-                    <p class="text-xs text-muted mb-1">Language</p>
-                    <USelect v-model="editForm.language" :items="languageItems" size="sm" />
-                  </div>
-                  <div v-if="!printingIsCard">
-                    <p class="text-xs text-muted mb-1">Printing</p>
-                    <USelect
-                      v-model="editForm.printingId"
-                      :items="printingItems"
-                      placeholder="None"
-                      size="sm"
-                    />
-                  </div>
-                  <div>
-                    <p class="text-xs text-muted mb-1">Rarity</p>
-                    <USelect
-                      id="entry-rarity-select"
-                      v-model="editForm.rarity"
-                      :items="rarityItems(editForm.printingId)"
-                      :disabled="!rarityItems(editForm.printingId).length"
-                      placeholder="Not set"
-                      size="sm"
-                    />
-                  </div>
-                  <div>
-                    <p class="text-xs text-muted mb-1">For trade</p>
-                    <UInput
-                      id="entry-trade-qty-input"
-                      v-model.number="editForm.tradeQty"
-                      type="number"
-                      min="0"
-                      :max="editForm.quantity"
-                      size="sm"
-                    />
-                  </div>
-                </div>
-                <div class="flex gap-4">
-                  <UCheckbox
-                    v-if="firstEditionOn"
-                    id="entry-first-edition"
-                    v-model="editForm.firstEdition"
-                    label="1st edition"
-                    size="sm"
-                  />
-                  <UCheckbox v-model="editForm.foil" :label="foilLabel" size="sm" />
-                  <UCheckbox v-model="editForm.altered" label="Altered" size="sm" />
-                  <UCheckbox v-model="editForm.signed" label="Signed" size="sm" />
-                </div>
-                <div class="flex gap-2">
-                  <UButton
-                    id="entry-save-btn"
-                    size="sm"
-                    label="Save"
-                    icon="i-lucide-check"
-                    :loading="savingEdit"
-                    @click="saveEdit(entry.id)"
-                  />
-                  <UButton
-                    size="sm"
-                    label="Cancel"
-                    color="neutral"
-                    variant="ghost"
-                    @click="cancelEdit"
-                  />
-                </div>
-              </div>
+              <CardCopyEditForm
+                v-if="editingId === entry.id"
+                :entry="entry"
+                :game="game"
+                :printings="detail.printings"
+                @saved="onCopySaved"
+                @cancel="cancelEdit"
+              />
             </div>
           </div>
         </div>
 
         <!-- caractéristiques (fournies par le module du jeu) -->
-        <div v-if="detail.facts.length" class="space-y-1 text-sm border-t border-default pt-4">
-          <div
-            v-for="f in detail.facts"
-            :key="f.label"
-            class="flex justify-between gap-4"
-            :data-card-fact="f.label"
-          >
-            <span class="text-muted">{{ f.label }}</span
-            ><span class="text-right">{{ f.value }}</span>
-          </div>
-        </div>
-
-        <!-- texte d'effet -->
-        <div
-          v-if="detail.legalText"
-          class="text-sm border-t border-default pt-4 whitespace-pre-line"
-        >
-          {{ detail.legalText }}
-        </div>
-
-        <!-- mentions (ex. banlist) -->
-        <div v-if="detail.badges.length" class="flex flex-wrap items-center gap-2 text-sm">
-          <UBadge v-for="b in detail.badges" :key="b.label" :color="b.color" variant="soft">
-            {{ b.label }}
-          </UBadge>
-        </div>
+        <CardFacts :detail="detail" />
 
         <!-- clarifications de règles (Magic : Scryfall ; Riftbound : Riftbound FAQ) -->
-        <div
-          v-if="rulings.length"
-          id="card-rulings"
-          :data-rulings-count="rulings.length"
-          class="border-t border-default pt-4"
-        >
-          <button
-            type="button"
-            id="card-rulings-toggle"
-            class="w-full flex items-center justify-between text-muted text-xs"
-            @click="toggleRulings"
-          >
-            <span>RULINGS ({{ rulings.length }})</span>
-            <UIcon :name="showRulings ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'" />
-          </button>
-          <div v-if="showRulings" class="mt-3 space-y-3 text-sm">
-            <div v-for="(r, i) in rulings" :key="i" data-ruling class="space-y-1">
-              <p v-if="r.question" class="font-medium">{{ r.question }}</p>
-              <p class="whitespace-pre-line text-default">{{ r.text }}</p>
-              <p v-if="r.source || r.published" class="text-xs text-dimmed">
-                {{ [r.source, r.published].filter(Boolean).join(' · ') }}
-              </p>
-            </div>
-            <p v-if="rulingsSource" class="text-xs text-dimmed">Source: {{ rulingsSource }}</p>
-          </div>
-        </div>
+        <CardRulings :game="game" :card-id="detail.id" />
 
         <!-- printings -->
-        <div v-if="detail.printings.length" class="border-t border-default pt-4">
-          <p class="text-muted text-xs mb-2">PRINTINGS ({{ detail.printings.length }})</p>
-          <div class="space-y-1 text-sm max-h-48 overflow-y-auto">
-            <div
-              v-for="p in detail.printings"
-              :key="p.id"
-              class="flex justify-between gap-2"
-              :data-printing-price="printingPrice(p) ?? undefined"
-            >
-              <span class="truncate">{{ p.setName }}</span>
-              <span class="text-muted shrink-0"
-                >{{ p.setCode }} · {{ p.rarity
-                }}<template v-if="printingPrice(p)"> · {{ printingPrice(p) }}</template></span
-              >
-            </div>
-          </div>
-        </div>
+        <CardPrintings
+          v-if="detail.printings.length"
+          :printings="detail.printings"
+          :printing-price="printingPrice"
+        />
       </div>
       <!-- barre de gestes du téléphone : le bas du contenu reste accessible -->
       <div v-if="isMobile" aria-hidden="true" :style="{ height: 'var(--safe-bottom)' }" />
@@ -535,7 +378,6 @@
 import { getCardDetail, type CardDetail } from '~/services/card/detail'
 import {
   addCard,
-  updateCard,
   removeCard,
   entriesForCards,
   type CardCondition,
@@ -550,7 +392,6 @@ import {
   type CardLocation,
 } from '~/services/containers'
 import { useDatabase } from '~/composables/useDatabase'
-import { gameDef } from '~/services/game'
 import type { CardPrinting } from '~/services/card/detail'
 import {
   displayCurrency,
@@ -567,7 +408,7 @@ import {
   CURRENCIES,
   type CardPrice,
 } from '~/services/prices'
-import { cardRulings, rulingsCredit, type CardRuling } from '~/services/rulings'
+import { useCardCopyOptions } from '~/composables/useCardCopyOptions'
 
 const props = defineProps<{
   open: boolean
@@ -616,7 +457,6 @@ function toggleDetailedForm() {
 function cancelEdit() {
   editingId.value = null
 }
-const savingEdit = ref(false)
 const deletingId = ref<string | null>(null)
 
 const confirmOpen = ref(false)
@@ -685,25 +525,18 @@ async function refreshPrices() {
 }
 watch([pricesVersion, () => settings.global.priceCurrency], () => refreshPrices())
 
-// ── clarifications de règles ──
-const rulings = ref<CardRuling[]>([])
-const showRulings = ref(false)
-const rulingsSource = computed(() => rulingsCredit(props.game))
-function toggleRulings() {
-  showRulings.value = !showRulings.value
-}
-async function loadRulings(cardId: string) {
-  rulings.value = []
-  showRulings.value = false
-  const list = await cardRulings(props.game, cardId)
-  if (props.cardId === cardId || activeArtId.value === cardId) rulings.value = list
-}
-
-const conditionItems = computed(() =>
-  gameDef(props.game).conditions.map((c) => ({ label: c.label, value: c.id }))
-)
-const languageItems = computed(() =>
-  gameDef(props.game).languages.map((l) => ({ label: l.label, value: l.id }))
+const {
+  conditionItems,
+  languageItems,
+  printingIsCard,
+  firstEditionOn,
+  foilLabel,
+  printingItems,
+  rarityItems,
+  syncRarity,
+} = useCardCopyOptions(
+  () => props.game,
+  () => detail.value?.printings ?? []
 )
 
 const form = reactive({
@@ -718,26 +551,6 @@ const form = reactive({
   signed: false,
 })
 
-const editForm = reactive({
-  quantity: 1,
-  condition: 'NM' as CardCondition,
-  language: 'en',
-  printingId: undefined as string | undefined,
-  rarity: undefined as string | undefined,
-  firstEdition: false,
-  foil: false,
-  altered: false,
-  signed: false,
-  tradeQty: 0,
-})
-
-// Magic : une impression est une carte (CardPrinting.cardId) → le choix de
-// l'impression change la carte affichée, ajoutée et comptée
-const printingIsCard = computed(() => !!detail.value?.printings.some((p) => p.cardId))
-const firstEditionOn = computed(() => !!gameDef(props.game).firstEdition)
-// case « foil » : libellé du jeu (Pokémon : « Reverse holo »)
-const foilLabel = computed(() => gameDef(props.game).foilLabel ?? 'Foil')
-
 function pickPrinting(id: string) {
   const p = detail.value?.printings.find((x) => x.id === id)
   if (p) activeArtId.value = p.cardId ?? p.id
@@ -750,43 +563,10 @@ function printingFor(f: { printingId?: string; rarity?: string }) {
   return { printingId: p?.id ?? null, rarity: p?.rarities.length === 1 ? p.rarities[0]! : null }
 }
 
-const printingItems = computed(() =>
-  (detail.value?.printings ?? []).map((p) => ({
-    label: `${p.setCode} · ${p.setName}`,
-    value: p.id,
-  }))
-)
-
-// raretés possibles de l'impression choisie (un code peut en avoir plusieurs)
-function rarityItems(printingId: string | undefined) {
-  const p = detail.value?.printings.find((x) => x.id === printingId)
-  return (p?.rarities ?? []).map((r) => ({ label: r, value: r }))
-}
-
-// changement d'impression : rareté remise d'accord (seule possible, sinon vide)
-function syncRarity(f: { printingId?: string; rarity?: string }) {
-  const items = rarityItems(f.printingId).map((i) => i.value)
-  if (f.rarity && items.includes(f.rarity)) return
-  f.rarity = items.length === 1 ? items[0] : undefined
-}
 watch(
   () => form.printingId,
   () => syncRarity(form)
 )
-watch(
-  () => editForm.printingId,
-  () => syncRarity(editForm)
-)
-
-function locationIcon(type: string): string {
-  return type === 'deckbox'
-    ? 'i-lucide-box'
-    : type === 'binder'
-      ? 'i-lucide-notebook'
-      : type === 'bulk_box'
-        ? 'i-lucide-archive'
-        : 'i-lucide-layers' // deck
-}
 
 // quantité non rangée de l'artwork actif
 async function refreshUnsortedForCard() {
@@ -871,7 +651,6 @@ watch(
     editingId.value = null
     try {
       detail.value = await getCardDetail(props.game, id)
-      void loadRulings(id) // peut être lu en ligne (Magic) : sans attendre
       // les exemplaires sont relus par le watcher d'activeArtId (une seule
       // fois : avant, ils l'étaient deux fois) ; même carte rouverte → ici.
       // Les rangements ne sont lus qu'à l'ouverture du choix de rangement.
@@ -938,54 +717,13 @@ async function detailedAdd() {
 }
 
 function toggleEdit(id: string) {
-  if (editingId.value === id) {
-    editingId.value = null
-    return
-  }
-  const e = entries.value.find((x) => x.id === id)
-  if (!e) return
-  editForm.quantity = e.quantity
-  editForm.condition = e.condition
-  editForm.language = e.language
-  editForm.printingId = e.printingId ?? undefined
-  editForm.rarity = e.rarity ?? undefined
-  editForm.firstEdition = e.firstEdition
-  editForm.foil = e.foil
-  editForm.altered = e.altered
-  editForm.signed = e.signed
-  editForm.tradeQty = e.tradeQty
-  editingId.value = id
+  editingId.value = editingId.value === id ? null : id
 }
 
-async function saveEdit(id: string) {
-  savingEdit.value = true
-  try {
-    await updateCard(id, {
-      quantity: editForm.quantity,
-      condition: editForm.condition,
-      language: editForm.language,
-      printingId: editForm.printingId ?? null,
-      foil: editForm.foil,
-      altered: editForm.altered,
-      signed: editForm.signed,
-      tradeQty: Math.min(editForm.tradeQty || 0, editForm.quantity),
-      rarity: editForm.rarity ?? null,
-      firstEdition: editForm.firstEdition,
-    })
-    await refreshOwned()
-    editingId.value = null
-    toast.add({ title: 'Copy updated', icon: 'i-lucide-check', color: 'success' })
-    emit('added')
-  } catch (e) {
-    const belowAssigned = e instanceof Error && e.message === 'QUANTITY_BELOW_ASSIGNED'
-    toast.add({
-      title: belowAssigned ? 'Some copies are still stored' : 'Could not save the changes',
-      description: belowAssigned ? 'Remove the extra copies from their storage first.' : undefined,
-      color: 'error',
-    })
-  } finally {
-    savingEdit.value = false
-  }
+async function onCopySaved() {
+  await refreshOwned()
+  editingId.value = null
+  emit('added')
 }
 
 function askRemove(id: string) {
