@@ -48,7 +48,7 @@ beforeEach(() => {
   seed.card(POT, 'Pot of Greed', null, { type: 'Spell Card', tcg: 'Forbidden' })
   seed.card(POT_ALT, 'Pot of Greed', POT, { type: 'Spell Card' })
   seed.card(ZEUS, 'Divine Arsenal AA-ZEUS - Sky Thunder', null, { type: XYZ })
-  seed.card(SANGAN, 'Sangan', null, { type: 'Effect Monster', tcg: 'Limited', ocg: null })
+  seed.card(SANGAN, 'Sangan', null, { type: 'Effect Monster', tcg: 'Limited' })
 })
 
 afterEach(() => {

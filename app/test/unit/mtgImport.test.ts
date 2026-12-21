@@ -251,7 +251,7 @@ describe('mise à jour incrémentale', () => {
   async function* pages(items: unknown[], size = 4) {
     for (let i = 0; i < items.length; i += size) yield items.slice(i, i + size) as never
   }
-  const snapshot = (db: TestDatabase) => ({
+  const snapshot = (db: InstanceType<typeof TestDatabase>) => ({
     prints: db.raw.prepare(`SELECT * FROM mtg_prints ORDER BY card_id`).all(),
     meta: db.raw.prepare(`SELECT * FROM card_meta ORDER BY card_id`).all(),
     oracle: db.raw

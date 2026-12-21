@@ -170,7 +170,7 @@ describe('planDeckToDeckbox', () => {
 
     const plan = await planDeckToDeckbox(deck, box)
     expect(plan.lines[0]).toMatchObject({ toAssign: 2, toMove: 1 })
-    expect(plan.lines[0].movedFrom).toEqual([{ containerId: other, name: 'Other', qty: 1 }])
+    expect(plan.lines[0]?.movedFrom).toEqual([{ containerId: other, name: 'Other', qty: 1 }])
     expect(plan.totalToPlace).toBe(3)
   })
 
@@ -190,7 +190,7 @@ describe('planDeckToDeckbox', () => {
 
     const plan = await planDeckToDeckbox(deck, box)
     expect(plan.lines[0]).toMatchObject({ owned: 4, toAssign: 0, toMove: 3 })
-    expect(plan.lines[0].movedFrom).toEqual([
+    expect(plan.lines[0]?.movedFrom).toEqual([
       { containerId: bulk, name: 'A-Bulk', qty: 2 },
       { containerId: binder, name: 'B-Binder', qty: 1 },
     ])
@@ -300,7 +300,7 @@ describe('planDeckToDeckbox', () => {
       const box = seed.deckbox('Box')
 
       const plan = await planDeckToDeckbox(deck, box)
-      expect(plan.lines[0].movedFrom).toEqual([{ containerId: real, name: 'B-Real', qty: 1 }])
+      expect(plan.lines[0]?.movedFrom).toEqual([{ containerId: real, name: 'B-Real', qty: 1 }])
     })
   })
 })
