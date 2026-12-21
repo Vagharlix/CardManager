@@ -42,7 +42,7 @@ CardManager/                  # repository Vagharlix/CardManager (formerly card-
 │   ├── test/                 # README.md (what each suite proves), unit/ (Vitest), unit/fixtures/, unit/helpers/
 │   └── app/                  # ⚠️ DOUBLE app/: THE REAL SOURCE is here
 │       ├── pages/            # collection.vue (storage too), search.vue, decks/, scan.vue, share.vue, settings.vue, index.vue → /collection
-│       ├── components/       # PascalCase; settings/ = the larger Settings sections (DeviceSync, Backup, CardDatabase, ImageCache)
+│       ├── components/       # PascalCase; settings/ = the larger Settings sections (DeviceSync, Backup, CardDatabase, ImageCache), card/ = the parts of the card detail (Locations, CopyEditForm, Facts, Rulings, Printings)
 │       ├── composables/      # useDatabase.ts (not in services/), useSettings.ts, useCurrentGame.ts, useDeviceSync.ts, useCardImage.ts, useFilterPanel.ts (state of every game's search filter panel)…
 │       ├── games/            # one folder per game: ygo/ mtg/ riftbound/ lorcana/ pokemon/, each with definition.ts, module.ts,
 │       │                     #   card.ts, deck.ts, search.ts, scan.ts, sync.ts (+ import.ts, pure), SearchFilters.vue (+ mtg/rulings.ts)
