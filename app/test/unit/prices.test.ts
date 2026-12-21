@@ -28,7 +28,7 @@ vi.mock('@tauri-apps/api/core', () => ({
 
 const prices = await import('~/services/prices')
 const { listCollectionCards } = await import('~/services/collection')
-const { listContainerCards, listUnrangedCards, listBinderSlots } = await import(
+const { listContainerCards, listUnsortedCards, listBinderSlots } = await import(
   '~/services/containers'
 )
 const { invalidateSettingsCache, setPriceCurrency, getGlobalSettings, setEnabledGames } =
@@ -197,7 +197,7 @@ describe('valeur de la collection', () => {
     const binder = seed.binder('Binder')
     seed.inBinder(binder, pot, 0, 0, 0)
     expect((await listContainerCards(box, 'deckbox', 'ygo')).map((c) => c.value)).toEqual([4])
-    expect((await listUnrangedCards('ygo')).map((c) => [c.name, c.value])).toEqual([
+    expect((await listUnsortedCards('ygo')).map((c) => [c.name, c.value])).toEqual([
       ['Dark Magician', 2],
     ])
     expect((await listBinderSlots(binder, 'ygo')).map((s) => s.value)).toEqual([10])

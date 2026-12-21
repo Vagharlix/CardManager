@@ -153,7 +153,7 @@ describe(`grosse collection (${CARDS} cartes)`, () => {
       () => collection.listCollectionCards('ygo', { search: 'dragon' }),
       10,
     ],
-    ['cartes non rangées', () => containers.listUnrangedCards('ygo'), 10],
+    ['cartes non rangées', () => containers.listUnsortedCards('ygo'), 10],
     ['liste des rangements', () => containers.listContainers(), 10],
     ['rangements avec capacité', () => containers.listContainersWithCapacity(), 20],
     ['contenu de la boîte', () => containers.listContainerCards('bulk', 'bulk_box', 'ygo'), 10],

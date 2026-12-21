@@ -191,9 +191,9 @@ describe('listCollectionCards — toute ma collection', () => {
       displayId: DM_ALT, // artwork le plus possédé
       totalQty: 3,
       tradeQty: 1,
-      unrangedQty: 3,
+      unsortedQty: 3,
     })
-    expect(cards[2]).toMatchObject({ totalQty: 4, unrangedQty: 1 })
+    expect(cards[2]).toMatchObject({ totalQty: 4, unsortedQty: 1 })
     expect(await collectionTotal('ygo')).toBe(8)
   })
 

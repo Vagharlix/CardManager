@@ -3,7 +3,7 @@
     <template #body>
       <div class="space-y-3">
         <UInput
-          id="unranged-picker-search"
+          id="unsorted-picker-search"
           v-model="query"
           placeholder="Search by name…"
           icon="i-lucide-search"
@@ -27,7 +27,7 @@
           <template #default="{ item: c }">
             <button
               :data-picker-card-id="c.displayId"
-              class="unranged-picker-card group relative text-left"
+              class="unsorted-picker-card group relative text-left"
               @click="$emit('pick', c)"
             >
               <div
@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import { listUnrangedCards, type ContainerCard } from '~/services/containers'
+import { listUnsortedCards, type ContainerCard } from '~/services/containers'
 
 const props = defineProps<{
   open: boolean
@@ -71,7 +71,7 @@ const filtered = computed(() => {
 async function load() {
   loading.value = true
   try {
-    items.value = await listUnrangedCards(props.game ?? useCurrentGame().game.value)
+    items.value = await listUnsortedCards(props.game ?? useCurrentGame().game.value)
   } finally {
     loading.value = false
   }

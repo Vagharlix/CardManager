@@ -66,7 +66,7 @@ describe('Conteneurs — ranger / retirer une carte', () => {
     const boxId = await createDeckbox(BOX_NAME)
 
     // après création, le deckbox vide est auto-sélectionné : revenir aux "non rangées"
-    await click('[data-container-id="__unranged__"]')
+    await click('[data-container-id="__unsorted__"]')
 
     // 3. ouvrir le détail de la carte non rangée
     await waitFor('#container-content .container-card', { timeout: 8000 })

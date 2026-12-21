@@ -204,7 +204,7 @@ describe('performance (outil de mesure)', () => {
 
     await measure(
       'non rangées : affichage',
-      `window.__click('[data-container-id="__unranged__"]')`,
+      `window.__click('[data-container-id="__unsorted__"]')`,
       `document.querySelectorAll('#container-content .card-thumb').length >= 10`
     )
     await measure(

@@ -203,7 +203,7 @@ describe('règles de l’appli rétablies après fusion', () => {
     await sync(phone)
     await sync(pc)
     for (const d of [pc, phone]) {
-      expect(await on(d, () => containers.unrangedCount('ygo'))).toBe(1)
+      expect(await on(d, () => containers.unsortedCount('ygo'))).toBe(1)
     }
   })
 
@@ -243,7 +243,7 @@ describe('règles de l’appli rétablies après fusion', () => {
       ).toEqual([
         { card_id: DM }, // publiée en premier
       ])
-      expect(await on(d, () => containers.unrangedCount('ygo'))).toBe(1)
+      expect(await on(d, () => containers.unsortedCount('ygo'))).toBe(1)
     }
   })
 })

@@ -272,7 +272,7 @@ interface CollectionCard {
   type: string | null
   totalQty: number
   tradeQty: number
-  unrangedQty: number
+  unsortedQty: number
   addedAt: string // ajout le plus récent (ISO)
   value: number | null // valeur de tous les exemplaires (null = aucun prix connu)
 }
@@ -332,7 +332,7 @@ export async function listCollectionCards(
         type: m?.type ?? null,
         totalQty: 0,
         tradeQty: 0,
-        unrangedQty: 0,
+        unsortedQty: 0,
         addedAt: e.created_at,
         value: null,
         qtyByPasscode: new Map(),
@@ -341,7 +341,7 @@ export async function listCollectionCards(
     }
     g.totalQty += e.quantity
     g.tradeQty += e.trade_qty
-    g.unrangedQty += Math.max(0, e.quantity - e.assigned)
+    g.unsortedQty += Math.max(0, e.quantity - e.assigned)
     if (e.created_at > g.addedAt) g.addedAt = e.created_at
     g.qtyByPasscode.set(e.card_id, (g.qtyByPasscode.get(e.card_id) ?? 0) + e.quantity)
   }

@@ -111,7 +111,7 @@ describe('collection et rangements', () => {
     expect(await containers.listContainerCards(box, 'deckbox', 'ygo')).toMatchObject([
       { rootId: DM, totalQty: 1 },
     ])
-    expect(await containers.unrangedCount(FAKE)).toBe(0)
+    expect(await containers.unsortedCount(FAKE)).toBe(0)
   })
 
   it('classeur et non rangées', async () => {
@@ -121,7 +121,7 @@ describe('collection et rangements', () => {
     expect(await containers.listBinderSlots(binder, FAKE)).toMatchObject([
       { cardId: UNIT, name: 'Stone Golem' },
     ])
-    expect(await containers.listUnrangedCards(FAKE)).toMatchObject([{ rootId: UNIT, totalQty: 2 }])
+    expect(await containers.listUnsortedCards(FAKE)).toMatchObject([{ rootId: UNIT, totalQty: 2 }])
   })
 })
 

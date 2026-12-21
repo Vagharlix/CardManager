@@ -29,7 +29,7 @@ The suite proves what the unit tests cannot see: the real app starting, the Rust
 
 1. `smoke`: header and navigation.
 2. `collection-add`: `/search` → Dark Magician → `#card-detail` → `#btn-quick-add` → `data-owned-count >= 1`.
-3. `container-assign`: add a card → `/collection` → deck box → *unsorted* (`__unranged__`) → `#btn-range-card` → picker → `#picker-confirm` → select again → `data-content-card-id` → `[data-unassign]` → `#unassign-confirm`.
+3. `container-assign`: add a card → `/collection` → deck box → *unsorted* (`__unsorted__`) → `#btn-range-card` → picker → `#picker-confirm` → select again → `data-content-card-id` → `[data-unassign]` → `#unassign-confirm`.
 4. `binder-slots`: a one-page binder → slot `[data-slot-page=0][data-slot-row=0][data-slot-col=0]` → picker → `data-slot-filled` / `data-slot-card-id` → `[data-slot-clear]`.
 5. `deck-build`: `#deck-search-input` (300 ms debounce) → `.deck-search-result` → Main board `data-quantity=1` → menu `add` → 2 → `remove` × 2 → gone.
 6. `deck-range`: create a deck → add the first result → read its `data-deck-card-id` → `__seedOwned(thatId)` → deck box → store (`USelect` combobox) → `data-plan-total >= 1` → confirm → the card is in the deck box.

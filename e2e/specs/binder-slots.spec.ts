@@ -77,12 +77,12 @@ describe('Conteneurs — binder slots', () => {
 
     // 4. cliquer le slot vide → le picker de cartes non rangées s'ouvre
     await click(SLOT0)
-    await waitFor('.unranged-picker-card', { timeout: 8000 })
-    const cardId = await attrOf('.unranged-picker-card', 'data-picker-card-id')
+    await waitFor('.unsorted-picker-card', { timeout: 8000 })
+    const cardId = await attrOf('.unsorted-picker-card', 'data-picker-card-id')
     if (!cardId) throw new Error('carte non rangée introuvable dans le picker')
 
     // 5. choisir la carte
-    await click('.unranged-picker-card', 0)
+    await click('.unsorted-picker-card', 0)
 
     // 6. le slot (0,0) est maintenant occupé par la bonne carte
     await browser.waitUntil(async () => (await attrOf(SLOT0, 'data-slot-filled')) === 'true', {

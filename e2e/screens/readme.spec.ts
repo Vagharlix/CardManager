@@ -210,7 +210,7 @@ describe('captures du README', () => {
       const s = slot(Math.floor(i / 3), i % 3)
       await waitFor(s)
       await click(s)
-      const card = `.unranged-picker-card[data-picker-card-id="${BINDER[i]}"]`
+      const card = `.unsorted-picker-card[data-picker-card-id="${BINDER[i]}"]`
       await waitFor(card, { timeout: 8000 })
       await click(card)
       await browser.waitUntil(async () => (await attrOf(s, 'data-slot-filled')) === 'true', {
@@ -276,7 +276,7 @@ describe('captures du README', () => {
     // quelques cartes dans la boîte de vrac
     for (const [id, qty] of BULK) {
       await openCollection()
-      await click('[data-container-id="__unranged__"]')
+      await click('[data-container-id="__unsorted__"]')
       const card = `#container-content .container-card[data-content-card-id="${id}"] .card-thumb`
       await waitFor(card, { timeout: 8000 })
       await click(card)

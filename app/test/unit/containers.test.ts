@@ -17,7 +17,7 @@ const {
   assignCardToContainer,
   assignCardToBinderSlot,
   unassignCardFromContainer,
-  unrangedCount,
+  unsortedCount,
   listContainerCards,
   listContainers,
   listContainersWithCapacity,
@@ -54,7 +54,7 @@ describe('assignCardToContainer', () => {
     const binder = seed.binder('Binder')
     expect(await assignCardToContainer('ygo', DM, binder, 'binder', 2)).toBe(2)
     expect(contentsOf(dbs, binder)).toEqual({ [DM]: 2 })
-    expect(await unrangedCount('ygo')).toBe(1)
+    expect(await unsortedCount('ygo')).toBe(1)
   })
 
   it('classeur plein : s’arrête et renvoie ce qui a été placé', async () => {
@@ -79,7 +79,7 @@ describe('assignCardToContainer', () => {
     const box = seed.deckbox('Box')
     expect(await assignCardToContainer('ygo', DM, bulk, 'bulk_box', 5)).toBe(2)
     expect(await assignCardToContainer('ygo', DM, box, 'deckbox', 1)).toBe(0)
-    expect(await unrangedCount('ygo')).toBe(0)
+    expect(await unsortedCount('ygo')).toBe(0)
   })
 })
 
@@ -100,7 +100,7 @@ describe('unassignCardFromContainer', () => {
     await assignCardToContainer('ygo', DM, binder, 'binder', 3)
     expect(await unassignCardFromContainer('ygo', DM, binder, 'binder', 2)).toBe(2)
     expect(contentsOf(dbs, binder)).toEqual({ [DM]: 1 })
-    expect(await unrangedCount('ygo')).toBe(2)
+    expect(await unsortedCount('ygo')).toBe(2)
   })
 })
 

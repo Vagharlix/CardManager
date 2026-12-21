@@ -73,7 +73,7 @@ The games, the editions of a game and the settings each have one registry: `serv
 - `src-tauri/` holds the Rust side: commands, the image cache and its `cardimg` protocol, bulk downloads, the one-connection pool, Google sign-in, `migrations/` (`user/` and one folder per game), and the local Android plugins in `plugins/`.
 - `e2e/` holds the WebdriverIO suite on the real app (npm, not pnpm), with tools outside the suite in `perf/` and `screens/`; [its README](e2e/README.md) says what each scenario proves.
 - Generated files change only with their source or through their script: `e2e/fixtures/cards-ygo.test.db` (`build-fixture.sh`), `app/app/data/licenses.json` (`scripts/licenses.mjs`), `src-tauri/icons/` (`pnpm tauri icon`), `docs/assets/*.jpg` (`e2e/screens/readme.spec.ts`), `src-tauri/plugins/*/android/gradle.lockfile` (*Release* workflow, *Gradle lockfiles*), lockfiles.
-- Component file names are inconsistent: storage and card components are camelCase (`cardDetail.vue`), deck components PascalCase (`DeckBoard.vue`). Respect the real casing in `git add`.
+- Component files are PascalCase (`CardDetail.vue`, `DeckBoard.vue`), each game's filter panel `games/<game>/SearchFilters.vue`; pages and layouts stay lowercase (Nuxt routes).
 
 ## Validation
 
