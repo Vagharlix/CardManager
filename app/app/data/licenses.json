@@ -2,7 +2,7 @@
   "packages": [
     {
       "name": "@iconify-json/lucide",
-      "version": "1.2.153",
+      "version": "1.2.168",
       "license": "ISC",
       "url": "https://icon-sets.iconify.design/lucide/",
       "kind": "npm"
@@ -37,7 +37,7 @@
     },
     {
       "name": "@tanstack/vue-virtual",
-      "version": "3.13.52",
+      "version": "3.14.4",
       "license": "MIT",
       "url": "https://github.com/TanStack/virtual",
       "kind": "npm"
