@@ -5,7 +5,7 @@
 // par la charnière. On les lit (API Viewport Segments : window.viewport.
 // segments ; ancienne API window.getWindowSegments) pour ne rien poser sous
 // la charnière : la page met son panneau latéral sur l'écran de gauche et
-// son contenu sur celui de droite (cf. appPage.vue).
+// son contenu sur celui de droite (cf. AppPage.vue).
 // En E2E, window.__testSegments simule un appareil.
 // ============================================================
 

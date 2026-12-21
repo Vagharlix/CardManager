@@ -36,7 +36,7 @@ export interface DeckLinkLine {
   needed: number // copies the deck wants (across boards)
   owned: number // copies the user owns
   alreadyHere: number // copies already assigned to THIS deckbox
-  toAssign: number // owned & unranged copies that will be assigned
+  toAssign: number // owned & unsorted copies that will be assigned
   toMove: number // owned copies currently elsewhere that will move here
   movedFrom: MovedSource[] // which containers lose copies, and how many
   missing: number // needed but not owned (cannot be ranged)
@@ -48,7 +48,7 @@ export interface DeckLinkPlan {
   deckboxName: string
   lines: DeckLinkLine[]
   totalToPlace: number // assign + move (physical copies entering the box)
-  // cards currently in the box that are NOT in the deck → will be unranged
+  // cards currently in the box that are NOT in the deck → will be unsorted
   purge: { name: string; qty: number }[]
   purgeTotal: number
   // capacity
@@ -253,15 +253,15 @@ export async function planDeckToDeckbox(
     const owned = entries.reduce((s, e) => s + e.quantity, 0)
     const alreadyHere = hereByRoot.get(need.root) ?? 0
 
-    // unranged copies available to assign directly
-    const unranged = entries.reduce((s, e) => s + Math.max(0, e.quantity - e.assigned), 0)
+    // unsorted copies available to assign directly
+    const unsorted = entries.reduce((s, e) => s + Math.max(0, e.quantity - e.assigned), 0)
 
     // how many copies still need to enter the box to reach `needed`
     // (cap by owned: we can only place copies we actually have)
     const target = Math.min(need.needed, owned)
     const stillToPlace = Math.max(0, target - alreadyHere)
 
-    const toAssign = Math.min(stillToPlace, unranged)
+    const toAssign = Math.min(stillToPlace, unsorted)
     const toMove = stillToPlace - toAssign // must come from other containers
     const missing = Math.max(0, need.needed - owned)
 
@@ -350,7 +350,7 @@ export async function planDeckToDeckbox(
 
 // ============================================================
 // APPLY — executes the plan. Modifies the database:
-//   - assigns unranged copies to the deckbox
+//   - assigns unsorted copies to the deckbox
 //   - moves copies from other containers into the deckbox
 //   - raises the deckbox capacity if needed (caller confirmed)
 //   - updates the deckbox_decks link (a deck lives in one box)
@@ -370,7 +370,7 @@ export async function applyDeckToDeckbox(
   const plan = await planDeckToDeckbox(deckId, deckboxId, game)
 
   // 0. purge: remove from the deckbox every card NOT in the deck
-  //    (they become unranged). Resolve box cards to logical roots and
+  //    (they become unsorted). Resolve box cards to logical roots and
   //    delete the assignment rows whose root isn't a deck need.
   const needs = await deckNeeds(deckId, game)
   const boxRows = await user.select<{ id: string; card_id: string }[]>(
@@ -400,16 +400,16 @@ export async function applyDeckToDeckbox(
     await user.execute(`UPDATE containers SET updated_at = ? WHERE id = ?`, [now(), deckboxId])
   }
 
-  // 2. per card: assign unranged + move from elsewhere
+  // 2. per card: assign unsorted + move from elsewhere
   for (const line of plan.lines) {
     const variantIds = (await variantsOfRoots(game, [line.rootId])).get(line.rootId) ?? [line.rootId]
     const vph = variantIds.map(() => '?').join(', ')
 
-    // ── assign unranged copies (toAssign) ──
+    // ── assign unsorted copies (toAssign) ──
     let toAssign = line.toAssign
     if (toAssign > 0) {
-      const unrangedEntries = await user.select<{ id: string; unranged: number }[]>(
-        `SELECT c.id, (c.quantity - COALESCE(a.qty, 0)) AS unranged
+      const unsortedEntries = await user.select<{ id: string; unsorted: number }[]>(
+        `SELECT c.id, (c.quantity - COALESCE(a.qty, 0)) AS unsorted
          FROM collection c
          LEFT JOIN (${ASSIGNED_SUBQUERY}) a ON a.collection_id = c.id
          WHERE c.deleted_at IS NULL AND c.game = ? AND c.card_id IN (${vph})
@@ -417,9 +417,9 @@ export async function applyDeckToDeckbox(
          ORDER BY c.created_at`,
         [game, ...variantIds]
       )
-      for (const e of unrangedEntries) {
+      for (const e of unsortedEntries) {
         if (toAssign <= 0) break
-        const take = Math.min(e.unranged, toAssign)
+        const take = Math.min(e.unsorted, toAssign)
         await user.execute(
           `INSERT INTO deckbox_cards (id, deckbox_id, collection_id, quantity) VALUES (?, ?, ?, ?)`,
           [uuid(), deckboxId, e.id, take]

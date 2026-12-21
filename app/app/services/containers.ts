@@ -40,7 +40,7 @@ function now(): string {
 }
 
 // Assigned quantity per collection entry, counting ONLY active
-// (non-deleted) containers. Used everywhere we compute "unranged".
+// (non-deleted) containers. Used everywhere we compute "unsorted".
 // Each assignment table is joined to containers to skip soft-deleted ones.
 export const ASSIGNED_SUBQUERY = `
   SELECT collection_id, SUM(qty) AS qty FROM (
@@ -211,7 +211,7 @@ export async function setContainerGames(id: string, games: string[]): Promise<vo
 
 // change only the page count of a binder (dimensions stay fixed).
 // Removing pages frees the cards on those pages (their slots are
-// deleted → they become unranged again). Returns how many slots
+// deleted → they become unsorted again). Returns how many slots
 // were freed.
 export async function setBinderPageCount(id: string, pageCount: number): Promise<number> {
   if (pageCount < 0) throw new Error('INVALID_LAYOUT')
@@ -239,7 +239,7 @@ export async function setBinderPageCount(id: string, pageCount: number): Promise
 
 // Set the max capacity of a deckbox / bulk_box.
 // If the new capacity is below the current content, the excess is
-// removed (cards become unranged again), mirroring binder page removal.
+// removed (cards become unsorted again), mirroring binder page removal.
 // Returns how many copies were freed.
 export async function setContainerCapacity(
   id: string,
@@ -296,7 +296,7 @@ export async function setContainerCapacity(
 }
 
 // soft delete; assignments effectively detach because all queries
-// filter on containers.deleted_at IS NULL → cards become unranged again.
+// filter on containers.deleted_at IS NULL → cards become unsorted again.
 export async function deleteContainer(id: string): Promise<void> {
   const { user } = await useDatabase()
   await user.execute(`UPDATE containers SET deleted_at = ?, updated_at = ? WHERE id = ?`, [
@@ -388,38 +388,38 @@ export async function listContainersWithCapacity(game?: string): Promise<Contain
 }
 
 // ============================================================
-// UNRANGED — owned quantity not assigned to any container
+// UNSORTED — owned quantity not assigned to any container
 // COALESCE(assigned.qty, 0) INSIDE the SUM so unassigned entries
 // (assigned.qty = NULL) count as full quantity, not NULL.
 // ============================================================
 
-export async function unrangedCount(game: string): Promise<number> {
+export async function unsortedCount(game: string): Promise<number> {
   const { user } = await useDatabase()
-  const rows = await user.select<{ unranged: number }[]>(
-    `SELECT COALESCE(SUM(c.quantity - COALESCE(assigned.qty, 0)), 0) AS unranged
+  const rows = await user.select<{ unsorted: number }[]>(
+    `SELECT COALESCE(SUM(c.quantity - COALESCE(assigned.qty, 0)), 0) AS unsorted
      FROM collection c
      LEFT JOIN (${ASSIGNED_SUBQUERY}) assigned ON assigned.collection_id = c.id
      WHERE c.deleted_at IS NULL AND c.game = ?
        AND (c.quantity - COALESCE(assigned.qty, 0)) > 0`,
     [game]
   )
-  return rows[0]?.unranged ?? 0
+  return rows[0]?.unsorted ?? 0
 }
 
-interface UnrangedEntry {
+interface UnsortedEntry {
   collectionId: string
   cardId: string
-  unranged: number
+  unsorted: number
   printingId?: string | null
   rarity?: string | null
   foil?: boolean
 }
 
-async function listUnranged(game: string): Promise<UnrangedEntry[]> {
+async function listUnsorted(game: string): Promise<UnsortedEntry[]> {
   const { user } = await useDatabase()
   const rows = await user.select<any[]>(
     `SELECT c.id AS collection_id, c.card_id, c.printing_id, c.rarity, c.foil,
-            (c.quantity - COALESCE(assigned.qty, 0)) AS unranged
+            (c.quantity - COALESCE(assigned.qty, 0)) AS unsorted
      FROM collection c
      LEFT JOIN (${ASSIGNED_SUBQUERY}) assigned ON assigned.collection_id = c.id
      WHERE c.deleted_at IS NULL AND c.game = ?
@@ -429,23 +429,23 @@ async function listUnranged(game: string): Promise<UnrangedEntry[]> {
   return rows.map((r) => ({
     collectionId: r.collection_id,
     cardId: r.card_id,
-    unranged: r.unranged,
+    unsorted: r.unsorted,
     printingId: r.printing_id ?? null,
     rarity: r.rarity ?? null,
     foil: !!r.foil,
   }))
 }
 
-// unranged cards grouped by logical card (for grid/list display),
+// unsorted cards grouped by logical card (for grid/list display),
 // crossing user.db + the game's card database.
-export async function listUnrangedCards(game: string): Promise<ContainerCard[]> {
-  const entries = await listUnranged(game)
+export async function listUnsortedCards(game: string): Promise<ContainerCard[]> {
+  const entries = await listUnsorted(game)
   if (!entries.length) return []
 
   // qty per passcode
   const qtyByCard = new Map<string, number>()
   for (const e of entries) {
-    qtyByCard.set(e.cardId, (qtyByCard.get(e.cardId) ?? 0) + e.unranged)
+    qtyByCard.set(e.cardId, (qtyByCard.get(e.cardId) ?? 0) + e.unsorted)
   }
 
   const metaById = await cardMetaOf(game, qtyByCard.keys())
@@ -472,7 +472,7 @@ export async function listUnrangedCards(game: string): Promise<ContainerCard[]> 
       printingId: e.printingId,
       rarity: e.rarity,
       foil: e.foil,
-      quantity: e.unranged,
+      quantity: e.unsorted,
     }))
   )
   for (const g of groups.values()) g.value = values.byGroup.get(g.rootId) ?? null
@@ -586,7 +586,7 @@ async function remainingCapacity(
 
 // ── assign N copies of a CARD (passcode) to a container ──────
 // The user thinks in cards; the DB stores entries. This pulls
-// `quantity` unranged copies from the card's collection entries
+// `quantity` unsorted copies from the card's collection entries
 // (in order) and assigns each to the container.
 //
 // For a binder, each copy takes one slot; stops early if the
@@ -609,9 +609,9 @@ export async function assignCardToContainer(
   }
   if (remaining <= 0) return 0
 
-  // unranged quantity per collection entry of this card
-  const entries = await user.select<{ id: string; unranged: number }[]>(
-    `SELECT c.id, (c.quantity - COALESCE(assigned.qty, 0)) AS unranged
+  // unsorted quantity per collection entry of this card
+  const entries = await user.select<{ id: string; unsorted: number }[]>(
+    `SELECT c.id, (c.quantity - COALESCE(assigned.qty, 0)) AS unsorted
      FROM collection c
      LEFT JOIN (${ASSIGNED_SUBQUERY}) assigned ON assigned.collection_id = c.id
      WHERE c.deleted_at IS NULL AND c.game = ? AND c.card_id = ?
@@ -624,7 +624,7 @@ export async function assignCardToContainer(
 
   for (const entry of entries) {
     if (remaining <= 0) break
-    const take = Math.min(entry.unranged, remaining)
+    const take = Math.min(entry.unsorted, remaining)
 
     if (type === 'binder') {
       for (let i = 0; i < take; i++) {
@@ -742,9 +742,9 @@ export async function clearBinderSlotById(slotId: string): Promise<void> {
 }
 
 // place a specific card into a precise binder slot.
-// Pulls one unranged entry of this card and assigns it to (page,row,col).
+// Pulls one unsorted entry of this card and assigns it to (page,row,col).
 // Throws SLOT_TAKEN if the slot is already occupied, or NO_COPY if no
-// unranged copy is available.
+// unsorted copy is available.
 export async function assignCardToBinderSlot(
   game: string,
   cardId: string,
@@ -762,7 +762,7 @@ export async function assignCardToBinderSlot(
   )
   if (occupied.length) throw new Error('SLOT_TAKEN')
 
-  // first unranged entry of this card
+  // first unsorted entry of this card
   const entries = await user.select<{ id: string }[]>(
     `SELECT c.id
      FROM collection c

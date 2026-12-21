@@ -15,7 +15,7 @@
     <template #sidebar>
       <ContainerTree
         :containers="containers"
-        :unranged-count="unrangedCount"
+        :unsorted-count="unsortedCount"
         :total-count="collectionCount"
         :selected-id="selectedId"
         @select="selectContainer"
@@ -45,7 +45,7 @@
       <div v-if="isMobile && mobileTab === 'containers'" class="flex-1 min-h-0 overflow-y-auto">
         <ContainerTree
           :containers="containers"
-          :unranged-count="unrangedCount"
+          :unsorted-count="unsortedCount"
           :total-count="collectionCount"
           :selected-id="selectedId"
           @select="selectFromMobileList"
@@ -73,7 +73,7 @@
 
         <!-- barre d'outils -->
         <div
-          v-if="!isMobile || (isUnranged && cards.length)"
+          v-if="!isMobile || (isUnsorted && cards.length)"
           class="flex items-center gap-2 mb-4 shrink-0"
         >
           <div v-if="!isMobile">
@@ -82,7 +82,7 @@
           </div>
           <div class="flex-1" />
 
-          <template v-if="isUnranged && cards.length">
+          <template v-if="isUnsorted && cards.length">
             <UButton
               v-if="!selectMode"
               icon="i-lucide-check-square"
@@ -151,9 +151,9 @@
               variant="outline"
               color="neutral"
               icon="i-lucide-inbox"
-              :label="`Unsorted · ${unrangedCount}`"
+              :label="`Unsorted · ${unsortedCount}`"
               class="rounded-full shrink-0"
-              @click="selectContainer(UNRANGED_ID)"
+              @click="selectContainer(UNSORTED_ID)"
             />
             <USelect
               v-model="filters.sort"
@@ -293,7 +293,7 @@
     />
 
     <!-- sélecteur de carte non rangée pour un slot de binder -->
-    <unrangedCardPicker v-model:open="binderPickerOpen" :game="GAME" @pick="onBinderCardPick" />
+    <UnsortedCardPicker v-model:open="binderPickerOpen" :game="GAME" @pick="onBinderCardPick" />
 
     <UModal v-model:open="unassignOpen" title="Remove from this storage?">
       <template #body>
@@ -336,8 +336,8 @@
 import {
   listContainers,
   listContainersWithCapacity,
-  unrangedCount as fetchUnranged,
-  listUnrangedCards,
+  unsortedCount as fetchUnsorted,
+  listUnsortedCards,
   listContainerCards,
   listBinderSlots,
   clearBinderSlotById,
@@ -387,7 +387,7 @@ function setView(v: 'grid' | 'list') {
 const loading = ref(false)
 
 const containers = ref<ContainerListItem[]>([])
-const unrangedCount = ref(0)
+const unsortedCount = ref(0)
 const collectionCount = ref(0)
 const selectedId = ref<string>(ALL_ID)
 
@@ -431,9 +431,9 @@ const pendingSlot = ref<{ page: number; row: number; col: number } | null>(null)
 const listKey = computed(
   () => `${selectedId.value}|${filters.search}|${filters.sort}|${filters.onlyTrade}`
 )
-const isUnranged = computed(() => selectedId.value === UNRANGED_ID)
+const isUnsorted = computed(() => selectedId.value === UNSORTED_ID)
 const isAll = computed(() => selectedId.value === ALL_ID)
-const isVirtual = computed(() => isUnranged.value || isAll.value) // pas un vrai conteneur
+const isVirtual = computed(() => isUnsorted.value || isAll.value) // pas un vrai conteneur
 const currentContainer = computed(
   () => containers.value.find((c) => c.id === selectedId.value) ?? null
 )
@@ -467,7 +467,7 @@ const subtitle = computed(() => `${collectionCount.value} cards in total`)
 
 const currentTitle = computed(() => {
   if (isAll.value) return 'My whole collection'
-  if (isUnranged.value) return 'Unsorted'
+  if (isUnsorted.value) return 'Unsorted'
   return currentContainer.value?.name ?? 'Storage'
 })
 
@@ -477,17 +477,17 @@ const emptyMessage = computed(() => {
       ? 'No matching cards'
       : 'Your collection is empty: add cards from Search'
   }
-  return isUnranged.value ? 'All your cards are stored' : 'This storage is empty'
+  return isUnsorted.value ? 'All your cards are stored' : 'This storage is empty'
 })
 
 async function loadSidebar() {
-  const [list, unranged, total] = await Promise.all([
+  const [list, unsorted, total] = await Promise.all([
     listContainers(),
-    fetchUnranged(GAME),
+    fetchUnsorted(GAME),
     collectionTotal(GAME),
   ])
   containers.value = list
-  unrangedCount.value = unranged
+  unsortedCount.value = unsorted
   collectionCount.value = total
 }
 
@@ -497,8 +497,8 @@ async function loadContent() {
     if (isAll.value) {
       cards.value = await listCollectionCards(GAME, { ...filters })
       binderSlots.value = []
-    } else if (isUnranged.value) {
-      cards.value = await listUnrangedCards(GAME)
+    } else if (isUnsorted.value) {
+      cards.value = await listUnsortedCards(GAME)
       binderSlots.value = []
     } else if (isBinder.value) {
       binderSlots.value = await listBinderSlots(selectedId.value, GAME)

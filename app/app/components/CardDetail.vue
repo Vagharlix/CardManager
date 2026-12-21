@@ -227,12 +227,12 @@
         <!-- ranger dans un conteneur (flux A) -->
         <UButton
           id="btn-range-card"
-          v-if="unrangedForCard > 0"
+          v-if="unsortedForCard > 0"
           block
           icon="i-lucide-folder-input"
           color="neutral"
           variant="soft"
-          :label="`Store (${unrangedForCard} unsorted)`"
+          :label="`Store (${unsortedForCard} unsorted)`"
           @click="openPicker"
         />
 
@@ -525,7 +525,7 @@
   <ContainerPicker
     v-model:open="pickerOpen"
     :containers="containers"
-    :max-quantity="unrangedForCard"
+    :max-quantity="unsortedForCard"
     :busy="ranging"
     @confirm="onRange"
   />
@@ -626,7 +626,7 @@ const pendingDeleteId = ref<string | null>(null)
 const containers = ref<ContainerWithCapacity[]>([])
 const pickerOpen = ref(false)
 const ranging = ref(false)
-const unrangedForCard = ref(0)
+const unsortedForCard = ref(0)
 
 // où est cette carte
 const locations = ref<CardLocation[]>([])
@@ -789,7 +789,7 @@ function locationIcon(type: string): string {
 }
 
 // quantité non rangée de l'artwork actif
-async function refreshUnrangedForCard() {
+async function refreshUnsortedForCard() {
   const { user } = await useDatabase()
   const rows = await user.select<{ n: number }[]>(
     `SELECT COALESCE(SUM(c.quantity - COALESCE(a.qty, 0)), 0) AS n
@@ -812,7 +812,7 @@ async function refreshUnrangedForCard() {
      WHERE c.deleted_at IS NULL AND c.game = ? AND c.card_id = ?`,
     [props.game, activeArtId.value]
   )
-  unrangedForCard.value = rows[0]?.n ?? 0
+  unsortedForCard.value = rows[0]?.n ?? 0
 }
 
 async function refreshLocations() {
@@ -847,7 +847,7 @@ async function refreshOwned() {
       .filter((e) => e.cardId === activeArtId.value)
       .reduce((sum, e) => sum + e.quantity, 0)
   })
-  await Promise.all([ownedNow, refreshUnrangedForCard(), refreshLocations(), refreshPrices()])
+  await Promise.all([ownedNow, refreshUnsortedForCard(), refreshLocations(), refreshPrices()])
   // prix manquant ou ancien : relu en arrière-plan (sources carte par carte)
   if (activeArtId.value) void refreshCardPrices(props.game, [activeArtId.value])
 }

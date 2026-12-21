@@ -19,9 +19,9 @@
       </button>
     </div>
     <button
-      data-container-id="__unranged__"
+      data-container-id="__unsorted__"
       class="w-full flex items-center gap-3 p-3 rounded-xl text-left border border-warning/40 bg-warning/10"
-      @click="$emit('select', UNRANGED_ID)"
+      @click="$emit('select', UNSORTED_ID)"
     >
       <span
         class="size-10 rounded-lg bg-warning/20 text-warning flex items-center justify-center shrink-0"
@@ -30,7 +30,7 @@
       </span>
       <span class="flex-1 min-w-0">
         <span class="block font-semibold">Unsorted</span>
-        <span class="block text-xs text-muted">{{ unrangedCount }} card(s) to store</span>
+        <span class="block text-xs text-muted">{{ unsortedCount }} card(s) to store</span>
       </span>
       <UIcon name="i-lucide-chevron-right" class="text-muted" />
     </button>
@@ -202,18 +202,18 @@
     </div>
 
     <button
-      data-container-id="__unranged__"
+      data-container-id="__unsorted__"
       class="mt-3 shrink-0 w-full flex items-center gap-2 px-2 py-2 rounded-md text-sm text-left transition border"
       :class="
-        selectedId === UNRANGED_ID
+        selectedId === UNSORTED_ID
           ? 'bg-warning/10 border-warning/40 text-warning'
           : 'border-default hover:bg-elevated'
       "
-      @click="$emit('select', UNRANGED_ID)"
+      @click="$emit('select', UNSORTED_ID)"
     >
       <UIcon name="i-lucide-inbox" class="shrink-0" />
       <span class="flex-1">Unsorted</span>
-      <span class="text-xs shrink-0">{{ unrangedCount }}</span>
+      <span class="text-xs shrink-0">{{ unsortedCount }}</span>
     </button>
   </div>
 
@@ -245,7 +245,7 @@
   </UModal>
 
   <!-- édition (capacité / pages) -->
-  <containerEditModal v-model:open="editOpen" :container="pendingEdit" @saved="$emit('changed')" />
+  <ContainerEditModal v-model:open="editOpen" :container="pendingEdit" @saved="$emit('changed')" />
 
   <!-- confirmation de suppression -->
   <UModal v-model:open="confirmOpen" title="Delete this storage?">
@@ -282,7 +282,7 @@ import {
 
 const props = defineProps<{
   containers: ContainerListItem[]
-  unrangedCount: number
+  unsortedCount: number
   totalCount: number
   selectedId: string | null
 }>()

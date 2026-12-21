@@ -34,7 +34,7 @@ The second game (Nov 2026), chosen by the owner. Data: Scryfall. Module: `games/
 
 ## Card detail
 
-`games/mtg/card.ts`: every printing of the card, each a card (`CardPrinting.cardId`) → `cardDetail.vue` shows `#card-printing-select`: choosing a printing changes the image, the copies counted and what is added. The counter and *My copies* cover **the whole logical card** (`entriesForCards`, `[data-owned-count]` = total, `[data-owned-here]` = the printing shown; a copy of another printing is `[data-entry-variant]`, clickable). No *1st edition* (`GameDefinition.firstEdition` is Yu-Gi-Oh! only). *Banned / Restricted in …* and *Reserved List* badges.
+`games/mtg/card.ts`: every printing of the card, each a card (`CardPrinting.cardId`) → `CardDetail.vue` shows `#card-printing-select`: choosing a printing changes the image, the copies counted and what is added. The counter and *My copies* cover **the whole logical card** (`entriesForCards`, `[data-owned-count]` = total, `[data-owned-here]` = the printing shown; a copy of another printing is `[data-entry-variant]`, clickable). No *1st edition* (`GameDefinition.firstEdition` is Yu-Gi-Oh! only). *Banned / Restricted in …* and *Reserved List* badges.
 
 ## Deck
 
