@@ -7,7 +7,7 @@ CardManager is a trading card collection manager for Yu-Gi-Oh!, Magic: The Gathe
 ## Working agreement
 
 - Never edit `README.md` (the repository root README) unless the owner explicitly asks for that change. Leave it out of every other pull request, including docs updates and releases; describe user-visible changes in the release notes or `docs/` instead.
-- Deliver every repository change through a pull request from a dedicated `claude/*` branch into `dev`. Never push changes directly to `dev`. Do not stop at a local commit or branch: push it and open the pull request as a draft.
+- Deliver every repository change through a pull request from a dedicated `claude/*` branch into `dev`. Never push changes directly to `dev`. `main` holds only published versions: the *Release* workflow moves it to each released commit; never push to it or open a pull request against it. Do not stop at a local commit or branch: push it and open the pull request as a draft.
 - Merge only when the owner explicitly says so ("fusionne"), and only once the merge gate below is met.
 - Keep each pull request to one coherent outcome that can be understood, tested, and reviewed independently. When a piece of work needs several pull requests, each one says in which order to merge them.
 - Commit frequently in small, coherent units with conventional messages (`feat`, `fix`, `chore`, `docs`, `ci`, `style`, `refactor`, `test`, `perf`). Prefer a failing focused contract test followed promptly by its implementation commit when test-first work is practical.
