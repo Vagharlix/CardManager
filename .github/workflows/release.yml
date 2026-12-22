@@ -11,6 +11,8 @@ name: Release
 #    donner un tag (ex. v0.2.1, ou v0.3.0-beta.1 → pré-release) ; sans tag,
 #    les fichiers sont seulement construits (artefacts du run).
 # Sur une PR qui touche ce workflow : tout est construit, rien n'est publié.
+# Une fois la release publiée (hors pré-release), main avance jusqu'au commit
+# publié : dev reçoit les PR, main ne contient que des versions publiées.
 #
 # Fichiers :
 #   CardManager-<v>-linux-x86_64             exécutable seul (Arch, CachyOS…,
@@ -410,3 +412,18 @@ jobs:
           prerelease: ${{ needs.plan.outputs.prerelease == 'true' }}
           files: dist/*
           body_path: notes.md
+
+      # main = la dernière version publiée : avance rapide jusqu'au commit
+      # publié (créée si absente), jamais réécrite (force=false refuse un
+      # historique divergent). Pas pour une pré-release.
+      - name: Move main to the released commit
+        if: needs.plan.outputs.prerelease != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" > /dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/main" -f sha="$SHA" -F force=false
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/main -f sha="$SHA"
+          fi
