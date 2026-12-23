@@ -30,7 +30,7 @@ The `.github/workflows/release.yml` workflow publishes when a pull request that 
 - A `claude/*` branch, one commit `chore(release): vX.Y.Z`, a draft pull request to `dev` with the notes in its body.
 - Checks: `typecheck`, `knip`, `test:unit` (the app reads the notes), green CI, the merge gate of [AGENTS.md](../../../AGENTS.md#reviewable-pull-requests).
 - The owner merges (or says "fusionne"). Then follow the *Release* run: `gh api "repos/Vagharlix/CardManager/actions/runs?branch=dev&event=push&per_page=5"`.
-- Check that `main` moved: `gh api repos/Vagharlix/CardManager/branches/main --jq .commit.sha` = the merge commit on `dev` (not for a pre-release).
+- Check that `main` moved: `gh api repos/Vagharlix/CardManager/branches/main --jq .commit.sha` = `git rev-parse 'vX.Y.Z^{commit}'` after `git fetch --tags` (not for a pre-release).
 - Check the release: `gh api repos/Vagharlix/CardManager/releases/tags/vX.Y.Z --jq '.assets[].name'` → 8 files (Linux executable, `.deb`, `.rpm`, `.AppImage`, `.exe`, `.msi` except for a pre-release, `.dmg`, `.apk`) and a body = the notes + `---` + `.github/release-install.md`.
 
 ## Known failures

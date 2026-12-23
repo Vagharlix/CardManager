@@ -378,7 +378,7 @@ jobs:
       && (needs.desktop.result == 'success' || needs.desktop.result == 'skipped')
       && (needs.android.result == 'success' || needs.android.result == 'skipped')
     runs-on: ubuntu-latest
-    # seul job qui écrit : il crée la release et y dépose les fichiers
+    # écrit : crée la release et y dépose les fichiers
     permissions:
       contents: write
     steps:
@@ -413,17 +413,18 @@ jobs:
           files: dist/*
           body_path: notes.md
 
-      # main = la dernière version publiée : avance rapide jusqu'au commit
-      # publié (créée si absente), jamais réécrite (force=false refuse un
-      # historique divergent). Pas pour une pré-release.
-      - name: Move main to the released commit
-        if: needs.plan.outputs.prerelease != 'true'
-        env:
+  # main = la dernière version publiée : avance rapide jusqu'au commit publié,
+  # jamais réécrite (force=false refuse un historique divergent). Job à part :
+  # il se relance seul, sans republier. Pas pour une pré-release.
+  main:
+    name: Move main to the released commit
+    needs: [plan, release]
+    if: ${{ !cancelled() && needs.release.result == 'success' && needs.plan.outputs.prerelease != 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.sha }}
-        run: |
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" > /dev/null 2>&1; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/main" -f sha="$SHA" -F force=false
-          else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/main -f sha="$SHA"
-          fi
+        run: gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/main" -f sha="$SHA" -F force=false
