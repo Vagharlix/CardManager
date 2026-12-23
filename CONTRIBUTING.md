@@ -82,7 +82,7 @@ The local Android plugins lock their Gradle dependencies (`src-tauri/plugins/*/a
 
 ## Pull requests
 
-- Branch from `dev` and open the pull request against `dev`. Use a conventional title (`feat`, `fix`, `chore`, `docs`, `ci`, `style`, `refactor`, `test`, `perf`).
+- Branch from `dev` and open the pull request against `dev`: `main` holds the last published version and only the *Release* workflow moves it. Check the target branch when opening it by hand, since GitHub proposes the default branch. Use a conventional title (`feat`, `fix`, `chore`, `docs`, `ci`, `style`, `refactor`, `test`, `perf`).
 - Fill in [the template](.github/PULL_REQUEST_TEMPLATE.md): the problem and the change, the benefit, the scope and trade-offs, and the validation, with each command and its exact result, and what did not run and why.
 - Include screenshots of visible changes (light and dark themes; desktop and phone when both change). An accessibility-affecting change carries the `accessibility` label.
 - Update the documentation the change affects in the same pull request, and add a line to `docs/releases/unreleased.md` for a user-visible change.
