@@ -16,9 +16,9 @@
     "@tauri-apps/cli": "^2",
     "concurrently": "^10",
     "eslint": "10.17.0",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.79.0",
     "vue-eslint-parser": "10.5.1",
     "wait-on": "^9"
   },
